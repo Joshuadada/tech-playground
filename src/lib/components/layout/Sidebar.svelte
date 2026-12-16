@@ -5,7 +5,7 @@
   import { progressStore } from '$lib/stores/progress.svelte'
   import { getTotalCurriculumLessonCount } from '$lib/domains/curriculum'
   import { getDomainById } from '$lib/domains/registry'
-  import { getDomainUrl } from '$lib/platform/routing'
+  import { getDomainMetaBySlug, getDomainUrl } from '$lib/platform/routing'
   import { ACHIEVEMENT_DEFINITIONS } from '$lib/types/progress'
   import {
     DISCOVER_LINKS,
@@ -35,10 +35,19 @@
   const earnedBadgesCount = $derived(progressStore.data.earnedAchievementIds.length)
   const totalBadges = ACHIEVEMENT_DEFINITIONS.length
 
-  // Contextual world shortcut only when learner is actively inside a specific domain route
-  const isInsideDomainAdventure = $derived(pathname.startsWith('/learn/'))
-  const activeDomain = $derived(getDomainById(navigationStore.activeDomainId))
-  const activeDomainHref = $derived(getDomainUrl(navigationStore.activeDomainId))
+  // Contextual world shortcut derived directly from SvelteKit URL so domains never bleed
+  const urlDomainSlug = $derived.by(() => {
+    const match = pathname.match(/^\/learn\/([^/]+)/)
+    return match ? match[1] : null
+  })
+  const urlDomainMeta = $derived(urlDomainSlug ? getDomainMetaBySlug(urlDomainSlug) : null)
+  const isInsideDomainAdventure = $derived(urlDomainMeta !== null)
+  const activeDomain = $derived(
+    getDomainById(urlDomainMeta?.domainId ?? navigationStore.activeDomainId)
+  )
+  const activeDomainHref = $derived(
+    getDomainUrl(urlDomainMeta?.domainId ?? navigationStore.activeDomainId)
+  )
 
   function getBadgeForItem(itemId: string): string | undefined {
     if (itemId === 'my-adventures') return `${completedLessons}/${totalLessons}`

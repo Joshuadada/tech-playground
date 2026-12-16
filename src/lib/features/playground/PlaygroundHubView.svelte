@@ -63,7 +63,7 @@
 <div class="space-y-6">
   <PageHeader
     title="Interactive Playgrounds"
-    description="Experiment directly with real computational tools in your browser—trace live code, build neural networks, query tables with SQL, and test digital security."
+    description="Experiment directly with real computational tools in your browser - trace live code, build neural networks, query tables with SQL, and test digital security."
   >
     {#snippet badge()}
       <Badge variant="info">

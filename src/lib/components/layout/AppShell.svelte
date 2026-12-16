@@ -1,10 +1,16 @@
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte'
+  import { page } from '$app/state'
   import { navigationStore } from '$lib/stores/navigation.svelte'
+  import { audioManager } from '$lib/features/audio/audio-manager.svelte'
+  import { initExperienceCoordinator } from '$lib/features/experience/experience-coordinator'
   import { cn } from '$lib/utils/cn'
   import Header from './Header.svelte'
   import Sidebar from './Sidebar.svelte'
   import OnboardingModal from '../onboarding/OnboardingModal.svelte'
+  import ToastContainer from '$lib/features/notifications/ToastContainer.svelte'
+  import AchievementCelebration from '$lib/features/notifications/AchievementCelebration.svelte'
+  import PipFloatingCompanion from '$lib/features/companion/PipFloatingCompanion.svelte'
 
   interface Props {
     children?: Snippet
@@ -13,8 +19,28 @@
   const { children }: Props = $props()
   const isCollapsed = $derived(navigationStore.isSidebarCollapsed)
 
+  // Context-aware soundtrack sync: smoothly crossfades on world changes, never restarts within the same world
+  $effect(() => {
+    audioManager.syncThemeForPathname(page.url.pathname)
+  })
+
   onMount(() => {
     navigationStore.hydrateSidebarPreference()
+    audioManager.hydrate()
+    const stopCoordinator = initExperienceCoordinator()
+
+    const handleFirstGesture = () => {
+      audioManager.unlockOnUserGesture()
+    }
+    window.addEventListener('pointerdown', handleFirstGesture, { once: true })
+    window.addEventListener('keydown', handleFirstGesture, { once: true })
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstGesture)
+      window.removeEventListener('keydown', handleFirstGesture)
+      stopCoordinator()
+      audioManager.stopAmbient()
+    }
   })
 </script>
 
@@ -40,5 +66,8 @@
     </main>
   </div>
 
+  <ToastContainer />
+  <AchievementCelebration />
+  <PipFloatingCompanion />
   <OnboardingModal />
 </div>

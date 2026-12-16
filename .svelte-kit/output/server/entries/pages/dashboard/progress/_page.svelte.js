@@ -5,7 +5,7 @@ import { t as Award } from "../../../../chunks/award.js";
 import { t as Lock } from "../../../../chunks/lock.js";
 import { t as Compass } from "../../../../chunks/compass.js";
 import { t as Arrow_right } from "../../../../chunks/arrow-right.js";
-import { n as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
+import { i as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
 import "../../../../chunks/navigation.svelte.js";
 import { h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, m as ACTIVE_DOMAINS } from "../../../../chunks/curriculum.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";
@@ -40,7 +40,7 @@ function MyProgressView($$renderer, $$props) {
 		}));
 		const pipMood = derived(() => completionPercent() === 100 ? "celebrating" : completedCount() > 0 || completedProjectIds().length > 0 ? "encouraging" : "welcoming");
 		const pipHeadline = derived(() => completionPercent() === 100 ? "You completed every lesson across Tech Playground!" : completedCount() > 0 ? `Great momentum: ${completedCount()} of ${totalLessons} lessons completed!` : "Your technology learning map is ready to explore!");
-		const pipMessage = derived(() => completedCount() > 0 ? "Explore another domain or try a Guided Project to unlock even more milestones." : "Start with Programming Foundations, AI & ML, Data Science, or Cybersecurity—your progress saves locally in this browser.");
+		const pipMessage = derived(() => completedCount() > 0 ? "Explore another domain or try a Guided Project to unlock even more milestones." : "Start with Programming Foundations, AI & ML, Data Science, or Cybersecurity - your progress saves locally in this browser.");
 		function getBadgeAccent(color, isEarned) {
 			if (!isEarned) return "border-slate-200 bg-slate-50/70 text-slate-400";
 			switch (color) {

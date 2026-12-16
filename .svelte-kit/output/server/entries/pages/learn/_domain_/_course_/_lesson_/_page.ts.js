@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { i as getLessonIdBySlug, n as getDomainMetaBySlug } from "../../../../../../chunks/routing.js";
+import { a as getLessonIdBySlug, r as getDomainMetaBySlug } from "../../../../../../chunks/routing.js";
 import { a as getDomainLessonById, u as GUIDED_MODULES } from "../../../../../../chunks/curriculum.js";
 // src/routes/learn/[domain]/[course]/[lesson]/+page.ts
 var load = ({ params }) => {

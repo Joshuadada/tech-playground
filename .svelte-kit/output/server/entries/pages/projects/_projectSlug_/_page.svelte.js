@@ -17,7 +17,7 @@ function _page($$renderer, $$props) {
 		const isDone = derived(() => progressStore.data.completedProjectIds.includes(data.project.id));
 		head("1tffvi2", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>${escape_html(data.project.title)} — Guided Project | Tech Playground</title>`);
+				$$renderer.push(`<title>${escape_html(data.project.title)} - Guided Project | Tech Playground</title>`);
 			});
 		});
 		$$renderer.push(`<div class="space-y-6"><a href="/projects" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600">`);

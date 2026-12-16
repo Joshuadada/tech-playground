@@ -100,7 +100,7 @@
 <div class="space-y-8">
   <PageHeader
     title="Explore Learning Domains"
-    description="Choose any technology discipline to learn interactively. Pathways are independent—start with Programming Foundations or dive straight into AI, Data, or Cybersecurity."
+    description="Choose any technology discipline to learn interactively. Pathways are independent - start with Programming Foundations or dive straight into AI, Data, or Cybersecurity."
   >
     {#snippet badge()}
       <Badge variant="info">

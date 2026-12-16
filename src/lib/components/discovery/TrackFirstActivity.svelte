@@ -90,13 +90,13 @@
           <p class="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
             <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
             <span>
-              Spot on! Because the pattern forms a ring, a straight line cannot separate it—you will
+              Spot on! Because the pattern forms a ring, a straight line cannot separate it - you will
               train a multi-layer neural network in this track to bend a curved boundary around it!
             </span>
           </p>
         {:else if aiChoice === 'outside'}
           <p class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-            Look closely at the nearest neighbours around the yellow dot in the centre—all of them
+            Look closely at the nearest neighbours around the yellow dot in the centre - all of them
             are blue! Try selecting the Inner Ring.
           </p>
         {/if}
@@ -113,7 +113,7 @@
       What is this dataset telling you?
     </h3>
     <p class="mt-1 text-xs text-slate-600">
-      Click the bar for the city with the highest annual sunlight hours—notice how visual charts
+      Click the bar for the city with the highest annual sunlight hours - notice how visual charts
       make insights instant.
     </p>
 

@@ -2,7 +2,7 @@ import { l as spread_props, t as attr_class, u as stringify, y as escape_html } 
 import { t as Icon } from "./Icon.js";
 import { t as MascotPip } from "./MascotPip.js";
 // node_modules/@lucide/svelte/dist/icons/dices.svelte
-var __iconData$2 = {
+var __iconData$1 = {
 	"name": "dices",
 	"size": 24,
 	"node": [
@@ -21,42 +21,19 @@ var __iconData$2 = {
 		["path", { "d": "M18 9h.01" }]
 	]
 };
-__iconData$2.node;
+__iconData$1.node;
 function Dices($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$2 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$1 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/gauge.svelte
-var __iconData$1 = {
+var __iconData = {
 	"name": "gauge",
 	"size": 24,
 	"node": [["path", { "d": "m12 14 4-4" }], ["path", { "d": "M3.34 19a10 10 0 1 1 17.32 0" }]]
 };
-__iconData$1.node;
-function Gauge($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$1 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/pause.svelte
-var __iconData = {
-	"name": "pause",
-	"size": 24,
-	"node": [["rect", {
-		"x": "14",
-		"y": "3",
-		"width": "5",
-		"height": "18",
-		"rx": "1"
-	}], ["rect", {
-		"x": "5",
-		"y": "3",
-		"width": "5",
-		"height": "18",
-		"rx": "1"
-	}]]
-};
 __iconData.node;
-function Pause($$renderer, $$props) {
+function Gauge($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData }]));
 }
@@ -344,6 +321,6 @@ function createDefaultWeightsAndBiases(layers) {
 		biases
 	};
 }
-export { MascotSpeechScene as a, Dices as c, computeActivationDerivative as i, createDefaultWeightsAndBiases as n, Pause as o, ACTIVATION_FUNCTIONS as r, Gauge as s, computeForwardPass as t };
+export { MascotSpeechScene as a, computeActivationDerivative as i, createDefaultWeightsAndBiases as n, Gauge as o, ACTIVATION_FUNCTIONS as r, Dices as s, computeForwardPass as t };
 
 //# sourceMappingURL=forward-pass.js.map

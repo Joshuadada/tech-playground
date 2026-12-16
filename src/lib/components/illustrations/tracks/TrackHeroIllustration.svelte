@@ -13,7 +13,7 @@
 </script>
 
 {#if domainId === 'programming'}
-  <!-- Programming: Electric Blue & Cyan — Visual Algorithm Grid + Variable Boxes + Code Blocks -->
+  <!-- Programming: Electric Blue & Cyan - Visual Algorithm Grid + Variable Boxes + Code Blocks -->
   <svg
     viewBox="0 0 420 210"
     class="select-none {heightClass} {className}"
@@ -78,7 +78,7 @@
     <rect x="276" y="156" width="68" height="8" rx="4" fill="#22d3ee" />
   </svg>
 {:else if domainId === 'ai-ml'}
-  <!-- AI & ML: Violet & Indigo — Glowing Multi-Layer Neural Network + Curved Decision Boundary -->
+  <!-- AI & ML: Violet & Indigo - Glowing Multi-Layer Neural Network + Curved Decision Boundary -->
   <svg
     viewBox="0 0 420 210"
     class="select-none {heightClass} {className}"
@@ -132,7 +132,7 @@
     <circle cx="368" cy="150" r="5" fill="#fb923c" />
   </svg>
 {:else if domainId === 'data-science'}
-  <!-- Data Science: Teal & Emerald — Structured Table Flowing into Rising Bar Chart & SQL Spark -->
+  <!-- Data Science: Teal & Emerald - Structured Table Flowing into Rising Bar Chart & SQL Spark -->
   <svg
     viewBox="0 0 420 210"
     class="select-none {heightClass} {className}"
@@ -182,7 +182,7 @@
     <circle cx="335" cy="48" r="4" fill="#fbbf24" />
   </svg>
 {:else}
-  <!-- Cybersecurity: Deep Navy + Electric Amber/Cyan — Shield Vault, Lock & Cipher Ring -->
+  <!-- Cybersecurity: Deep Navy + Electric Amber/Cyan - Shield Vault, Lock & Cipher Ring -->
   <svg
     viewBox="0 0 420 210"
     class="select-none {heightClass} {className}"

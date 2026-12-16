@@ -38,7 +38,7 @@
         { x: 2, y: 2 },
       ],
       starterCommands: ['down', 'right', 'right'],
-      introHint: 'Add 2 more instructions so Pip reaches the golden star—watch out for the dark wall blocks!',
+      introHint: 'Add 2 more instructions so Pip reaches the golden star - watch out for the dark wall blocks!',
     },
     {
       id: 2,
@@ -64,7 +64,7 @@
         { x: 2, y: 1 },
       ],
       starterCommands: ['right', 'right', 'right'],
-      introHint: 'The direct path down is blocked—detour around the canyon wall!',
+      introHint: 'The direct path down is blocked - detour around the canyon wall!',
     },
   ]
 
@@ -159,7 +159,7 @@
         if (!solvedLevels.includes(level.id)) {
           solvedLevels = [...solvedLevels, level.id]
         }
-        feedback = `Awesome! You guided Pip to the star in ${i + 1} clear steps—that is an algorithm in action!`
+        feedback = `Awesome! You guided Pip to the star in ${i + 1} clear steps - that is an algorithm in action!`
         return
       }
     }

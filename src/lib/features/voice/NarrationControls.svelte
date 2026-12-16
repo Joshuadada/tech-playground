@@ -172,7 +172,7 @@
       <p class="mt-1 leading-relaxed">{script}</p>
       {#if !narrationService.isSupported}
         <p class="mt-1.5 text-[11px] text-slate-500">
-          Note: Browser speech synthesis is unavailable on this device—captions and transcripts
+          Note: Browser speech synthesis is unavailable on this device - captions and transcripts
           remain fully accessible.
         </p>
       {/if}

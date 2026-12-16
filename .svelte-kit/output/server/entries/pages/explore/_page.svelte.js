@@ -12,7 +12,7 @@ import { t as Clock } from "../../../chunks/clock.js";
 import { t as Flask_conical } from "../../../chunks/flask-conical.js";
 import { t as Compass } from "../../../chunks/compass.js";
 import { g as PLANNED_DOMAINS, i as getAllDomainLessonIds, m as ACTIVE_DOMAINS } from "../../../chunks/curriculum.js";
-import { r as getDomainUrl } from "../../../chunks/routing.js";
+import { i as getDomainUrl } from "../../../chunks/routing.js";
 import { t as navigationStore } from "../../../chunks/navigation.svelte.js";
 import { t as progressStore } from "../../../chunks/progress.svelte.js";
 import { t as PageHeader } from "../../../chunks/PageHeader.js";
@@ -110,7 +110,7 @@ function ExploreView($$renderer, $$props) {
 			}
 			PageHeader($$renderer, {
 				title: "Explore Learning Domains",
-				description: "Choose any technology discipline to learn interactively. Pathways are independent—start with Programming Foundations or dive straight into AI, Data, or Cybersecurity.",
+				description: "Choose any technology discipline to learn interactively. Pathways are independent - start with Programming Foundations or dive straight into AI, Data, or Cybersecurity.",
 				badge,
 				actions,
 				$$slots: {

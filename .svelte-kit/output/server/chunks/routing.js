@@ -175,6 +175,89 @@ function getActiveDomainSummaries() {
 		};
 	});
 }
-export { getLessonUrl as a, getSectionUrl as c, getLessonIdBySlug as i, resolveRouteFromPathname as l, getDomainMetaBySlug as n, getProjectBySlug as o, getDomainUrl as r, getProjectUrl as s, getActiveDomainSummaries as t };
+/**
+* Pure, URL-derived breadcrumb resolver so Header breadcrumbs never inherit stale domain state.
+*/
+function getBreadcrumbsForPathname(pathname, hash = "") {
+	const clean = pathname.replace(/\/+$/, "") || "/";
+	if (clean === "/") return [{ label: "Home" }];
+	if (clean === "/explore") return [{ label: "Explore Worlds" }];
+	if (clean === "/learn") return [{ label: "My Adventures" }];
+	const learnMatch = clean.match(/^\/learn\/([^/]+)(?:\/([^/]+)\/([^/]+))?$/);
+	if (learnMatch) {
+		const domainMeta = getDomainMetaBySlug(learnMatch[1]);
+		if (domainMeta) {
+			const domainLabel = ACTIVE_DOMAINS.find((d) => d.id === domainMeta.domainId)?.shortName ?? domainMeta.courseTitle;
+			const domainHref = `/learn/${domainMeta.domainSlug}`;
+			const lessonSlug = learnMatch[3];
+			if (!lessonSlug) return [{
+				label: "My Adventures",
+				href: "/learn"
+			}, { label: `${domainLabel} World` }];
+			const lessonId = getLessonIdBySlug(domainMeta.domainId, lessonSlug);
+			if (domainMeta.domainId === "ai-ml") {
+				const mod = GUIDED_MODULES.find((m) => m.id === lessonId);
+				return [
+					{
+						label: "My Adventures",
+						href: "/learn"
+					},
+					{
+						label: domainLabel,
+						href: domainHref
+					},
+					{ label: mod ? `Mission ${mod.number}: ${mod.shortTitle}` : "Mission" }
+				];
+			}
+			const lesson = lessonId ? getDomainLessonById(lessonId) : null;
+			return [
+				{
+					label: "My Adventures",
+					href: "/learn"
+				},
+				{
+					label: domainLabel,
+					href: domainHref
+				},
+				{ label: lesson ? `Mission ${lesson.number}: ${lesson.shortTitle}` : "Mission" }
+			];
+		}
+	}
+	if (clean === "/playground") return [{ label: "Laboratories" }];
+	if (clean === "/playground/programming") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "Programming Lab" }];
+	if (clean === "/playground/ai/visual-ai-builder") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "Visual AI Builder" }];
+	if (clean === "/playground/ai/neural-network-explorer") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "Neuron Explorer" }];
+	if (clean === "/playground/ai/training-lab") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "ML Training Lab" }];
+	if (clean === "/playground/data") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "Data & SQL Lab" }];
+	if (clean === "/playground/cybersecurity") return [{
+		label: "Laboratories",
+		href: "/playground"
+	}, { label: "Cyber Safety Lab" }];
+	if (clean === "/projects") return [{ label: "My Projects" }];
+	const projectMatch = clean.match(/^\/projects\/([^/]+)$/);
+	if (projectMatch) return [{
+		label: "My Projects",
+		href: "/projects"
+	}, { label: getProjectBySlug(projectMatch[1])?.title ?? "Project Brief" }];
+	if (clean === "/dashboard/passport") return [{ label: "My Avatar" }];
+	if (clean === "/dashboard/progress" || clean === "/dashboard") return hash === "#achievements" ? [{ label: "Achievements" }] : [{ label: "My Progress" }];
+	return [{ label: "Home" }];
+}
+export { getLessonIdBySlug as a, getProjectUrl as c, getDomainUrl as i, getSectionUrl as l, getBreadcrumbsForPathname as n, getLessonUrl as o, getDomainMetaBySlug as r, getProjectBySlug as s, getActiveDomainSummaries as t, resolveRouteFromPathname as u };
 
 //# sourceMappingURL=routing.js.map

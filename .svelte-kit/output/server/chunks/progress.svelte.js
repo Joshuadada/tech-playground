@@ -1,5 +1,23 @@
 import { p as snapshot } from "./server.js";
 import { t as safeStorage } from "./storage.js";
+// src/lib/features/experience/event-bus.ts
+var ExperienceEventBus = class {
+	listeners = /* @__PURE__ */ new Set();
+	subscribe(listener) {
+		this.listeners.add(listener);
+		return () => {
+			this.listeners.delete(listener);
+		};
+	}
+	emit(event) {
+		for (const listener of this.listeners) try {
+			listener(event);
+		} catch (err) {
+			console.warn("[ExperienceEventBus] Listener error:", err);
+		}
+	}
+};
+var experienceBus = new ExperienceEventBus();
 // src/lib/features/gamification/gamification-engine.ts
 var DEFAULT_LEARNER_AVATAR = {
 	displayName: "Tech Explorer",
@@ -109,7 +127,7 @@ var COSMETIC_REWARDS = [
 		slot: "outfit",
 		value: "navy-hoodie",
 		label: "Explorer Navy Hoodie",
-		unlockReason: "Starter gear — available immediately",
+		unlockReason: "Starter gear - available immediately",
 		isUnlocked: () => true
 	},
 	{
@@ -508,6 +526,147 @@ var INITIAL_USER_PROGRESS = {
 		theme: "light"
 	}
 };
+var ACTIVE_DOMAIN_GUIDES = [
+	{
+		id: "guide-byte",
+		codename: "BYTE",
+		fullName: "Kofi \"Byte\" Mensah",
+		domainId: "programming",
+		worldName: "Programming Workshop",
+		role: "Programming & Software Guide",
+		archetype: "Analytical Problem-Solver",
+		personality: "Playful, methodical, and loves breaking scary-looking code into clean visual steps.",
+		accentHex: "#0ea5e9",
+		accentBgClass: "bg-sky-500/15",
+		accentTextClass: "text-sky-700",
+		accentBorderClass: "border-sky-300",
+		portraitPath: "/images/characters/character-byte-portrait.jpg",
+		status: "active",
+		welcomeLine: "Welcome to the Programming Workshop! Every giant app starts as a few clear instructions - let’s trace them together.",
+		trackIntroDialogue: [
+			"Hey! I'm Kofi, but everyone here calls me BYTE - your guide to the Programming Workshop.",
+			"Programming is all about turning ideas into clear, step-by-step instructions that a computer can follow at lightning speed.",
+			"In this track, you'll trace live variables, test if-else decisions, master loops and functions, and build real working JavaScript programs - no prior coding experience needed!"
+		],
+		hintLine: "Trace one variable at a time! Watch what changes in memory on each single line.",
+		celebrationLine: "Clean logic! Your algorithm executed without a single bug - ready for the next mission?"
+	},
+	{
+		id: "guide-aida",
+		codename: "AIDA",
+		fullName: "Zainab \"Aida\" Bello",
+		domainId: "ai-ml",
+		worldName: "AI Experimentation Lab",
+		role: "AI & Machine Learning Guide",
+		archetype: "Curious Inventor",
+		personality: "Imaginative and deeply scientific - demystifies neural networks by letting learners test real weights and boundaries.",
+		accentHex: "#7c3aed",
+		accentBgClass: "bg-purple-500/15",
+		accentTextClass: "text-purple-700",
+		accentBorderClass: "border-purple-300",
+		portraitPath: "/images/characters/character-aida-portrait.jpg",
+		status: "active",
+		welcomeLine: "Step into the AI Lab! Here we don’t treat AI like magic - we open the hood and watch real neurons learn.",
+		trackIntroDialogue: [
+			"Welcome to the AI Experimentation Lab! I'm Zainab, also known as AIDA - your AI and Machine Learning guide.",
+			"This track demystifies artificial intelligence: instead of treating AI like magic, we open the hood to see how data, weights, and neural networks actually learn patterns.",
+			"You'll explore real datasets, inspect artificial neurons, watch gradient descent train models live, and build your own visual AI pipelines!"
+		],
+		hintLine: "If a straight boundary gets stuck, try adding a hidden layer with a non-linear activation like ReLU.",
+		celebrationLine: "Brilliant experiment! Your network bent the decision boundary right around the pattern."
+	},
+	{
+		id: "guide-pixel",
+		codename: "PIXEL",
+		fullName: "Amara \"Pixel\" Okafor",
+		domainId: "data-science",
+		worldName: "Data Discovery Observatory",
+		role: "Data Science & SQL Guide",
+		archetype: "Visual Pattern Detective",
+		personality: "Sharp-eyed and energetic - spots hidden stories in tables, bar charts, and SQL queries.",
+		accentHex: "#0d9488",
+		accentBgClass: "bg-teal-500/15",
+		accentTextClass: "text-teal-700",
+		accentBorderClass: "border-teal-300",
+		portraitPath: "/images/characters/character-pixel-portrait.jpg",
+		status: "active",
+		welcomeLine: "Welcome to the Data Observatory! Every row holds a clue - let’s chart the numbers and query the truth with SQL.",
+		trackIntroDialogue: [
+			"Hi explorer! I'm Amara, better known as PIXEL - your guide here in the Data Discovery Observatory.",
+			"Data Science is about turning raw rows and numbers into clear visual stories and evidence-backed answers.",
+			"In this track, you'll explore interactive tables, build live charts, spot hidden trends, and write real SQL queries right in your browser!"
+		],
+		hintLine: "Check your WHERE clause and column spelling - SQL reads exactly what you write!",
+		celebrationLine: "Sharp discovery! You turned raw table rows into a clear, evidence-backed insight."
+	},
+	{
+		id: "guide-shield",
+		codename: "SHIELD",
+		fullName: "Tobi \"Shield\" Adeyemi",
+		domainId: "cybersecurity",
+		worldName: "Cyber Defence Command",
+		role: "Cybersecurity & Digital Safety Guide",
+		archetype: "Strategic Defender",
+		personality: "Calm, protective, and observant - teaches practical digital defence without fear or hype.",
+		accentHex: "#f59e0b",
+		accentBgClass: "bg-amber-500/15",
+		accentTextClass: "text-amber-800",
+		accentBorderClass: "border-amber-300",
+		portraitPath: "/images/characters/character-shield-portrait.jpg",
+		status: "active",
+		welcomeLine: "Welcome to Cyber Defence Command. Slowing down to inspect domains, passphrases, and keys is a superpower.",
+		trackIntroDialogue: [
+			"Welcome to Cyber Defence Command. I'm Tobi, codename SHIELD - your Cybersecurity and Digital Safety guide.",
+			"Cybersecurity is all about understanding how online threats work so you can protect accounts, devices, and communities safely and responsibly.",
+			"In this track, you'll test password strength, catch phishing traps, experiment with encryption ciphers, and run a practical digital safety audit."
+		],
+		hintLine: "Always check the real domain name before the first slash - and watch for artificial panic!",
+		celebrationLine: "Solid defence! You spotted the trap and protected the system like a pro."
+	},
+	{
+		id: "guide-nova",
+		codename: "NOVA",
+		fullName: "Lina \"Nova\" Diallo",
+		domainId: "web-dev",
+		worldName: "Web Creation Studio",
+		role: "Web Development Guide",
+		archetype: "Creative Designer",
+		personality: "Planned guide for semantic HTML, responsive CSS Grid/Flexbox, and interactive web apps.",
+		accentHex: "#f97316",
+		accentBgClass: "bg-slate-100",
+		accentTextClass: "text-slate-600",
+		accentBorderClass: "border-slate-200",
+		portraitPath: null,
+		status: "coming-soon",
+		welcomeLine: "Web Creation Studio is coming in a future release.",
+		trackIntroDialogue: ["Hi, I'm Lina, codename NOVA! Web Creation Studio is coming soon so you can design and code live websites."],
+		hintLine: "",
+		celebrationLine: ""
+	},
+	{
+		id: "guide-spark",
+		codename: "SPARK",
+		fullName: "Chinedu \"Spark\" Eze",
+		domainId: "robotics-iot",
+		worldName: "Robotics & Hardware Bay",
+		role: "Robotics & Electronics Guide",
+		archetype: "Hands-On Maker",
+		personality: "Planned guide for sensors, circuits, and physical computing loops.",
+		accentHex: "#ea580c",
+		accentBgClass: "bg-slate-100",
+		accentTextClass: "text-slate-600",
+		accentBorderClass: "border-slate-200",
+		portraitPath: null,
+		status: "coming-soon",
+		welcomeLine: "Robotics & Hardware Bay is coming in a future release.",
+		trackIntroDialogue: ["Hey maker! I'm Chinedu, codename SPARK. Robotics & Hardware Bay is coming soon for circuits, sensors, and control loops."],
+		hintLine: "",
+		celebrationLine: ""
+	}
+].filter((g) => g.status === "active");
+function getGuideByDomain(domainId) {
+	return ACTIVE_DOMAIN_GUIDES.find((g) => g.domainId === domainId) ?? ACTIVE_DOMAIN_GUIDES[0];
+}
 // src/lib/stores/progress.svelte.ts
 var STORAGE_KEY = "ai_playground_user_progress_v1";
 var SCHEMA_VERSION = 4;
@@ -611,13 +770,39 @@ var ProgressStore = class {
 	persist() {
 		safeStorage.set(STORAGE_KEY, snapshot(this.data), SCHEMA_VERSION);
 	}
-	applyXpEvent(event) {
+	applyXpEvent(event, reason) {
+		const prevLevel = computeLevelProgress(this.data.xpLedger.totalXp).level;
 		const res = processLearningEvent(this.data.xpLedger, event);
 		if (!res.wasDuplicate) {
 			this.data.xpLedger = res.nextLedger;
+			if (typeof window !== "undefined" && reason && res.awardedXp > 0) {
+				const nextLevelInfo = computeLevelProgress(res.nextLedger.totalXp);
+				experienceBus.emit({
+					type: "xp_earned",
+					amount: res.awardedXp,
+					reason,
+					newTotalXp: res.nextLedger.totalXp,
+					leveledUp: nextLevelInfo.level > prevLevel,
+					newLevel: nextLevelInfo.level,
+					levelTitle: nextLevelInfo.title,
+					dedupeKey: `${event.type}:${event.targetId}`
+				});
+			}
 			return true;
 		}
 		return false;
+	}
+	emitAchievementUnlocked(achievementId) {
+		if (typeof window === "undefined") return;
+		const def = ACHIEVEMENT_DEFINITIONS.find((a) => a.id === achievementId);
+		if (!def) return;
+		experienceBus.emit({
+			type: "achievement_unlocked",
+			achievementId,
+			title: def.title,
+			description: def.description,
+			xpBonus: XP_RULES.achievement_earned
+		});
 	}
 	completeModule(moduleId) {
 		let changed = false;
@@ -628,7 +813,7 @@ var ProgressStore = class {
 		if (this.applyXpEvent({
 			type: "lesson_completed",
 			targetId: moduleId
-		})) changed = true;
+		}, "Mission completed!")) changed = true;
 		const mappedAchievement = MODULE_ACHIEVEMENT_MAP[moduleId];
 		if (mappedAchievement && !this.data.earnedAchievementIds.includes(mappedAchievement)) {
 			this.data.earnedAchievementIds = [...this.data.earnedAchievementIds, mappedAchievement];
@@ -636,6 +821,7 @@ var ProgressStore = class {
 				type: "achievement_earned",
 				targetId: mappedAchievement
 			});
+			this.emitAchievementUnlocked(mappedAchievement);
 			changed = true;
 		}
 		if (changed) {
@@ -652,13 +838,14 @@ var ProgressStore = class {
 		if (this.applyXpEvent({
 			type: "project_completed",
 			targetId: projectId
-		})) changed = true;
+		}, "Guided project completed!")) changed = true;
 		if (!this.data.earnedAchievementIds.includes("project-maker")) {
 			this.data.earnedAchievementIds = [...this.data.earnedAchievementIds, "project-maker"];
 			this.applyXpEvent({
 				type: "achievement_earned",
 				targetId: "project-maker"
 			});
+			this.emitAchievementUnlocked("project-maker");
 			changed = true;
 		}
 		if (changed) {
@@ -675,7 +862,7 @@ var ProgressStore = class {
 		if (this.applyXpEvent({
 			type: "daily_discovery_completed",
 			targetId: dailyId
-		})) changed = true;
+		}, "Daily discovery solved!")) changed = true;
 		if (changed) {
 			this.data.lastActiveDate = (/* @__PURE__ */ new Date()).toISOString();
 			this.persist();
@@ -690,7 +877,7 @@ var ProgressStore = class {
 		if (this.applyXpEvent({
 			type: "boss_challenge_completed",
 			targetId: bossId
-		})) changed = true;
+		}, "Boss challenge conquered!")) changed = true;
 		if (changed) {
 			this.data.lastActiveDate = (/* @__PURE__ */ new Date()).toISOString();
 			this.persist();
@@ -698,7 +885,8 @@ var ProgressStore = class {
 	}
 	markDomainVisited(domainId) {
 		let changed = false;
-		if (!this.data.visitedDomainIds.includes(domainId)) {
+		const isFirstVisit = !this.data.visitedDomainIds.includes(domainId);
+		if (isFirstVisit) {
 			this.data.visitedDomainIds = [...this.data.visitedDomainIds, domainId];
 			changed = true;
 		}
@@ -706,6 +894,14 @@ var ProgressStore = class {
 			type: "domain_explored",
 			targetId: domainId
 		})) changed = true;
+		if (isFirstVisit && typeof window !== "undefined") {
+			const guide = getGuideByDomain(domainId);
+			experienceBus.emit({
+				type: "domain_visited",
+				domainId,
+				worldName: guide.worldName
+			});
+		}
 		if (changed) {
 			this.data.lastActiveDate = (/* @__PURE__ */ new Date()).toISOString();
 			this.persist();
@@ -733,6 +929,7 @@ var ProgressStore = class {
 				type: "achievement_earned",
 				targetId: achievementId
 			});
+			this.emitAchievementUnlocked(achievementId);
 			this.data.lastActiveDate = (/* @__PURE__ */ new Date()).toISOString();
 			this.persist();
 		}
@@ -765,6 +962,6 @@ var ProgressStore = class {
 	}
 };
 var progressStore = new ProgressStore();
-export { DAILY_DISCOVERIES as a, COSMETIC_REWARDS as i, ACHIEVEMENT_DEFINITIONS as n, computeLevelProgress as o, BOSS_CHALLENGES as r, evaluateSkillTree as s, progressStore as t };
+export { BOSS_CHALLENGES as a, computeLevelProgress as c, ACHIEVEMENT_DEFINITIONS as i, evaluateSkillTree as l, ACTIVE_DOMAIN_GUIDES as n, COSMETIC_REWARDS as o, getGuideByDomain as r, DAILY_DISCOVERIES as s, progressStore as t, experienceBus as u };
 
 //# sourceMappingURL=progress.svelte.js.map

@@ -1,31 +1,19 @@
 <script lang="ts">
+  import { page } from '$app/state'
   import { Menu, RotateCcw, Compass } from '@lucide/svelte'
   import { navigationStore } from '../../stores/navigation.svelte'
   import { progressStore } from '../../stores/progress.svelte'
-  import { getGuidedModuleById } from '../../data/guided-curriculum'
-  import { getDomainLessonById } from '../../domains/curriculum'
-  import { getDomainById } from '../../domains/registry'
+  import { getBreadcrumbsForPathname } from '../../platform/routing'
+  import AudioSettingsMenu from '$lib/features/audio/AudioSettingsMenu.svelte'
   import Button from '../ui/Button.svelte'
 
-  const activeItem = $derived(navigationStore.getActiveItem())
-  const activeDomain = $derived(getDomainById(navigationStore.activeDomainId))
-
-  const activeLessonLabel = $derived.by(() => {
-    if (navigationStore.currentSection !== 'learning') return null
-    if (navigationStore.activeDomainId === 'ai-ml') {
-      const mod = getGuidedModuleById(navigationStore.activeModuleId)
-      return `${activeDomain.shortName} • Lesson ${mod.number}: ${mod.shortTitle}`
-    }
-    const lesson = getDomainLessonById(navigationStore.activeLessonId)
-    if (!lesson) return activeDomain.shortName
-    return `${activeDomain.shortName} • Lesson ${lesson.number}: ${lesson.shortTitle}`
-  })
+  const breadcrumbs = $derived(getBreadcrumbsForPathname(page.url.pathname, page.url.hash))
 </script>
 
 <header
   class="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-8"
 >
-  <!-- Left: Mobile Menu & Breadcrumb -->
+  <!-- Left: Mobile Menu & URL-Derived Breadcrumb -->
   <div class="flex min-w-0 items-center gap-3">
     <button
       type="button"
@@ -36,21 +24,40 @@
       <Menu class="h-5 w-5" />
     </button>
 
-    <div class="flex min-w-0 flex-wrap items-center gap-2 text-xs">
-      <span class="font-semibold text-slate-400">Tech Playground</span>
-      <span class="text-slate-300">/</span>
-      <span class="font-semibold text-slate-700">{activeItem.label}</span>
-      {#if activeLessonLabel}
-        <span class="text-slate-300">/</span>
-        <span class="truncate font-medium text-blue-600">
-          {activeLessonLabel}
-        </span>
-      {/if}
-    </div>
+    <nav aria-label="Breadcrumb" class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs">
+      <a
+        href="/"
+        class="font-semibold text-slate-400 transition-colors hover:text-slate-700 focus:outline-none focus-visible:underline"
+      >
+        Tech Playground
+      </a>
+      {#each breadcrumbs as crumb, idx (crumb.label + idx)}
+        <span class="text-slate-300" aria-hidden="true">/</span>
+        {#if crumb.href && idx < breadcrumbs.length - 1}
+          <a
+            href={crumb.href}
+            class="font-semibold text-slate-600 transition-colors hover:text-blue-600 focus:outline-none focus-visible:underline"
+          >
+            {crumb.label}
+          </a>
+        {:else}
+          <span
+            aria-current="page"
+            class="truncate font-semibold {idx === breadcrumbs.length - 1 && breadcrumbs.length > 1
+              ? 'text-blue-700'
+              : 'text-slate-800'}"
+          >
+            {crumb.label}
+          </span>
+        {/if}
+      {/each}
+    </nav>
   </div>
 
-  <!-- Right: Quick Tour & Reset -->
+  <!-- Right: Audio Controls, Quick Tour & Reset -->
   <div class="flex shrink-0 items-center gap-1.5">
+    <AudioSettingsMenu />
+
     <Button
       variant="ghost"
       size="sm"

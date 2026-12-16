@@ -1,5 +1,5 @@
 import "./server.js";
-import { a as getLessonUrl, c as getSectionUrl, l as resolveRouteFromPathname } from "./routing.js";
+import { l as getSectionUrl, o as getLessonUrl, u as resolveRouteFromPathname } from "./routing.js";
 import { t as safeStorage } from "./storage.js";
 // src/lib/stores/navigation.svelte.ts
 var SIDEBAR_COLLAPSED_KEY = "tech_playground_sidebar_collapsed";

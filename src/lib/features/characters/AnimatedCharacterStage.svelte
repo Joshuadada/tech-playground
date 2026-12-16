@@ -77,7 +77,7 @@
         {#if guide.portraitPath}
           <img
             src={guide.portraitPath}
-            alt={`${guide.codename} (${guide.fullName}) — ${stateLabels[effectiveState]}`}
+            alt={`${guide.codename} (${guide.fullName}) - ${stateLabels[effectiveState]}`}
             class="h-20 w-20 rounded-2xl object-cover ring-3 transition-all duration-300 sm:h-24 sm:w-24 {frameClass}"
           />
         {/if}

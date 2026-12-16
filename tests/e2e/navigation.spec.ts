@@ -9,6 +9,7 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
   test('navigates across Home, Explore, Programming Lesson, Data & SQL Lab, Cybersecurity Lab, Visual AI Builder, Projects, and My Progress', async ({
     page,
   }) => {
+    test.setTimeout(45000)
     const consoleErrors: string[] = []
     page.on('pageerror', (err) => consoleErrors.push(err.message))
 
@@ -57,6 +58,14 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
       .click()
     await page.getByRole('button', { name: /Check Quick Check answers/i }).click()
     await expect(page.getByText(/Score: 2 \/ 2/i)).toBeVisible()
+
+    // 3b. Verify non-blocking Achievement Celebration banner triggers on genuine mission completion
+    const celebrationBanner = page.getByRole('region', {
+      name: /Achievement unlocked: Logic Architect/i,
+    })
+    await expect(celebrationBanner).toBeVisible()
+    await celebrationBanner.getByRole('button', { name: /Keep Exploring/i }).click()
+    await expect(celebrationBanner).toBeHidden()
 
     // 4. Explore Domains view
     await page.getByRole('link', { name: /Explore Worlds/i }).first().click()
@@ -156,6 +165,10 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     // 2. Programming Track Intro
     await page.goto('/learn/programming')
     await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
+      'Programming World'
+    )
+    await expect(page.getByText(/I'm Kofi, but everyone here calls me BYTE/i)).toBeVisible()
     await expect(
       page.getByRole('heading', { name: 'Programming & Software Development' })
     ).toBeVisible()
@@ -168,6 +181,10 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     // 3. AI & ML Track Intro + First Activity
     await page.goto('/learn/artificial-intelligence')
     await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
+      'AI & ML World'
+    )
+    await expect(page.getByText(/I'm Zainab, also known as AIDA/i)).toBeVisible()
     await expect(
       page.getByRole('heading', { name: 'Artificial Intelligence & Machine Learning' })
     ).toBeVisible()
@@ -181,6 +198,10 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     // 4. Data Science Track Intro + First Activity
     await page.goto('/learn/data-science')
     await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
+      'Data Science World'
+    )
+    await expect(page.getByText(/I'm Amara, better known as PIXEL/i)).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Data & Data Science' })).toBeVisible()
     await page.getByRole('button', { name: /Cairo/i }).click()
     await expect(page.getByText(/Exactly right! Cairo leads/i)).toBeVisible()
@@ -192,6 +213,10 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     // 5. Cybersecurity Track Intro + First Activity
     await page.goto('/learn/cybersecurity')
     await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toContainText(
+      'Cybersecurity World'
+    )
+    await expect(page.getByText(/I'm Tobi, codename SHIELD/i)).toBeVisible()
     await expect(
       page.getByRole('heading', { name: 'Cybersecurity & Digital Safety' })
     ).toBeVisible()
@@ -277,8 +302,39 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await sidebar.getByRole('button', { name: /Expand navigation sidebar/i }).click()
     await expect(sidebar).toHaveAttribute('data-collapsed', 'false')
 
-    // Mobile drawer test at mobile viewport
+    // Voice mute feedback check on Pip hero controls
+    await page.getByRole('button', { name: /Mute voice narration/i }).click()
+    await page.getByRole('button', { name: /Hear Pip greeting/i }).click()
+    await expect(page.getByText(/Audio is muted/i)).toBeVisible()
+    await page.getByRole('button', { name: /Unmute voice narration/i }).click()
+
+    // Central Audio Settings popover check
+    await page.getByRole('button', { name: /Audio & Voice Settings/i }).click()
+    await expect(page.getByRole('dialog', { name: 'Audio preferences' })).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // Floating Pip Companion contextual help & minimise/restore
+    await page.getByRole('button', { name: /Ask Pip companion for help/i }).click()
+    const pipDialog = page.getByRole('dialog', { name: 'Pip learning companion' })
+    await expect(pipDialog).toBeVisible()
+    await pipDialog.getByRole('button', { name: /Give me a hint/i }).click()
+    await expect(pipDialog.getByText(/Hint for Tech Playground/i)).toBeVisible()
+    await pipDialog.getByRole('button', { name: /Minimise Pip companion/i }).click()
+    await expect(page.getByRole('button', { name: /Restore Pip companion/i })).toBeVisible()
+    await page.getByRole('button', { name: /Restore Pip companion/i }).click()
+
+    // Tablet & Mobile viewport responsive checks (no horizontal overflow)
+    await page.setViewportSize({ width: 768, height: 1024 })
+    const tabletOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    )
+    expect(tabletOverflow).toBe(false)
+
     await page.setViewportSize({ width: 390, height: 844 })
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    )
+    expect(mobileOverflow).toBe(false)
     await expect(sidebar).toBeHidden()
     await page.getByRole('button', { name: /Open navigation menu/i }).click()
     const drawer = page.getByRole('dialog', { name: 'Mobile navigation' })

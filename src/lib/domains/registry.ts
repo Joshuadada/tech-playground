@@ -16,7 +16,7 @@ export const LEARNING_DOMAINS: LearningDomainDefinition[] = [
     status: 'active',
     accent: 'teal',
     difficultyRange: 'Beginner → Intermediate',
-    prerequisites: 'None — designed for first-time learners',
+    prerequisites: 'None - designed for first-time learners',
     estimatedHours: 2,
     lessonCount: 6,
     labCount: 1,
@@ -39,7 +39,7 @@ export const LEARNING_DOMAINS: LearningDomainDefinition[] = [
     status: 'active',
     accent: 'purple',
     difficultyRange: 'Beginner → Intermediate',
-    prerequisites: 'None — accessible visual entry point (no coding required)',
+    prerequisites: 'None - accessible visual entry point (no coding required)',
     estimatedHours: 2,
     lessonCount: 6,
     labCount: 3,
@@ -58,11 +58,11 @@ export const LEARNING_DOMAINS: LearningDomainDefinition[] = [
     shortName: 'Data Science',
     tagline: 'Clean tables, discover patterns with live charts, and query databases with SQL.',
     description:
-      'Learn how raw records become meaningful insight. Filter, sort, visualise, and query relatable real-world datasets—from Lagos weather logs to student study habits—right in your browser.',
+      'Learn how raw records become meaningful insight. Filter, sort, visualise, and query relatable real-world datasets - from Lagos weather logs to student study habits - right in your browser.',
     status: 'active',
     accent: 'sky',
     difficultyRange: 'Beginner → Intermediate',
-    prerequisites: 'None — basic comfort with numbers and tables',
+    prerequisites: 'None - basic comfort with numbers and tables',
     estimatedHours: 1.5,
     lessonCount: 3,
     labCount: 1,
@@ -85,7 +85,7 @@ export const LEARNING_DOMAINS: LearningDomainDefinition[] = [
     status: 'active',
     accent: 'amber',
     difficultyRange: 'Beginner',
-    prerequisites: 'None — essential for every digital citizen',
+    prerequisites: 'None - essential for every digital citizen',
     estimatedHours: 1,
     lessonCount: 3,
     labCount: 1,
@@ -218,7 +218,7 @@ export const PLAYGROUND_LABS: PlaygroundLabDefinition[] = [
     title: 'Data & SQL Playground',
     shortTitle: 'Data & SQL Lab',
     description:
-      'Filter, sort, chart, and run real SQL queries against interactive datasets—no database setup required.',
+      'Filter, sort, chart, and run real SQL queries against interactive datasets - no database setup required.',
     difficulty: 'beginner',
     targetSection: 'data-lab',
     highlights: ['Interactive sortable tables', 'Dynamic SVG bar charts', 'Safe browser SQL query runner'],
@@ -305,7 +305,7 @@ export const GUIDED_PROJECTS: GuidedProjectDefinition[] = [
     whatYouBuild:
       'A complete visual machine learning pipeline in Blockly that classifies a non-linear XOR dataset with >90% test accuracy.',
     whyItMatters:
-      'XOR proved historically why single-layer perceptrons were not enough—and why hidden layers with non-linear activations unlocked modern deep learning.',
+      'XOR proved historically why single-layer perceptrons were not enough - and why hidden layers with non-linear activations unlocked modern deep learning.',
     conceptsInvolved: ['Datasets & Splits', 'Hidden Layers', 'ReLU Activation', 'Backpropagation'],
     steps: [
       'Launch the Visual AI Builder with the Starter XOR workflow.',
@@ -316,7 +316,7 @@ export const GUIDED_PROJECTS: GuidedProjectDefinition[] = [
     expectedOutcome:
       'A curved decision boundary that cleanly separates opposite diagonal XOR clusters and achieves high unseen test accuracy.',
     experimentBeyond: [
-      'Switch the dataset block to Concentric Circles—how many hidden neurons do you need now?',
+      'Switch the dataset block to Concentric Circles - how many hidden neurons do you need now?',
       'Try raising Learning Rate to 2.5 and observe what happens to the loss curve.',
     ],
     launchSection: 'builder',
@@ -386,7 +386,7 @@ export const GUIDED_PROJECTS: GuidedProjectDefinition[] = [
     whatYouBuild:
       'A three-part defensive security checklist completed inside the interactive Cybersecurity Lab.',
     whyItMatters:
-      'Most real-world account compromises happen through weak passwords or deceptive phishing links—skills anyone can master early.',
+      'Most real-world account compromises happen through weak passwords or deceptive phishing links - skills anyone can master early.',
     conceptsInvolved: ['Password Entropy', 'Phishing Indicators', 'Symmetric Ciphers', 'Digital Hygiene'],
     steps: [
       'Open the Cybersecurity Lab and test 3 sample passwords (never use your real password) to see how length beats complexity alone.',

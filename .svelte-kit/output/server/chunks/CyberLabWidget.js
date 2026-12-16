@@ -73,7 +73,7 @@ function analyzePasswordEntropy(sample) {
 	const feedback = [];
 	if (length === 0) feedback.push("Type a sample password or 4-word passphrase above (never enter your real password).");
 	else {
-		if (!isLongEnough) feedback.push("Increase length to at least 12–16 characters—length grows security exponentially.");
+		if (!isLongEnough) feedback.push("Increase length to at least 12–16 characters - length grows security exponentially.");
 		if (!avoidsCommonPattern) feedback.push("Avoid common sequences or words like \"password\", \"1234\", or \"qwerty\".");
 		if (poolSize <= 26) feedback.push("Mixing words with separators, uppercase letters, or numbers expands the character pool.");
 		if (feedback.length === 0) feedback.push("Great defensive pattern! Pair unique passphrases like this with Multi-Factor Authentication (MFA).");
@@ -125,7 +125,7 @@ var PHISHING_SCENARIOS = [
 		sender: "library@unilag.edu.ng",
 		subject: "Reminder: Book Due on Friday",
 		body: "Hello Student, your borrowed copy of \"Introduction to Algorithms\" is due on Friday. You may renew it in person at the library desk or through the official campus portal.",
-		linkPreview: "No external password link — instructs you to use the official portal directly",
+		linkPreview: "No external password link - instructs you to use the official portal directly",
 		isPhishing: false,
 		clues: [
 			"Matches expected institutional domain (`.edu.ng`)",
@@ -196,7 +196,7 @@ function CyberLabWidget($$renderer, $$props) {
 		Lock($$renderer, { class: "h-4 w-4" });
 		$$renderer.push(`<!----> <span>3. Caesar Encryption Lab</span></button></div> `);
 		if (activeTool() === "password") {
-			$$renderer.push(`<!--[0--><section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base font-bold text-slate-900">Sample Password Entropy Analyser</h3> <p class="text-xs text-slate-600">100% local in your browser. <strong>Test sample passwords only</strong>—never type your
+			$$renderer.push(`<!--[0--><section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base font-bold text-slate-900">Sample Password Entropy Analyser</h3> <p class="text-xs text-slate-600">100% local in your browser. <strong>Test sample passwords only</strong> - never type your
             real account password.</p></div> `);
 			Badge($$renderer, {
 				variant: analysis().strength === "Very Strong" || analysis().strength === "Strong" ? "success" : analysis().strength === "Moderate" ? "warning" : "neutral",
@@ -283,7 +283,7 @@ function CyberLabWidget($$renderer, $$props) {
 			} else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--></section>`);
 		} else {
-			$$renderer.push(`<!--[-1--><section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base font-bold text-slate-900">Interactive Caesar Cipher Lab</h3> <p class="text-xs text-slate-600">Explore how an encryption key shifts letters into unreadable ciphertext—and restores
+			$$renderer.push(`<!--[-1--><section class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base font-bold text-slate-900">Interactive Caesar Cipher Lab</h3> <p class="text-xs text-slate-600">Explore how an encryption key shifts letters into unreadable ciphertext - and restores
             them when decrypted with the matching key.</p></div> <div class="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1"><button type="button"${attr_class(`rounded-lg px-3 py-1 text-xs font-semibold ${cipherMode === "encrypt" ? "bg-slate-900 text-white" : "text-slate-600"}`)}>Encrypt (+${escape_html(shiftKey)})</button> <button type="button"${attr_class(`rounded-lg px-3 py-1 text-xs font-semibold ${cipherMode === "decrypt" ? "bg-slate-900 text-white" : "text-slate-600"}`)}>Decrypt (−${escape_html(shiftKey)})</button></div></div> <div class="grid grid-cols-1 gap-4 md:grid-cols-2"><div class="space-y-2"><label for="cipher-input" class="block text-xs font-semibold text-slate-700">Input Message (${escape_html(cipherMode === "encrypt" ? "Plaintext" : "Ciphertext")})</label> <textarea id="cipher-input" rows="3" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 font-mono text-sm text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none">`);
 			const $$body = escape_html(cipherInput);
 			if ($$body) $$renderer.push(`${$$body}`);

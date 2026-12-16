@@ -10,12 +10,12 @@ import { t as Arrow_right } from "../../../../../../chunks/arrow-right.js";
 import { t as Sparkles } from "../../../../../../chunks/sparkles.js";
 import { t as Flask_conical } from "../../../../../../chunks/flask-conical.js";
 import { t as Icon } from "../../../../../../chunks/Icon.js";
-import { t as progressStore } from "../../../../../../chunks/progress.svelte.js";
+import { r as getGuideByDomain, t as progressStore } from "../../../../../../chunks/progress.svelte.js";
 import { t as safeStorage } from "../../../../../../chunks/storage.js";
-import { n as narrationService, r as Square, t as getVoiceProfileForDomain } from "../../../../../../chunks/narration.svelte.js";
-import { n as getGuideByDomain } from "../../../../../../chunks/character-registry.js";
+import { i as narrationService, n as Volume_2, r as getVoiceProfileForDomain, t as Volume_x } from "../../../../../../chunks/volume-x.js";
 import { t as Play } from "../../../../../../chunks/play.js";
-import { a as MascotSpeechScene, o as Pause, r as ACTIVATION_FUNCTIONS } from "../../../../../../chunks/forward-pass.js";
+import { t as Pause } from "../../../../../../chunks/pause.js";
+import { t as Square } from "../../../../../../chunks/square.js";
 import { t as Rotate_ccw } from "../../../../../../chunks/rotate-ccw.js";
 import { t as Badge } from "../../../../../../chunks/Badge.js";
 import { t as Button } from "../../../../../../chunks/Button.js";
@@ -25,11 +25,12 @@ import { t as MascotPip } from "../../../../../../chunks/MascotPip.js";
 import { t as DataLabWidget } from "../../../../../../chunks/DataLabWidget.js";
 import { t as CyberLabWidget } from "../../../../../../chunks/CyberLabWidget.js";
 import { t as Blocks } from "../../../../../../chunks/blocks.js";
+import { a as MascotSpeechScene, r as ACTIVATION_FUNCTIONS } from "../../../../../../chunks/forward-pass.js";
 import { a as networkExplorerStore, c as Plus, n as NetworkSvgGraph, r as PropagationPlayer, s as Trash, t as NeuronInspectorPanel } from "../../../../../../chunks/NeuronInspectorPanel.js";
 import { n as Layers } from "../../../../../../chunks/x.js";
 import { t as Database } from "../../../../../../chunks/database.js";
 // node_modules/@lucide/svelte/dist/icons/captions.svelte
-var __iconData$4 = {
+var __iconData$2 = {
 	"name": "captions",
 	"size": 24,
 	"node": [["rect", {
@@ -42,13 +43,13 @@ var __iconData$4 = {
 	}], ["path", { "d": "M7 15h4M15 15h2M7 11h2M13 11h4" }]],
 	"aliases": ["subtitles"]
 };
-__iconData$4.node;
+__iconData$2.node;
 function Captions($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$2 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/file-text.svelte
-var __iconData$3 = {
+var __iconData$1 = {
 	"name": "file-text",
 	"size": 24,
 	"node": [
@@ -59,13 +60,13 @@ var __iconData$3 = {
 		["path", { "d": "M16 17H8" }]
 	]
 };
-__iconData$3.node;
+__iconData$1.node;
 function File_text($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$3 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$1 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/message-square-text.svelte
-var __iconData$2 = {
+var __iconData = {
 	"name": "message-square-text",
 	"size": 24,
 	"node": [
@@ -75,38 +76,8 @@ var __iconData$2 = {
 		["path", { "d": "M7 7h8" }]
 	]
 };
-__iconData$2.node;
-function Message_square_text($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$2 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/volume-2.svelte
-var __iconData$1 = {
-	"name": "volume-2",
-	"size": 24,
-	"node": [
-		["path", { "d": "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" }],
-		["path", { "d": "M16 9a5 5 0 0 1 0 6" }],
-		["path", { "d": "M19.364 18.364a9 9 0 0 0 0-12.728" }]
-	]
-};
-__iconData$1.node;
-function Volume_2($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$1 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/volume-x.svelte
-var __iconData = {
-	"name": "volume-x",
-	"size": 24,
-	"node": [
-		["path", { "d": "M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" }],
-		["path", { "d": "m16.5 14.5 5-5" }],
-		["path", { "d": "m16.5 9.5 5 5" }]
-	]
-};
 __iconData.node;
-function Volume_x($$renderer, $$props) {
+function Message_square_text($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData }]));
 }
@@ -161,7 +132,7 @@ function buildLessonScenes(lesson) {
 			label: "4. Quick Check",
 			objective: "Verify your understanding with immediate, encouraging feedback.",
 			headline: "Check Your Understanding",
-			narrationScript: "Ready to test what you just discovered? Answer the quick check below—every answer gives you clear feedback!",
+			narrationScript: "Ready to test what you just discovered? Answer the quick check below - every answer gives you clear feedback!",
 			characterState: "thinking",
 			primaryActionLabel: "Finish & Reflect",
 			awardsXpOnComplete: true
@@ -290,7 +261,7 @@ function AnimatedCharacterStage($$renderer, $$props) {
 			return "ring-slate-200";
 		});
 		$$renderer.push(`<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs sm:p-5"${attr("data-character-state", effectiveState())}><div class="flex flex-col gap-4 sm:flex-row sm:items-start"><div class="flex shrink-0 flex-col items-center gap-1.5"><div class="relative">`);
-		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `${guide().codename} (${guide().fullName}) — ${stateLabels[effectiveState()]}`)}${attr_class(`h-20 w-20 rounded-2xl object-cover ring-3 transition-all duration-300 sm:h-24 sm:w-24 ${stringify(frameClass())}`)}/>`);
+		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `${guide().codename} (${guide().fullName}) - ${stateLabels[effectiveState()]}`)}${attr_class(`h-20 w-20 rounded-2xl object-cover ring-3 transition-all duration-300 sm:h-24 sm:w-24 ${stringify(frameClass())}`)}/>`);
 		else $$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--> `);
 		if (isSpeakingNow()) $$renderer.push(`<!--[0--><div class="absolute -right-1.5 -bottom-1.5 flex h-6 items-end gap-0.5 rounded-full bg-blue-600 px-2 py-1 shadow-sm" aria-label="Audio playing"><span class="animate-voice-bar-1 h-3 w-0.5 origin-bottom rounded-full bg-white"></span> <span class="animate-voice-bar-2 h-3.5 w-0.5 origin-bottom rounded-full bg-white"></span> <span class="animate-voice-bar-3 h-2.5 w-0.5 origin-bottom rounded-full bg-white"></span></div>`);
@@ -1773,7 +1744,7 @@ function _page($$renderer, $$props) {
 		const { data } = $$props;
 		head("6ejp9x", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>${escape_html(data.lessonTitle)} — ${escape_html(data.courseTitle)} | Tech Playground</title>`);
+				$$renderer.push(`<title>${escape_html(data.lessonTitle)} - ${escape_html(data.courseTitle)} | Tech Playground</title>`);
 			});
 		});
 		LearningHubView($$renderer, {});

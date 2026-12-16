@@ -151,7 +151,7 @@
             <div class="aspect-square w-full overflow-hidden bg-slate-900">
               <img
                 src={guide.portraitPath}
-                alt={`${guide.codename} (${guide.fullName}) — ${guide.role}`}
+                alt={`${guide.codename} (${guide.fullName}) - ${guide.role}`}
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
@@ -183,7 +183,7 @@
           Interactive Skill Trees
         </h2>
         <p class="text-xs text-slate-600">
-          Skills update automatically as you master lessons—nothing is artificially locked behind
+          Skills update automatically as you master lessons - nothing is artificially locked behind
           grind.
         </p>
       </div>
@@ -250,7 +250,7 @@
       </div>
       <p class="text-xs text-slate-600 sm:text-sm">
         Combine multiple concepts to solve real engineering mysteries (+200 XP each). Failed
-        attempts give helpful hints—never penalties!
+        attempts give helpful hints - never penalties!
       </p>
     </div>
 
@@ -353,7 +353,7 @@
           </h2>
         </div>
         <p class="text-xs text-slate-600">
-          Shows genuine completed projects from your device—zero fabricated entries.
+          Shows genuine completed projects from your device - zero fabricated entries.
         </p>
       </div>
       <Badge variant="info">{completedProjects.length} / {GUIDED_PROJECTS.length} Built</Badge>

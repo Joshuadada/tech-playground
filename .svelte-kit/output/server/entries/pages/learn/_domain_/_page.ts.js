@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { a as getLessonUrl, n as getDomainMetaBySlug } from "../../../../chunks/routing.js";
+import { o as getLessonUrl, r as getDomainMetaBySlug } from "../../../../chunks/routing.js";
 import { o as getDomainLessons, u as GUIDED_MODULES, v as getDomainById } from "../../../../chunks/curriculum.js";
 // src/lib/domains/track-intros.ts
 var TRACK_INTRO_CONTENT = {
@@ -10,7 +10,7 @@ var TRACK_INTRO_CONTENT = {
 		accentBorder: "border-sky-200",
 		accentPill: "bg-sky-100 text-sky-900",
 		heroStatement: "Turn your ideas into step-by-step instructions computers can bring to life.",
-		simpleExplanation: "Programming is how humans tell computers what to do—from moving a game character to calculating savings goals and automating everyday tasks.",
+		simpleExplanation: "Programming is how humans tell computers what to do - from moving a game character to calculating savings goals and automating everyday tasks.",
 		whatIsField: {
 			headline: "Giving clear, logical instructions to a super-fast machine.",
 			visualAnalogy: "Think of programming like directing a super-literal robot chef: you store ingredients in labelled boxes (variables), check conditions (if/else), repeat steps automatically (loops), and save your favourite recipes (functions).",
@@ -50,7 +50,7 @@ var TRACK_INTRO_CONTENT = {
 			},
 			{
 				title: "Instant Quick Checks",
-				detail: "Get specific, encouraging explanations—never harsh grading."
+				detail: "Get specific, encouraging explanations - never harsh grading."
 			},
 			{
 				title: "Real Mini-Projects",
@@ -69,7 +69,7 @@ var TRACK_INTRO_CONTENT = {
 		whatIsField: {
 			headline: "Teaching computers by showing examples and adjusting weights from mistakes.",
 			visualAnalogy: "Instead of writing 50 strict rules to sort shapes, you show a neural network labelled dots, measure how wrong its guesses are (loss), and nudge its internal dials (weights) downhill until it draws the right boundary.",
-			plainSummary: "Every model in this track runs real forward propagation, backpropagation, and gradient descent right inside your browser—no mock animations."
+			plainSummary: "Every model in this track runs real forward propagation, backpropagation, and gradient descent right inside your browser - no mock animations."
 		},
 		whyLearnIt: [
 			{
@@ -86,11 +86,11 @@ var TRACK_INTRO_CONTENT = {
 			},
 			{
 				title: "Critical AI Literacy",
-				detail: "Know what AI can genuinely do—and where it makes mistakes."
+				detail: "Know what AI can genuinely do - and where it makes mistakes."
 			}
 		],
 		priorExperience: {
-			suitability: "Accessible Visual Entry Point — No Coding Needed!",
+			suitability: "Accessible Visual Entry Point - No Coding Needed!",
 			prerequisites: "Programming is NOT required to start AI Foundations.",
 			reassurance: "You will inspect neurons with sliders, train live models, and assemble Blockly ML pipelines visually."
 		},
@@ -145,7 +145,7 @@ var TRACK_INTRO_CONTENT = {
 			}
 		],
 		priorExperience: {
-			suitability: "Beginner-Friendly — Basic Comfort with Numbers & Tables",
+			suitability: "Beginner-Friendly - Basic Comfort with Numbers & Tables",
 			prerequisites: "No prior database or coding experience needed.",
 			reassurance: "Starter SQL query chips let you run working queries in one click before editing them yourself."
 		},
@@ -175,11 +175,11 @@ var TRACK_INTRO_CONTENT = {
 		accentBorder: "border-amber-200",
 		accentPill: "bg-amber-100 text-amber-950",
 		heroStatement: "Defend accounts, unmask phishing traps, and see how encryption locks secrets.",
-		simpleExplanation: "Cybersecurity teaches you how digital attacks trick people and systems—and how to protect yourself, your family, and the apps you build.",
+		simpleExplanation: "Cybersecurity teaches you how digital attacks trick people and systems - and how to protect yourself, your family, and the apps you build.",
 		whatIsField: {
 			headline: "Protecting people, accounts, and messages across the connected world.",
 			visualAnalogy: "Cybersecurity is digital self-defence: strong passphrases are tough locks, phishing awareness spots strangers in fake uniforms, and encryption puts postcards inside locked metal boxes.",
-			plainSummary: "Every exercise is 100% defensive and safe in your browser—using sample passwords, mock messages, and educational ciphers."
+			plainSummary: "Every exercise is 100% defensive and safe in your browser - using sample passwords, mock messages, and educational ciphers."
 		},
 		whyLearnIt: [
 			{
@@ -200,9 +200,9 @@ var TRACK_INTRO_CONTENT = {
 			}
 		],
 		priorExperience: {
-			suitability: "Essential for Everyone — Zero Technical Prerequisites",
+			suitability: "Essential for Everyone - Zero Technical Prerequisites",
 			prerequisites: "No coding or networking background required.",
-			reassurance: "All labs run safely on mock inputs—never enter real passwords or personal details."
+			reassurance: "All labs run safely on mock inputs - never enter real passwords or personal details."
 		},
 		howYouLearn: [
 			{

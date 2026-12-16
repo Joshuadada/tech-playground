@@ -36,7 +36,7 @@
 <div class="space-y-6">
   <PageHeader
     title="Guided Practical Projects"
-    description="Move beyond reading—apply what you learned to build working simulations, models, dashboards, and security audits."
+    description="Move beyond reading - apply what you learned to build working simulations, models, dashboards, and security audits."
   >
     {#snippet badge()}
       <Badge variant="info">

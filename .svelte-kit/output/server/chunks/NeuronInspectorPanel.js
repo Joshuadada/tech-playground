@@ -3,15 +3,17 @@ import { t as cn } from "./cn.js";
 import { t as Icon } from "./Icon.js";
 import { t as Arrow_right } from "./arrow-right.js";
 import { t as Circle_check } from "./circle-check.js";
-import { n as createDefaultWeightsAndBiases, o as Pause, s as Gauge, t as computeForwardPass } from "./forward-pass.js";
+import { n as createDefaultWeightsAndBiases, o as Gauge, t as computeForwardPass } from "./forward-pass.js";
+import { t as Info } from "./info.js";
 import { t as X } from "./x.js";
+import { t as Pause } from "./pause.js";
 import { t as Play } from "./play.js";
 import { t as Rotate_ccw } from "./rotate-ccw.js";
 import { t as Sparkles } from "./sparkles.js";
 import { t as Button } from "./Button.js";
 import { t as Badge } from "./Badge.js";
 // node_modules/@lucide/svelte/dist/icons/calculator.svelte
-var __iconData$6 = {
+var __iconData$5 = {
 	"name": "calculator",
 	"size": 24,
 	"node": [
@@ -43,13 +45,13 @@ var __iconData$6 = {
 		["path", { "d": "M8 18h.01" }]
 	]
 };
-__iconData$6.node;
+__iconData$5.node;
 function Calculator($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$6 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$5 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/circle-dot.svelte
-var __iconData$5 = {
+var __iconData$4 = {
 	"name": "circle-dot",
 	"size": 24,
 	"node": [["circle", {
@@ -62,27 +64,8 @@ var __iconData$5 = {
 		"r": "10"
 	}]]
 };
-__iconData$5.node;
-function Circle_dot($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$5 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/info.svelte
-var __iconData$4 = {
-	"name": "info",
-	"size": 24,
-	"node": [
-		["circle", {
-			"cx": "12",
-			"cy": "12",
-			"r": "10"
-		}],
-		["path", { "d": "M12 16v-4" }],
-		["path", { "d": "M12 8h.01" }]
-	]
-};
 __iconData$4.node;
-function Info($$renderer, $$props) {
+function Circle_dot($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
 }

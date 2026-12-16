@@ -4,16 +4,16 @@ import { t as Award } from "../../chunks/award.js";
 import { t as Compass } from "../../chunks/compass.js";
 import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
 import { a as getDomainLessonById, h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, r as PROGRAMMING_LESSONS, u as GUIDED_MODULES } from "../../chunks/curriculum.js";
-import { a as getLessonUrl, s as getProjectUrl, t as getActiveDomainSummaries } from "../../chunks/routing.js";
-import { a as DAILY_DISCOVERIES, n as ACHIEVEMENT_DEFINITIONS, o as computeLevelProgress, t as progressStore } from "../../chunks/progress.svelte.js";
+import { c as getProjectUrl, o as getLessonUrl, t as getActiveDomainSummaries } from "../../chunks/routing.js";
+import { c as computeLevelProgress, i as ACHIEVEMENT_DEFINITIONS, r as getGuideByDomain, s as DAILY_DISCOVERIES, t as progressStore } from "../../chunks/progress.svelte.js";
 import { t as navigationStore } from "../../chunks/navigation.svelte.js";
 import { t as Button } from "../../chunks/Button.js";
 import { t as Play } from "../../chunks/play.js";
-import { n as narrationService, r as Square } from "../../chunks/narration.svelte.js";
+import { t as Square } from "../../chunks/square.js";
 import { t as Sparkles } from "../../chunks/sparkles.js";
+import { i as narrationService, n as Volume_2, t as Volume_x } from "../../chunks/volume-x.js";
 import { t as MascotPip } from "../../chunks/MascotPip.js";
 import { t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
-import { n as getGuideByDomain } from "../../chunks/character-registry.js";
 import { t as Badge } from "../../chunks/Badge.js";
 import { t as Globe } from "../../chunks/globe.js";
 import { t as Cpu } from "../../chunks/cpu.js";
@@ -40,7 +40,7 @@ function HomepageHero($$renderer, $$props) {
 		});
 		$$renderer.push(`<!----> <span>${escape_html(avatar().displayName)}</span> <span class="rounded-full bg-cyan-400/20 px-2 py-0.5 text-[10px] font-extrabold text-cyan-200">Lvl ${escape_html(levelInfo().level)} • ${escape_html(levelInfo().currentXp)} XP</span></a> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-3 py-1 text-sky-200 ring-1 ring-sky-400/30">`);
 		Sparkles($$renderer, { class: "h-3.5 w-3.5 text-cyan-300" });
-		$$renderer.push(`<!----> ${escape_html(isReturning() ? levelInfo().title : "Welcome to Tech Playground!")}</span></div> <div class="space-y-2.5"><h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Your next discovery starts here.</h1> <p class="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Explore technology. Experiment with ideas. Build things that matter—across Programming,
+		$$renderer.push(`<!----> ${escape_html(isReturning() ? levelInfo().title : "Welcome to Tech Playground!")}</span></div> <div class="space-y-2.5"><h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Your next discovery starts here.</h1> <p class="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Explore technology. Experiment with ideas. Build things that matter - across Programming,
           AI, Data Science, and Cybersecurity.</p></div> <div class="flex flex-wrap items-center gap-3 pt-1">`);
 		Button($$renderer, {
 			variant: "primary",
@@ -85,7 +85,20 @@ function HomepageHero($$renderer, $$props) {
 			Play($$renderer, { class: "h-3 w-3" });
 			$$renderer.push(`<!----> <span>Hear Pip</span>`);
 		}
-		$$renderer.push(`<!--]--></button> <a href="/dashboard/passport" class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Customise Avatar →</a></div></div></div></div></div></div></section>`);
+		$$renderer.push(`<!--]--></button> <button type="button"${attr("aria-pressed", narrationService.prefs.muted)}${attr("aria-label", narrationService.prefs.muted ? "Unmute voice narration" : "Mute voice narration")} class="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white">`);
+		if (narrationService.prefs.muted) {
+			$$renderer.push("<!--[0-->");
+			Volume_x($$renderer, { class: "h-3.5 w-3.5 text-amber-300" });
+			$$renderer.push(`<!----> <span>Muted</span>`);
+		} else {
+			$$renderer.push("<!--[-1-->");
+			Volume_2($$renderer, { class: "h-3.5 w-3.5 text-cyan-300" });
+			$$renderer.push(`<!----> <span class="sr-only">Sound on</span>`);
+		}
+		$$renderer.push(`<!--]--></button> <a href="/dashboard/passport" class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Customise Avatar →</a></div> `);
+		if (narrationService.notice && narrationService.activeCharacterId === "pip") $$renderer.push(`<!--[0--><p role="status" aria-live="polite" class="text-[11px] font-medium text-amber-200">${escape_html(narrationService.notice)}</p>`);
+		else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--></div></div></div></div></div></section>`);
 	});
 }
 // src/lib/features/dashboard/CurrentAdventureBanner.svelte
@@ -267,7 +280,7 @@ function DailyDiscoveryCard($$renderer, $$props) {
 			$$renderer.push(`<button type="button"${attr("aria-label", `Select discovery puzzle ${i + 1}: ${d.title}`)}${attr_class(`h-7 w-7 rounded-full text-xs font-bold transition-colors ${i === puzzleIdx ? "bg-slate-900 text-white" : done ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`)}>${escape_html(i + 1)}</button>`);
 		}
 		$$renderer.push(`<!--]--></div></div> <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">`);
-		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `${guide().codename} — ${guide().role}`)}${attr_class(`h-16 w-16 shrink-0 rounded-2xl border-2 object-cover shadow-xs ${stringify(guide().accentBorderClass)}`)}/>`);
+		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `${guide().codename} - ${guide().role}`)}${attr_class(`h-16 w-16 shrink-0 rounded-2xl border-2 object-cover shadow-xs ${stringify(guide().accentBorderClass)}`)}/>`);
 		else $$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--> <div class="flex-1 space-y-3"><div><p${attr_class(`text-[11px] font-bold uppercase ${stringify(guide().accentTextClass)}`)}>${escape_html(guide().codename)} asks:</p> <h3 id="daily-discovery-heading" class="text-base font-bold text-slate-900">${escape_html(puzzle().title)}</h3> <p class="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">${escape_html(puzzle().prompt)}</p></div> <div class="grid grid-cols-1 gap-2 sm:grid-cols-3"><!--[-->`);
 		const each_array_1 = ensure_array_like(puzzle().options);
@@ -277,7 +290,7 @@ function DailyDiscoveryCard($$renderer, $$props) {
 		}
 		$$renderer.push(`<!--]--></div> <div class="flex flex-wrap items-center justify-between gap-2"><button type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline">`);
 		Lightbulb($$renderer, { class: "h-3.5 w-3.5" });
-		$$renderer.push(`<!----> <span>${escape_html("Need a hint?")}</span></button> <span class="text-[11px] text-slate-400">Optional curiosity challenge — skipping never erases your progress.</span></div> `);
+		$$renderer.push(`<!----> <span>${escape_html("Need a hint?")}</span></button> <span class="text-[11px] text-slate-400">Optional curiosity challenge - skipping never erases your progress.</span></div> `);
 		$$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--> `);
 		$$renderer.push("<!--[-1-->");
@@ -349,7 +362,7 @@ function DashboardView($$renderer, $$props) {
 		RobotGridMiniActivity($$renderer, {});
 		$$renderer.push(`<!----> `);
 		DailyDiscoveryCard($$renderer, {});
-		$$renderer.push(`<!----></section> <section aria-labelledby="build-showcase-heading" class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-2"><div><h2 id="build-showcase-heading" class="text-xl font-extrabold tracking-tight text-slate-900">Creator’s Laboratory — Build Something Real</h2> <p class="mt-0.5 text-sm text-slate-600">Apply your skills to create working simulations, neural classifiers, dashboards, and
+		$$renderer.push(`<!----></section> <section aria-labelledby="build-showcase-heading" class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-2"><div><h2 id="build-showcase-heading" class="text-xl font-extrabold tracking-tight text-slate-900">Creator’s Laboratory - Build Something Real</h2> <p class="mt-0.5 text-sm text-slate-600">Apply your skills to create working simulations, neural classifiers, dashboards, and
           security audits.</p></div> `);
 		Button($$renderer, {
 			variant: "ghost",
@@ -389,7 +402,7 @@ function DashboardView($$renderer, $$props) {
 function _page($$renderer) {
 	head("1uha8ag", $$renderer, ($$renderer) => {
 		$$renderer.title(($$renderer) => {
-			$$renderer.push(`<title>Tech Playground — Interactive Technology Learning Ecosystem</title>`);
+			$$renderer.push(`<title>Tech Playground - Interactive Technology Learning Ecosystem</title>`);
 		});
 	});
 	DashboardView($$renderer, {});

@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.lessonTitle} — {data.courseTitle} | Tech Playground</title>
+  <title>{data.lessonTitle} - {data.courseTitle} | Tech Playground</title>
 </svelte:head>
 
 <LearningHubView />

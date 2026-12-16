@@ -16,7 +16,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.project.title} — Guided Project | Tech Playground</title>
+  <title>{data.project.title} - Guided Project | Tech Playground</title>
 </svelte:head>
 
 <div class="space-y-6">

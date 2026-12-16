@@ -73,7 +73,7 @@
     {#if guide.portraitPath}
       <img
         src={guide.portraitPath}
-        alt={`${guide.codename} — ${guide.role}`}
+        alt={`${guide.codename} - ${guide.role}`}
         class="h-16 w-16 shrink-0 rounded-2xl border-2 object-cover shadow-xs {guide.accentBorderClass}"
       />
     {/if}
@@ -116,7 +116,7 @@
           <span>{showHint ? 'Hide hint' : 'Need a hint?'}</span>
         </button>
         <span class="text-[11px] text-slate-400">
-          Optional curiosity challenge — skipping never erases your progress.
+          Optional curiosity challenge - skipping never erases your progress.
         </span>
       </div>
 
@@ -137,7 +137,7 @@
           {#if isCorrect}
             {puzzle.explanation}
           {:else}
-            Not quite! Let’s examine that again—check {guide.codename}’s hint above and try another
+            Not quite! Let’s examine that again - check {guide.codename}’s hint above and try another
             option.
           {/if}
         </p>

@@ -14,7 +14,7 @@
   href="/"
   onclick={() => onNavigate?.()}
   aria-label="Tech Playground Home"
-  title={collapsed ? 'Tech Playground — Interactive Tech Ecosystem' : undefined}
+  title={collapsed ? 'Tech Playground - Interactive Tech Ecosystem' : undefined}
   class={cn(
     'group flex items-center gap-3 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',
     collapsed ? 'justify-center p-1' : 'min-w-0 pr-1'

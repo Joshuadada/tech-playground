@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { o as getProjectBySlug } from "../../../../chunks/routing.js";
+import { s as getProjectBySlug } from "../../../../chunks/routing.js";
 import { v as getDomainById } from "../../../../chunks/curriculum.js";
 // src/routes/projects/[projectSlug]/+page.ts
 var load = ({ params }) => {

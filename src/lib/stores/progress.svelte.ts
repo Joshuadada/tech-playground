@@ -1,4 +1,5 @@
 import {
+  ACHIEVEMENT_DEFINITIONS,
   INITIAL_USER_PROGRESS,
   type AchievementId,
   type PersistedUserData,
@@ -6,10 +7,14 @@ import {
 import type { ActiveDomainId } from '../types/domain'
 import {
   DEFAULT_LEARNER_AVATAR,
+  XP_RULES,
+  computeLevelProgress,
   processLearningEvent,
   type LearnerAvatarConfig,
   type LearningEvent,
 } from '../features/gamification/gamification-engine'
+import { getGuideByDomain } from '../features/characters/character-registry'
+import { experienceBus } from '../features/experience/event-bus'
 import { safeStorage } from '../utils/storage'
 
 const STORAGE_KEY = 'ai_playground_user_progress_v1'
@@ -121,13 +126,40 @@ class ProgressStore {
     safeStorage.set(STORAGE_KEY, $state.snapshot(this.data), SCHEMA_VERSION)
   }
 
-  private applyXpEvent(event: LearningEvent): boolean {
+  private applyXpEvent(event: LearningEvent, reason?: string): boolean {
+    const prevLevel = computeLevelProgress(this.data.xpLedger.totalXp).level
     const res = processLearningEvent(this.data.xpLedger, event)
     if (!res.wasDuplicate) {
       this.data.xpLedger = res.nextLedger
+      if (typeof window !== 'undefined' && reason && res.awardedXp > 0) {
+        const nextLevelInfo = computeLevelProgress(res.nextLedger.totalXp)
+        experienceBus.emit({
+          type: 'xp_earned',
+          amount: res.awardedXp,
+          reason,
+          newTotalXp: res.nextLedger.totalXp,
+          leveledUp: nextLevelInfo.level > prevLevel,
+          newLevel: nextLevelInfo.level,
+          levelTitle: nextLevelInfo.title,
+          dedupeKey: `${event.type}:${event.targetId}`,
+        })
+      }
       return true
     }
     return false
+  }
+
+  private emitAchievementUnlocked(achievementId: AchievementId): void {
+    if (typeof window === 'undefined') return
+    const def = ACHIEVEMENT_DEFINITIONS.find((a) => a.id === achievementId)
+    if (!def) return
+    experienceBus.emit({
+      type: 'achievement_unlocked',
+      achievementId,
+      title: def.title,
+      description: def.description,
+      xpBonus: XP_RULES.achievement_earned,
+    })
   }
 
   completeModule(moduleId: string): void {
@@ -137,7 +169,12 @@ class ProgressStore {
       changed = true
     }
 
-    if (this.applyXpEvent({ type: 'lesson_completed', targetId: moduleId })) {
+    if (
+      this.applyXpEvent(
+        { type: 'lesson_completed', targetId: moduleId },
+        'Mission completed!'
+      )
+    ) {
       changed = true
     }
 
@@ -145,6 +182,7 @@ class ProgressStore {
     if (mappedAchievement && !this.data.earnedAchievementIds.includes(mappedAchievement)) {
       this.data.earnedAchievementIds = [...this.data.earnedAchievementIds, mappedAchievement]
       this.applyXpEvent({ type: 'achievement_earned', targetId: mappedAchievement })
+      this.emitAchievementUnlocked(mappedAchievement)
       changed = true
     }
 
@@ -160,12 +198,18 @@ class ProgressStore {
       this.data.completedProjectIds = [...this.data.completedProjectIds, projectId]
       changed = true
     }
-    if (this.applyXpEvent({ type: 'project_completed', targetId: projectId })) {
+    if (
+      this.applyXpEvent(
+        { type: 'project_completed', targetId: projectId },
+        'Guided project completed!'
+      )
+    ) {
       changed = true
     }
     if (!this.data.earnedAchievementIds.includes('project-maker')) {
       this.data.earnedAchievementIds = [...this.data.earnedAchievementIds, 'project-maker']
       this.applyXpEvent({ type: 'achievement_earned', targetId: 'project-maker' })
+      this.emitAchievementUnlocked('project-maker')
       changed = true
     }
     if (changed) {
@@ -180,7 +224,12 @@ class ProgressStore {
       this.data.completedDailyIds = [...this.data.completedDailyIds, dailyId]
       changed = true
     }
-    if (this.applyXpEvent({ type: 'daily_discovery_completed', targetId: dailyId })) {
+    if (
+      this.applyXpEvent(
+        { type: 'daily_discovery_completed', targetId: dailyId },
+        'Daily discovery solved!'
+      )
+    ) {
       changed = true
     }
     if (changed) {
@@ -195,7 +244,12 @@ class ProgressStore {
       this.data.completedBossIds = [...this.data.completedBossIds, bossId]
       changed = true
     }
-    if (this.applyXpEvent({ type: 'boss_challenge_completed', targetId: bossId })) {
+    if (
+      this.applyXpEvent(
+        { type: 'boss_challenge_completed', targetId: bossId },
+        'Boss challenge conquered!'
+      )
+    ) {
       changed = true
     }
     if (changed) {
@@ -206,12 +260,21 @@ class ProgressStore {
 
   markDomainVisited(domainId: ActiveDomainId): void {
     let changed = false
-    if (!this.data.visitedDomainIds.includes(domainId)) {
+    const isFirstVisit = !this.data.visitedDomainIds.includes(domainId)
+    if (isFirstVisit) {
       this.data.visitedDomainIds = [...this.data.visitedDomainIds, domainId]
       changed = true
     }
     if (this.applyXpEvent({ type: 'domain_explored', targetId: domainId })) {
       changed = true
+    }
+    if (isFirstVisit && typeof window !== 'undefined') {
+      const guide = getGuideByDomain(domainId)
+      experienceBus.emit({
+        type: 'domain_visited',
+        domainId,
+        worldName: guide.worldName,
+      })
     }
     if (changed) {
       this.data.lastActiveDate = new Date().toISOString()
@@ -237,6 +300,7 @@ class ProgressStore {
     if (!this.data.earnedAchievementIds.includes(achievementId)) {
       this.data.earnedAchievementIds = [...this.data.earnedAchievementIds, achievementId]
       this.applyXpEvent({ type: 'achievement_earned', targetId: achievementId })
+      this.emitAchievementUnlocked(achievementId)
       this.data.lastActiveDate = new Date().toISOString()
       this.persist()
     }

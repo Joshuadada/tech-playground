@@ -17,7 +17,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
       'Trace how a computer executes instructions strictly one line at a time',
       'Debug an out-of-order sequence of steps',
     ],
-    prerequisites: ['None — start right here!'],
+    prerequisites: ['None - start right here!'],
     technicalDeepDive:
       'A computer processor (CPU) executes a fetch–decode–execute cycle using an instruction pointer (program counter). Programs are deterministic state machines: given the same starting state and ordered instructions, the CPU produces the exact same result every time.',
     mascotDialogue:
@@ -103,7 +103,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
     technicalDeepDive:
       'In JavaScript and Python, variables bind human-readable identifiers to values in memory. Dynamic typing attaches the type (number, string, boolean) to the runtime value, while operators behave differently depending on type (e.g., numeric addition vs. string concatenation).',
     mascotDialogue:
-      'Imagine a shelf of labelled storage boxes! Each variable has a name on the outside and a value inside—and you can swap what is inside at any moment.',
+      'Imagine a shelf of labelled storage boxes! Each variable has a name on the outside and a value inside - and you can swap what is inside at any moment.',
     whatYouWillLearn: {
       headline: 'Variables are labelled containers that hold data your program can read and change.',
       analogy:
@@ -175,7 +175,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
     ],
     prerequisites: ['Variables & Types'],
     technicalDeepDive:
-      'Conditional branching evaluates a boolean predicate expression and jumps the instruction pointer to either the consequent branch or the alternate branch—skipping the other path completely.',
+      'Conditional branching evaluates a boolean predicate expression and jumps the instruction pointer to either the consequent branch or the alternate branch - skipping the other path completely.',
     mascotDialogue:
       'Life is full of forks in the road! If it is raining, take an umbrella; else, wear sunglasses. Conditionals give programs that exact decision power.',
     whatYouWillLearn: {
@@ -255,7 +255,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
     technicalDeepDive:
       'Counted (`for`) and condition-controlled (`while`) loops evaluate a loop invariant and termination guard on every iteration. Accumulator patterns fold a sequence of values into a single summary state.',
     mascotDialogue:
-      'Need to send 500 invitations or add up 30 days of rainfall? Never write the same line 500 times—let a loop repeat it cleanly!',
+      'Need to send 500 invitations or add up 30 days of rainfall? Never write the same line 500 times - let a loop repeat it cleanly!',
     whatYouWillLearn: {
       headline: 'Loops repeat a block of instructions automatically until a stopping rule is met.',
       analogy:
@@ -404,7 +404,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
     difficulty: 'intermediate',
     estimatedMinutes: 12,
     summary:
-      'Combine variables, conditionals, loops, and functions to solve real problems—and inspect the live JavaScript behind every visual step.',
+      'Combine variables, conditionals, loops, and functions to solve real problems - and inspect the live JavaScript behind every visual step.',
     objectives: [
       'Translate a plain-English problem into structured steps',
       'Read equivalent JavaScript code side-by-side with visual instruction steps',
@@ -412,7 +412,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
     ],
     prerequisites: ['Functions & Reuse'],
     technicalDeepDive:
-      'Computational decomposition breaks a complex specification into input parsing, state transitions, edge-case guards, and verifiable test assertions—the exact foundation of software engineering.',
+      'Computational decomposition breaks a complex specification into input parsing, state transitions, edge-case guards, and verifiable test assertions - the exact foundation of software engineering.',
     mascotDialogue:
       'You have all four programming superpowers now: sequence, variables, conditions, and loops! Let’s combine them and peek at the real JavaScript code.',
     whatYouWillLearn: {
@@ -471,7 +471,7 @@ export const PROGRAMMING_LESSONS: DomainLessonDefinition[] = [
         ],
         correctIndex: 1,
         explanation:
-          'Visual blocks and text code share the exact same computational building blocks—learning the logic transfers across every language.',
+          'Visual blocks and text code share the exact same computational building blocks - learning the logic transfers across every language.',
       },
     ],
     reflectPrompt:
@@ -495,7 +495,7 @@ export const DATA_LESSONS: DomainLessonDefinition[] = [
       'Spot missing or messy values during data cleaning',
       'Interpret mean, minimum, maximum, and count',
     ],
-    prerequisites: ['None — open to all beginners'],
+    prerequisites: ['None - open to all beginners'],
     technicalDeepDive:
       'Tabular datasets represent relations R ⊆ D₁ × D₂ × … × Dₖ where each row is a tuple (observation) and each column has a consistent domain type (categorical, numeric, temporal). Summary statistics compress distributions into central tendency and spread.',
     mascotDialogue:
@@ -586,7 +586,7 @@ export const DATA_LESSONS: DomainLessonDefinition[] = [
       analogy:
         'A bar chart is like lining up stacks of coins side by side: you can tell which stack is tallest instantly without counting every single coin.',
       whyItMatters:
-        'Good charts help scientists, engineers, and leaders communicate evidence clearly—and help you spot misleading graphs in the news.',
+        'Good charts help scientists, engineers, and leaders communicate evidence clearly - and help you spot misleading graphs in the news.',
       keyTerms: [
         {
           term: 'Axis',
@@ -721,7 +721,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
       'Understand why reused or dictionary passwords fail quickly',
       'Explain how Multi-Factor Authentication (MFA) adds a second lock',
     ],
-    prerequisites: ['None — essential digital safety foundation'],
+    prerequisites: ['None - essential digital safety foundation'],
     technicalDeepDive:
       'Information entropy H = L · log₂(N) bits estimates brute-force search space size 2ᴴ, where L is password length and N is the character alphabet size. Modern systems store salted cryptographic hashes (e.g., Argon2id) rather than plaintext passwords.',
     mascotDialogue:
@@ -729,7 +729,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
     whatYouWillLearn: {
       headline: 'Long, unique passphrases paired with Multi-Factor Authentication are your strongest everyday defence.',
       analogy:
-        'A short password like `P@ss1!` is like a 4-digit padlock—fast to try every combination. A 4-word passphrase like `mango-river-planet-kite` is like a vault with trillions of combinations, yet still easy for humans to remember.',
+        'A short password like `P@ss1!` is like a 4-digit padlock - fast to try every combination. A 4-word passphrase like `mango-river-planet-kite` is like a vault with trillions of combinations, yet still easy for humans to remember.',
       whyItMatters:
         'Weak or reused passwords are one of the leading causes of compromised email, social media, and banking accounts.',
       keyTerms: [
@@ -747,7 +747,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
         },
         {
           term: 'Password Reuse',
-          plainMeaning: 'Using the same password on multiple sites—if one leaks, all are at risk.',
+          plainMeaning: 'Using the same password on multiple sites - if one leaks, all are at risk.',
         },
       ],
     },
@@ -867,7 +867,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
     difficulty: 'beginner',
     estimatedMinutes: 8,
     summary:
-      'Transform readable plaintext into scrambled ciphertext using an interactive cipher key—and understand why modern HTTPS uses strong math.',
+      'Transform readable plaintext into scrambled ciphertext using an interactive cipher key - and understand why modern HTTPS uses strong math.',
     objectives: [
       'Distinguish plaintext, ciphertext, and encryption keys',
       'Encrypt and decrypt messages using an interactive shift cipher',
@@ -877,7 +877,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
     technicalDeepDive:
       'Symmetric encryption E_k(m) = c and decryption D_k(c) = m require a shared secret key k. While a Caesar cipher shifts letters mod 26 (easily broken by frequency analysis or trying all 25 keys), modern AES-256 uses a 2²⁵⁶ keyspace and TLS/HTTPS uses public-key exchange to agree on session keys safely.',
     mascotDialogue:
-      'Whenever you send a message across Wi-Fi or the internet, encryption scrambles it so eavesdroppers only see gibberish—while your friend with the key reads it clearly!',
+      'Whenever you send a message across Wi-Fi or the internet, encryption scrambles it so eavesdroppers only see gibberish - while your friend with the key reads it clearly!',
     whatYouWillLearn: {
       headline: 'Encryption uses a mathematical rule and a secret key to turn readable messages into unreadable ciphertext.',
       analogy:
@@ -908,7 +908,7 @@ export const CYBER_LESSONS: DomainLessonDefinition[] = [
       steps: [
         'Type a short message like "HELLO TECH" and slide the Shift Key from 0 to 13.',
         'Watch each letter shift forward around the A–Z alphabet wheel.',
-        'Switch to Decrypt mode with the same key to verify the original message is restored—then try the wrong key!',
+        'Switch to Decrypt mode with the same key to verify the original message is restored - then try the wrong key!',
       ],
     },
     quickCheck: [

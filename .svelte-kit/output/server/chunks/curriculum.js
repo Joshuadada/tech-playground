@@ -9,7 +9,7 @@ var LEARNING_DOMAINS = [
 		status: "active",
 		accent: "teal",
 		difficultyRange: "Beginner → Intermediate",
-		prerequisites: "None — designed for first-time learners",
+		prerequisites: "None - designed for first-time learners",
 		estimatedHours: 2,
 		lessonCount: 6,
 		labCount: 1,
@@ -31,7 +31,7 @@ var LEARNING_DOMAINS = [
 		status: "active",
 		accent: "purple",
 		difficultyRange: "Beginner → Intermediate",
-		prerequisites: "None — accessible visual entry point (no coding required)",
+		prerequisites: "None - accessible visual entry point (no coding required)",
 		estimatedHours: 2,
 		lessonCount: 6,
 		labCount: 3,
@@ -49,11 +49,11 @@ var LEARNING_DOMAINS = [
 		name: "Data & Data Science",
 		shortName: "Data Science",
 		tagline: "Clean tables, discover patterns with live charts, and query databases with SQL.",
-		description: "Learn how raw records become meaningful insight. Filter, sort, visualise, and query relatable real-world datasets—from Lagos weather logs to student study habits—right in your browser.",
+		description: "Learn how raw records become meaningful insight. Filter, sort, visualise, and query relatable real-world datasets - from Lagos weather logs to student study habits - right in your browser.",
 		status: "active",
 		accent: "sky",
 		difficultyRange: "Beginner → Intermediate",
-		prerequisites: "None — basic comfort with numbers and tables",
+		prerequisites: "None - basic comfort with numbers and tables",
 		estimatedHours: 1.5,
 		lessonCount: 3,
 		labCount: 1,
@@ -75,7 +75,7 @@ var LEARNING_DOMAINS = [
 		status: "active",
 		accent: "amber",
 		difficultyRange: "Beginner",
-		prerequisites: "None — essential for every digital citizen",
+		prerequisites: "None - essential for every digital citizen",
 		estimatedHours: 1,
 		lessonCount: 3,
 		labCount: 1,
@@ -205,7 +205,7 @@ var PLAYGROUND_LABS = [
 		domainId: "data-science",
 		title: "Data & SQL Playground",
 		shortTitle: "Data & SQL Lab",
-		description: "Filter, sort, chart, and run real SQL queries against interactive datasets—no database setup required.",
+		description: "Filter, sort, chart, and run real SQL queries against interactive datasets - no database setup required.",
 		difficulty: "beginner",
 		targetSection: "data-lab",
 		highlights: [
@@ -294,7 +294,7 @@ var GUIDED_PROJECTS = [
 		difficulty: "beginner",
 		estimatedMinutes: 15,
 		whatYouBuild: "A complete visual machine learning pipeline in Blockly that classifies a non-linear XOR dataset with >90% test accuracy.",
-		whyItMatters: "XOR proved historically why single-layer perceptrons were not enough—and why hidden layers with non-linear activations unlocked modern deep learning.",
+		whyItMatters: "XOR proved historically why single-layer perceptrons were not enough - and why hidden layers with non-linear activations unlocked modern deep learning.",
 		conceptsInvolved: [
 			"Datasets & Splits",
 			"Hidden Layers",
@@ -308,7 +308,7 @@ var GUIDED_PROJECTS = [
 			"Compare both decision boundaries and loss curves."
 		],
 		expectedOutcome: "A curved decision boundary that cleanly separates opposite diagonal XOR clusters and achieves high unseen test accuracy.",
-		experimentBeyond: ["Switch the dataset block to Concentric Circles—how many hidden neurons do you need now?", "Try raising Learning Rate to 2.5 and observe what happens to the loss curve."],
+		experimentBeyond: ["Switch the dataset block to Concentric Circles - how many hidden neurons do you need now?", "Try raising Learning Rate to 2.5 and observe what happens to the loss curve."],
 		launchSection: "builder",
 		launchPrompt: "Project Mission: Run the XOR pipeline with 4 hidden neurons, record Test Accuracy, then reduce hidden neurons to 1 and compare the decision boundary!",
 		accent: "purple"
@@ -373,7 +373,7 @@ var GUIDED_PROJECTS = [
 		difficulty: "beginner",
 		estimatedMinutes: 12,
 		whatYouBuild: "A three-part defensive security checklist completed inside the interactive Cybersecurity Lab.",
-		whyItMatters: "Most real-world account compromises happen through weak passwords or deceptive phishing links—skills anyone can master early.",
+		whyItMatters: "Most real-world account compromises happen through weak passwords or deceptive phishing links - skills anyone can master early.",
 		conceptsInvolved: [
 			"Password Entropy",
 			"Phishing Indicators",
@@ -806,7 +806,7 @@ var PROGRAMMING_LESSONS = [
 			"Trace how a computer executes instructions strictly one line at a time",
 			"Debug an out-of-order sequence of steps"
 		],
-		prerequisites: ["None — start right here!"],
+		prerequisites: ["None - start right here!"],
 		technicalDeepDive: "A computer processor (CPU) executes a fetch–decode–execute cycle using an instruction pointer (program counter). Programs are deterministic state machines: given the same starting state and ordered instructions, the CPU produces the exact same result every time.",
 		mascotDialogue: "Computers are super fast, but they cannot guess what you mean! Let’s see how giving clear, ordered steps turns a big problem into a working algorithm.",
 		whatYouWillLearn: {
@@ -879,7 +879,7 @@ var PROGRAMMING_LESSONS = [
 		],
 		prerequisites: ["Algorithms & Steps"],
 		technicalDeepDive: "In JavaScript and Python, variables bind human-readable identifiers to values in memory. Dynamic typing attaches the type (number, string, boolean) to the runtime value, while operators behave differently depending on type (e.g., numeric addition vs. string concatenation).",
-		mascotDialogue: "Imagine a shelf of labelled storage boxes! Each variable has a name on the outside and a value inside—and you can swap what is inside at any moment.",
+		mascotDialogue: "Imagine a shelf of labelled storage boxes! Each variable has a name on the outside and a value inside - and you can swap what is inside at any moment.",
 		whatYouWillLearn: {
 			headline: "Variables are labelled containers that hold data your program can read and change.",
 			analogy: "A variable is like a scoreboard at a football match. The label says `homeScore`. At kickoff it holds `0`, after a goal it updates to `1`, and the label stays the same while the value changes.",
@@ -949,7 +949,7 @@ var PROGRAMMING_LESSONS = [
 			"Handle boundary cases cleanly (e.g., `>=` vs `>`)"
 		],
 		prerequisites: ["Variables & Types"],
-		technicalDeepDive: "Conditional branching evaluates a boolean predicate expression and jumps the instruction pointer to either the consequent branch or the alternate branch—skipping the other path completely.",
+		technicalDeepDive: "Conditional branching evaluates a boolean predicate expression and jumps the instruction pointer to either the consequent branch or the alternate branch - skipping the other path completely.",
 		mascotDialogue: "Life is full of forks in the road! If it is raining, take an umbrella; else, wear sunglasses. Conditionals give programs that exact decision power.",
 		whatYouWillLearn: {
 			headline: "Conditionals let a program test a question and run different instructions depending on the answer.",
@@ -1021,7 +1021,7 @@ var PROGRAMMING_LESSONS = [
 		],
 		prerequisites: ["Conditions (If / Else)"],
 		technicalDeepDive: "Counted (`for`) and condition-controlled (`while`) loops evaluate a loop invariant and termination guard on every iteration. Accumulator patterns fold a sequence of values into a single summary state.",
-		mascotDialogue: "Need to send 500 invitations or add up 30 days of rainfall? Never write the same line 500 times—let a loop repeat it cleanly!",
+		mascotDialogue: "Need to send 500 invitations or add up 30 days of rainfall? Never write the same line 500 times - let a loop repeat it cleanly!",
 		whatYouWillLearn: {
 			headline: "Loops repeat a block of instructions automatically until a stopping rule is met.",
 			analogy: "A loop is like running laps around a school track: start at `lap = 1`, keep running while `lap <= 4`, and add 1 to `lap` each time you cross the line.",
@@ -1155,14 +1155,14 @@ var PROGRAMMING_LESSONS = [
 		title: "From Visual Logic to Real JavaScript Code",
 		difficulty: "intermediate",
 		estimatedMinutes: 12,
-		summary: "Combine variables, conditionals, loops, and functions to solve real problems—and inspect the live JavaScript behind every visual step.",
+		summary: "Combine variables, conditionals, loops, and functions to solve real problems - and inspect the live JavaScript behind every visual step.",
 		objectives: [
 			"Translate a plain-English problem into structured steps",
 			"Read equivalent JavaScript code side-by-side with visual instruction steps",
 			"Debug logic using trace logs and test cases"
 		],
 		prerequisites: ["Functions & Reuse"],
-		technicalDeepDive: "Computational decomposition breaks a complex specification into input parsing, state transitions, edge-case guards, and verifiable test assertions—the exact foundation of software engineering.",
+		technicalDeepDive: "Computational decomposition breaks a complex specification into input parsing, state transitions, edge-case guards, and verifiable test assertions - the exact foundation of software engineering.",
 		mascotDialogue: "You have all four programming superpowers now: sequence, variables, conditions, and loops! Let’s combine them and peek at the real JavaScript code.",
 		whatYouWillLearn: {
 			headline: "Every programming language expresses the same core building blocks with slightly different syntax.",
@@ -1214,7 +1214,7 @@ var PROGRAMMING_LESSONS = [
 				"Real languages do not use variables or loops."
 			],
 			correctIndex: 1,
-			explanation: "Visual blocks and text code share the exact same computational building blocks—learning the logic transfers across every language."
+			explanation: "Visual blocks and text code share the exact same computational building blocks - learning the logic transfers across every language."
 		}],
 		reflectPrompt: "Which programming concept clicked most clearly for you, and what small tool or game would you love to build next?"
 	}
@@ -1234,7 +1234,7 @@ var DATA_LESSONS = [
 			"Spot missing or messy values during data cleaning",
 			"Interpret mean, minimum, maximum, and count"
 		],
-		prerequisites: ["None — open to all beginners"],
+		prerequisites: ["None - open to all beginners"],
 		technicalDeepDive: "Tabular datasets represent relations R ⊆ D₁ × D₂ × … × Dₖ where each row is a tuple (observation) and each column has a consistent domain type (categorical, numeric, temporal). Summary statistics compress distributions into central tendency and spread.",
 		mascotDialogue: "Every app, weather station, and sports league collects data! Let’s see how organising facts into rows and columns unlocks fast insights.",
 		whatYouWillLearn: {
@@ -1311,7 +1311,7 @@ var DATA_LESSONS = [
 		whatYouWillLearn: {
 			headline: "Charts translate tables of numbers into visual shapes so patterns and outliers stand out immediately.",
 			analogy: "A bar chart is like lining up stacks of coins side by side: you can tell which stack is tallest instantly without counting every single coin.",
-			whyItMatters: "Good charts help scientists, engineers, and leaders communicate evidence clearly—and help you spot misleading graphs in the news.",
+			whyItMatters: "Good charts help scientists, engineers, and leaders communicate evidence clearly - and help you spot misleading graphs in the news.",
 			keyTerms: [
 				{
 					term: "Axis",
@@ -1435,12 +1435,12 @@ var CYBER_LESSONS = [
 			"Understand why reused or dictionary passwords fail quickly",
 			"Explain how Multi-Factor Authentication (MFA) adds a second lock"
 		],
-		prerequisites: ["None — essential digital safety foundation"],
+		prerequisites: ["None - essential digital safety foundation"],
 		technicalDeepDive: "Information entropy H = L · log₂(N) bits estimates brute-force search space size 2ᴴ, where L is password length and N is the character alphabet size. Modern systems store salted cryptographic hashes (e.g., Argon2id) rather than plaintext passwords.",
 		mascotDialogue: "Think of your password like the lock on your front door. Let’s test safe sample passphrases to see what actually makes a lock hard to guess!",
 		whatYouWillLearn: {
 			headline: "Long, unique passphrases paired with Multi-Factor Authentication are your strongest everyday defence.",
-			analogy: "A short password like `P@ss1!` is like a 4-digit padlock—fast to try every combination. A 4-word passphrase like `mango-river-planet-kite` is like a vault with trillions of combinations, yet still easy for humans to remember.",
+			analogy: "A short password like `P@ss1!` is like a 4-digit padlock - fast to try every combination. A 4-word passphrase like `mango-river-planet-kite` is like a vault with trillions of combinations, yet still easy for humans to remember.",
 			whyItMatters: "Weak or reused passwords are one of the leading causes of compromised email, social media, and banking accounts.",
 			keyTerms: [
 				{
@@ -1457,7 +1457,7 @@ var CYBER_LESSONS = [
 				},
 				{
 					term: "Password Reuse",
-					plainMeaning: "Using the same password on multiple sites—if one leaks, all are at risk."
+					plainMeaning: "Using the same password on multiple sites - if one leaks, all are at risk."
 				}
 			]
 		},
@@ -1561,7 +1561,7 @@ var CYBER_LESSONS = [
 		title: "How Encryption Protects Information",
 		difficulty: "beginner",
 		estimatedMinutes: 8,
-		summary: "Transform readable plaintext into scrambled ciphertext using an interactive cipher key—and understand why modern HTTPS uses strong math.",
+		summary: "Transform readable plaintext into scrambled ciphertext using an interactive cipher key - and understand why modern HTTPS uses strong math.",
 		objectives: [
 			"Distinguish plaintext, ciphertext, and encryption keys",
 			"Encrypt and decrypt messages using an interactive shift cipher",
@@ -1569,7 +1569,7 @@ var CYBER_LESSONS = [
 		],
 		prerequisites: ["Passwords & Auth"],
 		technicalDeepDive: "Symmetric encryption E_k(m) = c and decryption D_k(c) = m require a shared secret key k. While a Caesar cipher shifts letters mod 26 (easily broken by frequency analysis or trying all 25 keys), modern AES-256 uses a 2²⁵⁶ keyspace and TLS/HTTPS uses public-key exchange to agree on session keys safely.",
-		mascotDialogue: "Whenever you send a message across Wi-Fi or the internet, encryption scrambles it so eavesdroppers only see gibberish—while your friend with the key reads it clearly!",
+		mascotDialogue: "Whenever you send a message across Wi-Fi or the internet, encryption scrambles it so eavesdroppers only see gibberish - while your friend with the key reads it clearly!",
 		whatYouWillLearn: {
 			headline: "Encryption uses a mathematical rule and a secret key to turn readable messages into unreadable ciphertext.",
 			analogy: "Encryption is like putting a postcard inside a locked metal box before mailing it. Anyone carrying the mail can see the box move, but only the person with the matching key can read the note inside.",
@@ -1598,7 +1598,7 @@ var CYBER_LESSONS = [
 			steps: [
 				"Type a short message like \"HELLO TECH\" and slide the Shift Key from 0 to 13.",
 				"Watch each letter shift forward around the A–Z alphabet wheel.",
-				"Switch to Decrypt mode with the same key to verify the original message is restored—then try the wrong key!"
+				"Switch to Decrypt mode with the same key to verify the original message is restored - then try the wrong key!"
 			]
 		},
 		quickCheck: [{

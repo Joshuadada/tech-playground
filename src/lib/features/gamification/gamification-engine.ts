@@ -190,7 +190,7 @@ export const COSMETIC_REWARDS: CosmeticReward[] = [
     slot: 'outfit',
     value: 'navy-hoodie',
     label: 'Explorer Navy Hoodie',
-    unlockReason: 'Starter gear — available immediately',
+    unlockReason: 'Starter gear - available immediately',
     isUnlocked: () => true,
   },
   {

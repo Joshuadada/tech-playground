@@ -36,7 +36,7 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
     accentPill: 'bg-sky-100 text-sky-900',
     heroStatement: 'Turn your ideas into step-by-step instructions computers can bring to life.',
     simpleExplanation:
-      'Programming is how humans tell computers what to do—from moving a game character to calculating savings goals and automating everyday tasks.',
+      'Programming is how humans tell computers what to do - from moving a game character to calculating savings goals and automating everyday tasks.',
     whatIsField: {
       headline: 'Giving clear, logical instructions to a super-fast machine.',
       visualAnalogy:
@@ -59,7 +59,7 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
     howYouLearn: [
       { title: 'Visual Stories', detail: 'Pip introduces every idea with everyday analogies and SVG diagrams.' },
       { title: 'Step-by-Step Tracer', detail: 'Watch memory boxes and console output update line by line.' },
-      { title: 'Instant Quick Checks', detail: 'Get specific, encouraging explanations—never harsh grading.' },
+      { title: 'Instant Quick Checks', detail: 'Get specific, encouraging explanations - never harsh grading.' },
       { title: 'Real Mini-Projects', detail: 'Build a Savings Goal Tracker and Exam Grade Evaluator.' },
     ],
   },
@@ -77,16 +77,16 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
       visualAnalogy:
         'Instead of writing 50 strict rules to sort shapes, you show a neural network labelled dots, measure how wrong its guesses are (loss), and nudge its internal dials (weights) downhill until it draws the right boundary.',
       plainSummary:
-        'Every model in this track runs real forward propagation, backpropagation, and gradient descent right inside your browser—no mock animations.',
+        'Every model in this track runs real forward propagation, backpropagation, and gradient descent right inside your browser - no mock animations.',
     },
     whyLearnIt: [
       { title: 'Smart Recommendations', detail: 'How music, video, and learning platforms spot preferences.' },
       { title: 'Pattern & Image Recognition', detail: 'Detecting medical scans, handwriting, and road signs.' },
       { title: 'Voice & Language Tools', detail: 'Understanding speech, translation, and modern AI assistants.' },
-      { title: 'Critical AI Literacy', detail: 'Know what AI can genuinely do—and where it makes mistakes.' },
+      { title: 'Critical AI Literacy', detail: 'Know what AI can genuinely do - and where it makes mistakes.' },
     ],
     priorExperience: {
-      suitability: 'Accessible Visual Entry Point — No Coding Needed!',
+      suitability: 'Accessible Visual Entry Point - No Coding Needed!',
       prerequisites: 'Programming is NOT required to start AI Foundations.',
       reassurance:
         'You will inspect neurons with sliders, train live models, and assemble Blockly ML pipelines visually.',
@@ -121,7 +121,7 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
       { title: 'Foundation for AI', detail: 'Every great machine learning model starts with clean data.' },
     ],
     priorExperience: {
-      suitability: 'Beginner-Friendly — Basic Comfort with Numbers & Tables',
+      suitability: 'Beginner-Friendly - Basic Comfort with Numbers & Tables',
       prerequisites: 'No prior database or coding experience needed.',
       reassurance:
         'Starter SQL query chips let you run working queries in one click before editing them yourself.',
@@ -141,13 +141,13 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
     accentPill: 'bg-amber-100 text-amber-950',
     heroStatement: 'Defend accounts, unmask phishing traps, and see how encryption locks secrets.',
     simpleExplanation:
-      'Cybersecurity teaches you how digital attacks trick people and systems—and how to protect yourself, your family, and the apps you build.',
+      'Cybersecurity teaches you how digital attacks trick people and systems - and how to protect yourself, your family, and the apps you build.',
     whatIsField: {
       headline: 'Protecting people, accounts, and messages across the connected world.',
       visualAnalogy:
         'Cybersecurity is digital self-defence: strong passphrases are tough locks, phishing awareness spots strangers in fake uniforms, and encryption puts postcards inside locked metal boxes.',
       plainSummary:
-        'Every exercise is 100% defensive and safe in your browser—using sample passwords, mock messages, and educational ciphers.',
+        'Every exercise is 100% defensive and safe in your browser - using sample passwords, mock messages, and educational ciphers.',
     },
     whyLearnIt: [
       { title: 'Protecting Accounts', detail: 'Prevent stolen email, social media, and school logins.' },
@@ -156,10 +156,10 @@ export const TRACK_INTRO_CONTENT: Record<ActiveDomainId, TrackIntroContent> = {
       { title: 'High-Impact Tech Career', detail: 'Security engineers defend hospitals, banks, and schools.' },
     ],
     priorExperience: {
-      suitability: 'Essential for Everyone — Zero Technical Prerequisites',
+      suitability: 'Essential for Everyone - Zero Technical Prerequisites',
       prerequisites: 'No coding or networking background required.',
       reassurance:
-        'All labs run safely on mock inputs—never enter real passwords or personal details.',
+        'All labs run safely on mock inputs - never enter real passwords or personal details.',
     },
     howYouLearn: [
       { title: 'Entropy Analyser', detail: 'See mathematically why 4-word passphrases crush short passwords.' },

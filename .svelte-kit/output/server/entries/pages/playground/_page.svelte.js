@@ -66,7 +66,7 @@ function PlaygroundHubView($$renderer, $$props) {
 			}
 			PageHeader($$renderer, {
 				title: "Interactive Playgrounds",
-				description: "Experiment directly with real computational tools in your browser—trace live code, build neural networks, query tables with SQL, and test digital security.",
+				description: "Experiment directly with real computational tools in your browser - trace live code, build neural networks, query tables with SQL, and test digital security.",
 				badge,
 				$$slots: { badge: true }
 			});

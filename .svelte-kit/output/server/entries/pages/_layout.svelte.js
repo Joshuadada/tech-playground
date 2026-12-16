@@ -3,37 +3,101 @@ import { t as cn } from "../../chunks/cn.js";
 import "../../chunks/navigation.js";
 import { n as page, t as House } from "../../chunks/house.js";
 import { t as navigationStore } from "../../chunks/navigation.svelte.js";
+import { n as Chevron_down, r as audioManager, t as ProgressiveDialogue } from "../../chunks/ProgressiveDialogue.js";
+import { c as computeLevelProgress, i as ACHIEVEMENT_DEFINITIONS, r as getGuideByDomain, t as progressStore } from "../../chunks/progress.svelte.js";
 import { t as Icon } from "../../chunks/Icon.js";
 import { t as Rotate_ccw } from "../../chunks/rotate-ccw.js";
 import { t as Compass } from "../../chunks/compass.js";
-import { n as ACHIEVEMENT_DEFINITIONS, o as computeLevelProgress, t as progressStore } from "../../chunks/progress.svelte.js";
-import { _ as PLAYGROUND_LABS, a as getDomainLessonById, d as getGuidedModuleById, l as getTotalCurriculumLessonCount, v as getDomainById } from "../../chunks/curriculum.js";
+import { i as getDomainUrl, l as getSectionUrl, n as getBreadcrumbsForPathname, r as getDomainMetaBySlug } from "../../chunks/routing.js";
+import { i as narrationService, n as Volume_2, t as Volume_x } from "../../chunks/volume-x.js";
 import { t as Button } from "../../chunks/Button.js";
-import { c as getSectionUrl, r as getDomainUrl } from "../../chunks/routing.js";
+import { _ as PLAYGROUND_LABS, l as getTotalCurriculumLessonCount, m as ACTIVE_DOMAINS, r as PROGRAMMING_LESSONS, v as getDomainById } from "../../chunks/curriculum.js";
 import { n as Layers, t as X } from "../../chunks/x.js";
 import { t as Flask_conical } from "../../chunks/flask-conical.js";
 import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
 import { t as Trophy } from "../../chunks/trophy.js";
 import { t as Chart_column } from "../../chunks/chart-column.js";
 import { t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
-import { t as Code_xml } from "../../chunks/code-xml.js";
-import { t as Brain_circuit } from "../../chunks/brain-circuit.js";
-import { t as Database } from "../../chunks/database.js";
 import { t as Circle_check } from "../../chunks/circle-check.js";
 import { t as Arrow_right } from "../../chunks/arrow-right.js";
 import { t as Arrow_left } from "../../chunks/arrow-left.js";
+import { t as Award } from "../../chunks/award.js";
+import { t as Sparkles } from "../../chunks/sparkles.js";
 import { t as MascotPip } from "../../chunks/MascotPip.js";
-// node_modules/@lucide/svelte/dist/icons/chevron-down.svelte
-var __iconData$6 = {
-	"name": "chevron-down",
-	"size": 24,
-	"node": [["path", { "d": "m6 9 6 6 6-6" }]]
+import { t as Info } from "../../chunks/info.js";
+import "../../chunks/storage.js";
+// src/lib/features/notifications/notification-store.svelte.ts
+var MAX_VISIBLE_TOASTS = 3;
+var DEDUPE_WINDOW_MS = 3500;
+var NotificationStore = class {
+	toasts = [];
+	celebration = null;
+	recentKeys = /* @__PURE__ */ new Map();
+	timers = /* @__PURE__ */ new Map();
+	nextId = 1;
+	push(input) {
+		const now = Date.now();
+		const key = input.dedupeKey ?? `${input.category}:${input.title}`;
+		const lastSeen = this.recentKeys.get(key);
+		if (lastSeen && now - lastSeen < DEDUPE_WINDOW_MS) return null;
+		this.recentKeys.set(key, now);
+		const id = `toast-${this.nextId++}`;
+		const durationMs = input.durationMs ?? (input.category === "achievement" ? 5500 : 3800);
+		const toast = {
+			id,
+			category: input.category,
+			title: input.title,
+			description: input.description,
+			durationMs,
+			dedupeKey: key
+		};
+		const updated = [...this.toasts, toast];
+		if (updated.length > MAX_VISIBLE_TOASTS) {
+			const removed = updated.shift();
+			if (removed) this.clearTimer(removed.id);
+		}
+		this.toasts = updated;
+		if (typeof window !== "undefined" && durationMs > 0) {
+			const timer = setTimeout(() => {
+				this.dismiss(id);
+			}, durationMs);
+			this.timers.set(id, timer);
+		}
+		return id;
+	}
+	dismiss(id) {
+		this.clearTimer(id);
+		this.toasts = this.toasts.filter((t) => t.id !== id);
+	}
+	clearAll() {
+		for (const id of this.timers.keys()) this.clearTimer(id);
+		this.toasts = [];
+	}
+	celebrationTimer = null;
+	showCelebration(data) {
+		this.celebration = data;
+		if (this.celebrationTimer) clearTimeout(this.celebrationTimer);
+		if (typeof window !== "undefined") this.celebrationTimer = setTimeout(() => {
+			this.celebration = null;
+			this.celebrationTimer = null;
+		}, 6500);
+	}
+	dismissCelebration() {
+		if (this.celebrationTimer) {
+			clearTimeout(this.celebrationTimer);
+			this.celebrationTimer = null;
+		}
+		this.celebration = null;
+	}
+	clearTimer(id) {
+		const timer = this.timers.get(id);
+		if (timer) {
+			clearTimeout(timer);
+			this.timers.delete(id);
+		}
+	}
 };
-__iconData$6.node;
-function Chevron_down($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$6 }]));
-}
+var notificationStore = new NotificationStore();
 // node_modules/@lucide/svelte/dist/icons/corner-down-right.svelte
 var __iconData$5 = {
 	"name": "corner-down-right",
@@ -56,7 +120,7 @@ var __iconData$4 = {
 	]
 };
 __iconData$4.node;
-function Map($$renderer, $$props) {
+function Map$1($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
 }
@@ -135,27 +199,45 @@ function User_round($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData }]));
 }
+// src/lib/features/audio/AudioSettingsMenu.svelte
+function AudioSettingsMenu($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let isOpen = false;
+		const settings = derived(() => audioManager.settings);
+		derived(() => audioManager.getActiveThemeDefinition());
+		$$renderer.push(`<div class="relative" data-audio-menu=""><button type="button"${attr("aria-expanded", isOpen)} aria-haspopup="dialog" aria-label="Audio &amp; Voice Settings" class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">`);
+		if (settings().masterMuted) {
+			$$renderer.push("<!--[0-->");
+			Volume_x($$renderer, { class: "h-3.5 w-3.5 text-amber-600" });
+			$$renderer.push(`<!----> <span class="hidden sm:inline">Muted</span>`);
+		} else {
+			$$renderer.push("<!--[-1-->");
+			Volume_2($$renderer, { class: "h-3.5 w-3.5 text-blue-600" });
+			$$renderer.push(`<!----> <span class="hidden sm:inline">Audio</span>`);
+		}
+		$$renderer.push(`<!--]--></button> `);
+		$$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--></div>`);
+	});
+}
 // src/lib/components/layout/Header.svelte
 function Header($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const activeItem = derived(() => navigationStore.getActiveItem());
-		const activeDomain = derived(() => getDomainById(navigationStore.activeDomainId));
-		const activeLessonLabel = derived(() => {
-			if (navigationStore.currentSection !== "learning") return null;
-			if (navigationStore.activeDomainId === "ai-ml") {
-				const mod = getGuidedModuleById(navigationStore.activeModuleId);
-				return `${activeDomain().shortName} • Lesson ${mod.number}: ${mod.shortTitle}`;
-			}
-			const lesson = getDomainLessonById(navigationStore.activeLessonId);
-			if (!lesson) return activeDomain().shortName;
-			return `${activeDomain().shortName} • Lesson ${lesson.number}: ${lesson.shortTitle}`;
-		});
+		const breadcrumbs = derived(() => getBreadcrumbsForPathname(page.url.pathname, page.url.hash));
 		$$renderer.push(`<header class="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-8"><div class="flex min-w-0 items-center gap-3"><button type="button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open navigation menu">`);
 		Menu($$renderer, { class: "h-5 w-5" });
-		$$renderer.push(`<!----></button> <div class="flex min-w-0 flex-wrap items-center gap-2 text-xs"><span class="font-semibold text-slate-400">Tech Playground</span> <span class="text-slate-300">/</span> <span class="font-semibold text-slate-700">${escape_html(activeItem().label)}</span> `);
-		if (activeLessonLabel()) $$renderer.push(`<!--[0--><span class="text-slate-300">/</span> <span class="truncate font-medium text-blue-600">${escape_html(activeLessonLabel())}</span>`);
-		else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--></div></div> <div class="flex shrink-0 items-center gap-1.5">`);
+		$$renderer.push(`<!----></button> <nav aria-label="Breadcrumb" class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs"><a href="/" class="font-semibold text-slate-400 transition-colors hover:text-slate-700 focus:outline-none focus-visible:underline">Tech Playground</a> <!--[-->`);
+		const each_array = ensure_array_like(breadcrumbs());
+		for (let idx = 0, $$length = each_array.length; idx < $$length; idx++) {
+			let crumb = each_array[idx];
+			$$renderer.push(`<span class="text-slate-300" aria-hidden="true">/</span> `);
+			if (crumb.href && idx < breadcrumbs().length - 1) $$renderer.push(`<!--[0--><a${attr("href", crumb.href)} class="font-semibold text-slate-600 transition-colors hover:text-blue-600 focus:outline-none focus-visible:underline">${escape_html(crumb.label)}</a>`);
+			else $$renderer.push(`<!--[-1--><span aria-current="page"${attr_class(`truncate font-semibold ${idx === breadcrumbs().length - 1 && breadcrumbs().length > 1 ? "text-blue-700" : "text-slate-800"}`)}>${escape_html(crumb.label)}</span>`);
+			$$renderer.push(`<!--]-->`);
+		}
+		$$renderer.push(`<!--]--></nav></div> <div class="flex shrink-0 items-center gap-1.5">`);
+		AudioSettingsMenu($$renderer, {});
+		$$renderer.push(`<!----> `);
 		Button($$renderer, {
 			variant: "ghost",
 			size: "sm",
@@ -268,7 +350,7 @@ function isSidebarLinkActive(pathname, hash, link) {
 function SidebarBrand($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		const { collapsed = false, onNavigate } = $$props;
-		$$renderer.push(`<a href="/" aria-label="Tech Playground Home"${attr("title", collapsed ? "Tech Playground — Interactive Tech Ecosystem" : void 0)}${attr_class(clsx(cn("group flex items-center gap-3 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1" : "min-w-0 pr-1")))}><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 text-slate-950 shadow-md shadow-cyan-500/20 transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">`);
+		$$renderer.push(`<a href="/" aria-label="Tech Playground Home"${attr("title", collapsed ? "Tech Playground - Interactive Tech Ecosystem" : void 0)}${attr_class(clsx(cn("group flex items-center gap-3 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1" : "min-w-0 pr-1")))}><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 text-slate-950 shadow-md shadow-cyan-500/20 transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">`);
 		Layers($$renderer, { class: "h-5 w-5 stroke-[2.25]" });
 		$$renderer.push(`<!----></div> `);
 		if (!collapsed) $$renderer.push(`<!--[0--><div class="min-w-0"><span class="block truncate text-sm font-extrabold tracking-tight text-white">Tech Playground</span> <span class="block truncate text-[11px] font-medium text-slate-400">Interactive Tech Ecosystem</span></div>`);
@@ -307,7 +389,7 @@ function SidebarNavigationItem($$renderer, $$props) {
 			switch (icon) {
 				case "house": return House;
 				case "compass": return Compass;
-				case "map": return Map;
+				case "map": return Map$1;
 				case "flask": return Flask_conical;
 				case "folder": return Folder_kanban;
 				case "user": return User_round;
@@ -350,7 +432,7 @@ function SidebarLabsAccordion($$renderer, $$props) {
 		const cleanPath = derived(() => pathname.replace(/\/+$/, "") || "/");
 		const isAnyLabActive = derived(() => cleanPath() === "/playground" || cleanPath().startsWith("/playground/"));
 		if (collapsed) {
-			$$renderer.push(`<!--[0--><a href="/playground"${attr("aria-current", isAnyLabActive() ? "page" : void 0)} aria-label="Laboratories" title="Laboratories — 6 interactive labs"${attr_class(clsx(cn("group relative flex items-center justify-center rounded-xl px-2 py-2.5 text-sm font-medium transition-all duration-150 motion-reduce:transition-none", "focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", isAnyLabActive() ? "bg-cyan-500/15 font-semibold text-white ring-1 ring-cyan-400/30" : "text-slate-300 hover:bg-slate-900/90 hover:text-white")))}>`);
+			$$renderer.push(`<!--[0--><a href="/playground"${attr("aria-current", isAnyLabActive() ? "page" : void 0)} aria-label="Laboratories" title="Laboratories - 6 interactive labs"${attr_class(clsx(cn("group relative flex items-center justify-center rounded-xl px-2 py-2.5 text-sm font-medium transition-all duration-150 motion-reduce:transition-none", "focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", isAnyLabActive() ? "bg-cyan-500/15 font-semibold text-white ring-1 ring-cyan-400/30" : "text-slate-300 hover:bg-slate-900/90 hover:text-white")))}>`);
 			if (isAnyLabActive()) $$renderer.push(`<!--[0--><span class="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-cyan-400" aria-hidden="true"></span>`);
 			else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--> `);
@@ -389,7 +471,7 @@ function SidebarProfile($$renderer, $$props) {
 		const { collapsed = false, onNavigate } = $$props;
 		const avatar = derived(() => progressStore.data.avatar);
 		const levelInfo = derived(() => computeLevelProgress(progressStore.data.xpLedger.totalXp));
-		$$renderer.push(`<div class="border-t border-slate-800/90 p-3"><a href="/dashboard/passport"${attr("aria-label", `${avatar().displayName}, Level ${levelInfo().level}, ${levelInfo().currentXp} XP — Open Avatar & Passport`)}${attr("title", collapsed ? `${avatar().displayName} • Lvl ${levelInfo().level} (${levelInfo().currentXp} XP)` : void 0)}${attr_class(clsx(cn("group relative flex items-center rounded-xl border border-slate-800/80 bg-slate-900/70 transition-colors hover:border-cyan-500/40 hover:bg-slate-900", "focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1.5" : "gap-2.5 p-2")))}>`);
+		$$renderer.push(`<div class="border-t border-slate-800/90 p-3"><a href="/dashboard/passport"${attr("aria-label", `${avatar().displayName}, Level ${levelInfo().level}, ${levelInfo().currentXp} XP - Open Avatar & Passport`)}${attr("title", collapsed ? `${avatar().displayName} • Lvl ${levelInfo().level} (${levelInfo().currentXp} XP)` : void 0)}${attr_class(clsx(cn("group relative flex items-center rounded-xl border border-slate-800/80 bg-slate-900/70 transition-colors hover:border-cyan-500/40 hover:bg-slate-900", "focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1.5" : "gap-2.5 p-2")))}>`);
 		LearnerAvatarSvg($$renderer, {
 			avatar: avatar(),
 			size: "sm",
@@ -434,9 +516,14 @@ function Sidebar($$renderer, $$props) {
 		const completedLessons = derived(() => progressStore.data.completedModuleIds.length);
 		const earnedBadgesCount = derived(() => progressStore.data.earnedAchievementIds.length);
 		const totalBadges = ACHIEVEMENT_DEFINITIONS.length;
-		const isInsideDomainAdventure = derived(() => pathname().startsWith("/learn/"));
-		const activeDomain = derived(() => getDomainById(navigationStore.activeDomainId));
-		const activeDomainHref = derived(() => getDomainUrl(navigationStore.activeDomainId));
+		const urlDomainSlug = derived(() => {
+			const match = pathname().match(/^\/learn\/([^/]+)/);
+			return match ? match[1] : null;
+		});
+		const urlDomainMeta = derived(() => urlDomainSlug() ? getDomainMetaBySlug(urlDomainSlug()) : null);
+		const isInsideDomainAdventure = derived(() => urlDomainMeta() !== null);
+		const activeDomain = derived(() => getDomainById(urlDomainMeta()?.domainId ?? navigationStore.activeDomainId));
+		const activeDomainHref = derived(() => getDomainUrl(urlDomainMeta()?.domainId ?? navigationStore.activeDomainId));
 		function getBadgeForItem(itemId) {
 			if (itemId === "my-adventures") return `${completedLessons()}/${totalLessons}`;
 			if (itemId === "achievements" && earnedBadgesCount() > 0) return `${earnedBadgesCount()}/${totalBadges}`;
@@ -595,77 +682,131 @@ function OnboardingModal($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		const isOpen = derived(() => progressStore.isOnboardingOpen);
 		let stepIndex = 0;
-		const steps = [
+		let selectedDomainId = "programming";
+		let isPipSpeaking = false;
+		const selectedGuide = derived(() => getGuideByDomain(selectedDomainId));
+		const scenes = [
 			{
+				id: "welcome-pip",
+				badge: "Scene 1 of 4 • Meet Pip",
 				title: "Welcome to Tech Playground!",
-				badge: "Step 1 of 4 • Orientation",
 				mood: "welcoming",
-				icon: Compass,
-				accentBg: "bg-blue-50 text-blue-700 border-blue-200",
-				description: "Learn technology by seeing how it works, experimenting with real simulations, and building practical projects—from Programming and AI to Data Science and Cybersecurity.",
-				tip: "Use \"Explore\" to browse domains, \"Learn\" for guided lessons, and \"Playground\" to experiment freely."
+				segments: [
+					"Hey there! Welcome to Tech Playground!",
+					"I'm Pip, and I'll be your companion on this technology adventure.",
+					"Together, we will explore how code, AI, data, and cybersecurity really work, by experimenting and building real things.",
+					"You don't need to know everything already. I'll be right here whenever you want a hint or encouragement!"
+				]
 			},
 			{
-				title: "Programming & Problem Solving",
-				badge: "Step 2 of 4 • Programming (Teal)",
+				id: "explore-worlds",
+				badge: "Scene 2 of 4 • Technology Worlds",
+				title: "Pick a World You Are Curious About",
 				mood: "curious",
-				icon: Code_xml,
-				accentBg: "bg-teal-50 text-teal-700 border-teal-200",
-				description: "Watch how computers follow step-by-step instructions. Trace live variables, test if/else decisions, and step through loops before writing real JavaScript.",
-				tip: "You do not need prior coding experience to begin Programming Foundations."
+				segments: ["Tech Playground is made of connected technology worlds, each led by its own anime guide.", "Tap any world below to meet its guide and see what you can discover!"]
 			},
 			{
-				title: "Artificial Intelligence & Machine Learning",
-				badge: "Step 3 of 4 • AI & ML (Purple)",
+				id: "how-it-works",
+				badge: "Scene 3 of 4 • Learn by Doing",
+				title: "See It, Experiment, Build & Level Up",
 				mood: "explaining",
-				icon: Brain_circuit,
-				accentBg: "bg-purple-50 text-purple-700 border-purple-200",
-				description: "Inspect artificial neurons, train real neural networks with gradient descent, and assemble visual Blockly AI pipelines—all right in your browser.",
-				tip: "AI Foundations has a visual entry point so you can explore it anytime, even before coding."
+				segments: ["Every world blends interactive scenes, live laboratories, practical projects, and real milestones.", "Try this tiny warm-up question below before we launch!"]
 			},
 			{
-				title: "Data Science, Cyber Safety & Projects",
-				badge: "Step 4 of 4 • Build & Defend",
+				id: "ready-launch",
+				badge: "Scene 4 of 4 • Ready to Explore",
+				title: "Your Adventure Is Ready!",
 				mood: "celebrating",
-				icon: Database,
-				accentBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
-				description: "Query interactive tables with SQL, practise defensive cybersecurity (password entropy, phishing detection, ciphers), and apply your skills in guided projects.",
-				tip: "Your progress is saved privately in this browser—no account required."
+				segments: ["Awesome, you are all set to explore at your own pace!", "I will stay right in the bottom-right corner whenever you need a hint, explanation, or next step."]
 			}
 		];
-		const currentStep = derived(() => steps[stepIndex] ?? steps[0]);
+		const currentScene = derived(() => scenes[stepIndex] ?? scenes[0]);
+		const activePipMood = derived(() => isPipSpeaking ? "explaining" : currentScene().mood);
+		function handleNext() {
+			audioManager.playSfx("transition");
+			stepIndex = Math.min(scenes.length - 1, stepIndex + 1);
+		}
+		function handleBack() {
+			audioManager.playSfx("click");
+			stepIndex = Math.max(0, stepIndex - 1);
+		}
 		function handleStartProgramming() {
+			narrationService.stop();
+			audioManager.playSfx("celebrate");
 			stepIndex = 0;
 			progressStore.completeOnboarding();
 			navigationStore.navigateToDomainLesson("programming", "prog-1-algorithms");
 		}
 		function handleStartAI() {
+			narrationService.stop();
+			audioManager.playSfx("celebrate");
 			stepIndex = 0;
 			progressStore.completeOnboarding();
 			navigationStore.navigateToModule("module-0-intro-ai");
 		}
 		if (isOpen()) {
-			$$renderer.push(`<!--[0--><div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="onboarding-title"><div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"><div class="flex items-center justify-between border-b border-slate-100 px-6 py-4"><span${attr_class(`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${stringify(currentStep().accentBg)}`)}>${escape_html(currentStep().badge)}</span> <button type="button" aria-label="Skip orientation tour" class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700">`);
+			$$renderer.push(`<!--[0--><div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="onboarding-title"><div class="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-700/80 bg-slate-950 text-white shadow-2xl"><div class="bg-navy-grid pointer-events-none absolute inset-0 opacity-35"></div> <div class="relative flex items-center justify-between border-b border-slate-800 px-6 py-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-200 ring-1 ring-cyan-400/30">`);
+			Sparkles($$renderer, { class: "h-3 w-3" });
+			$$renderer.push(`<!----> ${escape_html(currentScene().badge)}</span> <button type="button" aria-label="Skip orientation tour" class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white">`);
 			X($$renderer, { class: "h-4 w-4" });
-			$$renderer.push(`<!----></button></div> <div class="space-y-4 px-6 py-6"><div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start"><div class="shrink-0">`);
+			$$renderer.push(`<!----></button></div> <div class="relative space-y-5 px-6 py-6"><div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start"><div class="animate-gentle-float shrink-0">`);
 			MascotPip($$renderer, {
-				mood: currentStep().mood,
+				mood: activePipMood(),
 				size: "md",
-				label: `Pip ${currentStep().mood}`
+				label: `Pip ${activePipMood()}`
 			});
-			$$renderer.push(`<!----></div> <div class="space-y-1.5 text-center sm:text-left"><h2 id="onboarding-title" class="text-xl font-bold text-slate-900">${escape_html(currentStep().title)}</h2> <p class="text-sm leading-relaxed text-slate-600">${escape_html(currentStep().description)}</p></div></div> <div class="rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-xs text-slate-700"><strong class="font-semibold text-slate-900">Tip:</strong> ${escape_html(currentStep().tip)}</div> <div class="flex items-center justify-center gap-2 pt-2" aria-label="Tour progress"><!--[-->`);
-			const each_array = ensure_array_like(steps);
-			for (let idx = 0, $$length = each_array.length; idx < $$length; idx++) {
-				each_array[idx];
-				$$renderer.push(`<button type="button"${attr("aria-label", `Go to tour step ${idx + 1}`)}${attr_class(`h-2 rounded-full transition-all ${idx === stepIndex ? "w-7 bg-blue-600" : "w-2 bg-slate-200 hover:bg-slate-300"}`)}></button>`);
+			$$renderer.push(`<!----></div> <div class="min-w-0 flex-1 space-y-2.5 text-center sm:text-left"><h2 id="onboarding-title" class="text-xl font-extrabold tracking-tight text-white">${escape_html(currentScene().title)}</h2> `);
+			ProgressiveDialogue($$renderer, {
+				segments: currentScene().segments,
+				characterId: "pip",
+				speakerName: "Pip",
+				autoSpeak: stepIndex === 0,
+				dark: true,
+				onSpeakingChange: (speaking) => isPipSpeaking = speaking
+			});
+			$$renderer.push(`<!----></div></div> `);
+			if (stepIndex === 1) {
+				$$renderer.push(`<!--[0--><div class="space-y-3"><div class="grid grid-cols-2 gap-2 sm:grid-cols-4"><!--[-->`);
+				const each_array = ensure_array_like(ACTIVE_DOMAINS);
+				for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+					let dom = each_array[$$index];
+					const isPicked = selectedDomainId === dom.id;
+					$$renderer.push(`<button type="button"${attr_class(`rounded-xl border px-3 py-2 text-xs font-bold transition-all ${isPicked ? "border-cyan-400 bg-cyan-500/20 text-white shadow-sm" : "border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white"}`)}>${escape_html(dom.shortName)}</button>`);
+				}
+				$$renderer.push(`<!--]--></div> <div class="flex items-center gap-3.5 rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5">`);
+				if (selectedGuide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", selectedGuide().portraitPath)}${attr("alt", `${selectedGuide().codename} - ${selectedGuide().worldName}`)} class="h-14 w-14 shrink-0 rounded-xl border border-cyan-400/30 object-cover"/>`);
+				else $$renderer.push("<!--[-1-->");
+				$$renderer.push(`<!--]--> <div class="min-w-0 flex-1"><p class="text-xs font-extrabold text-cyan-300">${escape_html(selectedGuide().codename)} • ${escape_html(selectedGuide().worldName)}</p> <p class="mt-0.5 text-xs leading-relaxed text-slate-200">“${escape_html(selectedGuide().welcomeLine)}”</p></div></div> <p class="text-[11px] text-slate-400">More worlds like Web Development &amp; Robotics are on the roadmap and clearly marked as
+              Coming Later.</p></div>`);
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--> `);
+			if (stepIndex === 2) {
+				$$renderer.push(`<!--[0--><div class="grid grid-cols-2 gap-2.5 text-xs"><div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">`);
+				Compass($$renderer, { class: "mb-1 h-4 w-4 text-cyan-400" });
+				$$renderer.push(`<!----> <p class="font-bold text-white">Technology Worlds</p> <p class="mt-0.5 text-[11px] text-slate-400">Visual roadmaps &amp; guided scenes</p></div> <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">`);
+				Flask_conical($$renderer, { class: "mb-1 h-4 w-4 text-purple-400" });
+				$$renderer.push(`<!----> <p class="font-bold text-white">6 Live Laboratories</p> <p class="mt-0.5 text-[11px] text-slate-400">Code, neural nets, SQL &amp; ciphers</p></div> <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">`);
+				Folder_kanban($$renderer, { class: "mb-1 h-4 w-4 text-teal-400" });
+				$$renderer.push(`<!----> <p class="font-bold text-white">Practical Projects</p> <p class="mt-0.5 text-[11px] text-slate-400">Build real simulations &amp; tools</p></div> <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">`);
+				Award($$renderer, { class: "mb-1 h-4 w-4 text-amber-400" });
+				$$renderer.push(`<!----> <p class="font-bold text-white">XP &amp; Achievements</p> <p class="mt-0.5 text-[11px] text-slate-400">Earned from real learning milestones</p></div></div> <div class="space-y-2 rounded-2xl border border-slate-800 bg-slate-900/80 p-3.5"><p class="text-xs font-bold text-cyan-200">Quick warm-up: How does a computer execute a list of instructions?</p> <div class="flex flex-wrap gap-2"><button type="button"${attr_class(`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors border-slate-700 bg-slate-800 text-slate-200 hover:border-cyan-400`)}>Step by step, in exact order</button> <button type="button"${attr_class(`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors border-slate-700 bg-slate-800 text-slate-200 hover:border-cyan-400`)}>In random order</button></div> `);
+				$$renderer.push("<!--[-1-->");
+				$$renderer.push(`<!--]--></div>`);
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--> <div class="flex items-center justify-center gap-2 pt-1" aria-label="Tour progress"><!--[-->`);
+			const each_array_1 = ensure_array_like(scenes);
+			for (let idx = 0, $$length = each_array_1.length; idx < $$length; idx++) {
+				each_array_1[idx];
+				$$renderer.push(`<button type="button"${attr("aria-label", `Go to tour step ${idx + 1}`)}${attr_class(`h-2 rounded-full transition-all ${idx === stepIndex ? "w-7 bg-cyan-400" : "w-2 bg-slate-700 hover:bg-slate-500"}`)}></button>`);
 			}
-			$$renderer.push(`<!--]--></div></div> <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-4"><button type="button" class="text-xs font-medium text-slate-500 transition-colors hover:text-slate-800">Skip for now</button> <div class="flex items-center gap-2">`);
+			$$renderer.push(`<!--]--></div></div> <div class="relative flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/70 px-6 py-4"><button type="button" class="text-xs font-medium text-slate-400 transition-colors hover:text-white">Skip for now</button> <div class="flex items-center gap-2">`);
 			if (stepIndex > 0) {
 				$$renderer.push("<!--[0-->");
 				Button($$renderer, {
 					variant: "outline",
 					size: "sm",
-					onclick: () => stepIndex -= 1,
+					onclick: handleBack,
+					class: "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700",
 					children: ($$renderer) => {
 						Arrow_left($$renderer, { class: "h-3.5 w-3.5" });
 						$$renderer.push(`<!----> <span>Back</span>`);
@@ -674,12 +815,13 @@ function OnboardingModal($$renderer, $$props) {
 				});
 			} else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--> `);
-			if (stepIndex < steps.length - 1) {
+			if (stepIndex < scenes.length - 1) {
 				$$renderer.push("<!--[0-->");
 				Button($$renderer, {
 					variant: "primary",
 					size: "sm",
-					onclick: () => stepIndex += 1,
+					onclick: handleNext,
+					class: "bg-cyan-400 font-bold text-slate-950 hover:bg-cyan-300",
 					children: ($$renderer) => {
 						$$renderer.push(`<span>Next</span> `);
 						Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
@@ -693,6 +835,7 @@ function OnboardingModal($$renderer, $$props) {
 					variant: "outline",
 					size: "sm",
 					onclick: handleStartAI,
+					class: "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700",
 					children: ($$renderer) => {
 						$$renderer.push(`<span>Start AI Track</span>`);
 					},
@@ -703,6 +846,7 @@ function OnboardingModal($$renderer, $$props) {
 					variant: "primary",
 					size: "sm",
 					onclick: handleStartProgramming,
+					class: "bg-cyan-400 font-bold text-slate-950 hover:bg-cyan-300",
 					children: ($$renderer) => {
 						Circle_check($$renderer, { class: "h-4 w-4" });
 						$$renderer.push(`<!----> <span>Start Programming</span>`);
@@ -714,6 +858,157 @@ function OnboardingModal($$renderer, $$props) {
 			$$renderer.push(`<!--]--></div></div></div></div>`);
 		} else $$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]-->`);
+	});
+}
+// src/lib/features/notifications/ToastContainer.svelte
+function ToastContainer($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const toasts = derived(() => notificationStore.toasts);
+		function getCategoryStyle(category) {
+			switch (category) {
+				case "xp": return {
+					border: "border-cyan-400/40 bg-slate-950/95 text-white",
+					iconBg: "bg-cyan-400/20",
+					iconColor: "text-cyan-300"
+				};
+				case "achievement": return {
+					border: "border-amber-400/50 bg-slate-950/95 text-white",
+					iconBg: "bg-amber-400/20",
+					iconColor: "text-amber-300"
+				};
+				case "discovery": return {
+					border: "border-purple-400/40 bg-slate-950/95 text-white",
+					iconBg: "bg-purple-400/20",
+					iconColor: "text-purple-300"
+				};
+				case "success": return {
+					border: "border-emerald-400/40 bg-slate-950/95 text-white",
+					iconBg: "bg-emerald-400/20",
+					iconColor: "text-emerald-300"
+				};
+				case "info": return {
+					border: "border-slate-700 bg-slate-950/95 text-white",
+					iconBg: "bg-slate-800",
+					iconColor: "text-sky-300"
+				};
+			}
+		}
+		if (toasts().length > 0) {
+			$$renderer.push(`<!--[0--><div aria-label="Notifications" aria-live="polite" aria-atomic="false" class="pointer-events-none fixed top-16 right-3 left-3 z-50 flex flex-col items-end gap-2 sm:left-auto sm:right-5 sm:w-88"><!--[-->`);
+			const each_array = ensure_array_like(toasts());
+			for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+				let toast = each_array[$$index];
+				const style = getCategoryStyle(toast.category);
+				$$renderer.push(`<div role="status"${attr_class(`pointer-events-auto flex w-full items-start gap-3 rounded-2xl border p-3.5 shadow-xl backdrop-blur-md transition-all duration-200 motion-reduce:transition-none ${stringify(style.border)}`)}><div${attr_class(`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${stringify(style.iconBg)} ${stringify(style.iconColor)}`)}>`);
+				if (toast.category === "xp") {
+					$$renderer.push("<!--[0-->");
+					Sparkles($$renderer, { class: "h-4 w-4" });
+				} else if (toast.category === "achievement") {
+					$$renderer.push("<!--[1-->");
+					Award($$renderer, { class: "h-4 w-4" });
+				} else if (toast.category === "discovery") {
+					$$renderer.push("<!--[2-->");
+					Compass($$renderer, { class: "h-4 w-4" });
+				} else if (toast.category === "success") {
+					$$renderer.push("<!--[3-->");
+					Circle_check($$renderer, { class: "h-4 w-4" });
+				} else {
+					$$renderer.push("<!--[-1-->");
+					Info($$renderer, { class: "h-4 w-4" });
+				}
+				$$renderer.push(`<!--]--></div> <div class="min-w-0 flex-1"><p class="text-xs font-bold text-white">${escape_html(toast.title)}</p> `);
+				if (toast.description) $$renderer.push(`<!--[0--><p class="mt-0.5 text-[11px] leading-relaxed text-slate-300">${escape_html(toast.description)}</p>`);
+				else $$renderer.push("<!--[-1-->");
+				$$renderer.push(`<!--]--></div> <button type="button" aria-label="Dismiss notification" class="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white">`);
+				X($$renderer, { class: "h-3.5 w-3.5" });
+				$$renderer.push(`<!----></button></div>`);
+			}
+			$$renderer.push(`<!--]--></div>`);
+		} else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]-->`);
+	});
+}
+// src/lib/features/notifications/AchievementCelebration.svelte
+function AchievementCelebration($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const celebration = derived(() => notificationStore.celebration);
+		if (celebration()) {
+			$$renderer.push(`<!--[0--><div class="pointer-events-none fixed inset-x-4 bottom-20 z-50 flex justify-center sm:bottom-6" role="region"${attr("aria-label", `Achievement unlocked: ${celebration().title}`)} aria-live="polite"><div class="pointer-events-auto relative w-full max-w-md overflow-hidden rounded-3xl border border-amber-400/50 bg-slate-950/95 p-4 text-white shadow-2xl shadow-amber-500/15 backdrop-blur-md"><div class="bg-navy-grid pointer-events-none absolute inset-0 opacity-35"></div> <button type="button" aria-label="Close achievement celebration" class="absolute top-3 right-3 rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white">`);
+			X($$renderer, { class: "h-4 w-4" });
+			$$renderer.push(`<!----></button> <div class="relative flex items-center gap-4 pr-6"><div class="animate-gentle-float shrink-0">`);
+			MascotPip($$renderer, {
+				mood: "celebrating",
+				size: "sm",
+				label: "Pip celebrating your achievement"
+			});
+			$$renderer.push(`<!----></div> <div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center gap-1.5"><span class="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-300 ring-1 ring-amber-400/35 uppercase">`);
+			Award($$renderer, { class: "h-3 w-3" });
+			$$renderer.push(`<!----> Achievement Unlocked!</span> `);
+			if (celebration().xpBonus > 0) {
+				$$renderer.push(`<!--[0--><span class="inline-flex items-center gap-1 rounded-full bg-cyan-400/20 px-2 py-0.5 text-[10px] font-extrabold text-cyan-200">`);
+				Sparkles($$renderer, { class: "h-2.5 w-2.5" });
+				$$renderer.push(`<!----> +${escape_html(celebration().xpBonus)} XP</span>`);
+			} else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--></div> <h2 class="text-sm font-extrabold text-white">${escape_html(celebration().title)}</h2> <p class="text-xs leading-relaxed text-slate-300">${escape_html(celebration().description)}</p> <div class="flex flex-wrap items-center gap-2 pt-1.5"><a href="/dashboard/progress#achievements" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"><span>View Achievements</span> `);
+			Arrow_right($$renderer, { class: "h-3 w-3" });
+			$$renderer.push(`<!----></a> <button type="button" class="inline-flex items-center gap-1 rounded-lg bg-cyan-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 transition-colors hover:bg-cyan-300"><span>Keep Exploring</span></button></div></div></div></div></div>`);
+		} else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]-->`);
+	});
+}
+// src/lib/features/companion/PipFloatingCompanion.svelte
+function PipFloatingCompanion($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		let isPanelOpen = false;
+		const pathname = derived(() => page.url.pathname);
+		const completedIds = derived(() => progressStore.data.completedModuleIds);
+		derived(() => PROGRAMMING_LESSONS.find((l) => !completedIds().includes(l.id)) ?? PROGRAMMING_LESSONS[0]);
+		derived(() => {
+			if (pathname().startsWith("/learn/programming") || pathname() === "/playground/programming") return {
+				area: "Programming Workshop",
+				hint: ["Trace each instruction one step at a time and watch how variables change in memory.", "If a loop or condition surprises you, change one input value and re-run to test your prediction!"],
+				explain: ["In Programming Workshop, you turn everyday logic into step-by-step algorithms.", "Start with visual blocks or step traces, then inspect the real JavaScript running underneath."]
+			};
+			if (pathname().startsWith("/learn/artificial-intelligence") || pathname().startsWith("/playground/ai")) return {
+				area: "AI Experimentation Lab",
+				hint: ["Watch the decision boundary and loss curve together: if loss stops dropping, try tweaking the learning rate or adding a hidden neuron.", "Remember: linear models draw straight lines, while multi-layer networks can curve around patterns like XOR!"],
+				explain: ["In the AI Lab, real neural networks train right inside your browser using forward pass and backpropagation.", "Every slider and block changes real weights, biases, and predictions - nothing is faked."]
+			};
+			if (pathname().startsWith("/learn/data-science") || pathname() === "/playground/data") return {
+				area: "Data Discovery Observatory",
+				hint: ["Scan the chart first to spot the highest or lowest bar, then test a SQL query with ORDER BY or WHERE to prove it.", "Clean data and clear questions always come before fancy charts!"],
+				explain: ["Data Science turns raw tables into clear insights using sorting, filtering, charts, and SQL queries.", "Try editing a query or clicking a preset to see the live result table update instantly."]
+			};
+			if (pathname().startsWith("/learn/cybersecurity") || pathname() === "/playground/cybersecurity") return {
+				area: "Cyber Defence Command",
+				hint: ["When checking a suspicious message, inspect the sender address and look for artificial urgency or fake links.", "For strong passwords, length and unpredictability beat short complex words every time."],
+				explain: ["Cyber Defence Command teaches defensive digital safety: strong authentication, phishing detection, and encryption basics.", "Every simulation here is 100% safe and educational."]
+			};
+			if (pathname().startsWith("/projects")) return {
+				area: "Creator’s Laboratory",
+				hint: ["Break your project into tiny steps: get one calculation or prediction working first, then test edge cases."],
+				explain: ["Guided Projects let you combine concepts from multiple lessons to build something practical you can be proud of."]
+			};
+			return {
+				area: "Tech Playground",
+				hint: ["Try guiding Pip across the 3-level Robot Grid on the homepage, or enter any Technology World to start Mission 1!"],
+				explain: ["Tech Playground is your interactive adventure across Programming, AI, Data Science, and Cybersecurity.", "Explore worlds, run real experiments in the Laboratories, and earn XP as you master new skills."]
+			};
+		});
+		const pipMood = derived(() => "welcoming");
+		$$renderer.push(`<div class="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5">`);
+		$$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--> `);
+		$$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--> `);
+		$$renderer.push(`<!--[-1--><button type="button"${attr("aria-expanded", isPanelOpen)}${attr("aria-label", "Ask Pip companion for help")} class="group relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-cyan-400/50 bg-slate-950 shadow-xl shadow-cyan-500/20 transition-transform hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 motion-reduce:transition-none"><div class="animate-gentle-float motion-reduce:animate-none">`);
+		MascotPip($$renderer, {
+			mood: pipMood(),
+			size: "sm",
+			label: "Pip floating companion"
+		});
+		$$renderer.push(`<!----></div> <span class="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 rounded-full border-2 border-slate-950 bg-cyan-400" aria-hidden="true"></span></button>`);
+		$$renderer.push(`<!--]--></div>`);
 	});
 }
 // src/lib/components/layout/AppShell.svelte
@@ -728,6 +1023,12 @@ function AppShell($$renderer, $$props) {
 		$$renderer.push(`<!----> <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8" id="main-content" tabindex="-1"><div class="mx-auto max-w-7xl">`);
 		children?.($$renderer);
 		$$renderer.push(`<!----></div></main></div> `);
+		ToastContainer($$renderer, {});
+		$$renderer.push(`<!----> `);
+		AchievementCelebration($$renderer, {});
+		$$renderer.push(`<!----> `);
+		PipFloatingCompanion($$renderer, {});
+		$$renderer.push(`<!----> `);
 		OnboardingModal($$renderer, {});
 		$$renderer.push(`<!----></div>`);
 	});

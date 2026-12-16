@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-  <title>{page.status} — Page Not Found | Tech Playground</title>
+  <title>{page.status} - Page Not Found | Tech Playground</title>
 </svelte:head>
 
 <section

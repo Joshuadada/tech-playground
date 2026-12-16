@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.domain.name} — Track Introduction | Tech Playground</title>
+  <title>{data.domain.name} - Track Introduction | Tech Playground</title>
 </svelte:head>
 
 <TrackIntroTemplate domain={data.domain} intro={data.intro} lessons={data.lessons} />

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  getBreadcrumbsForPathname,
   getDomainMetaBySlug,
   getLessonIdBySlug,
   getLessonUrl,
@@ -56,5 +57,39 @@ describe('Platform Routing & Curriculum Slug Resolution', () => {
       lessonId: 'module-3-training',
       moduleId: 'module-3-training',
     })
+  })
+
+  it('derives accurate domain-isolated breadcrumbs for every route without stale state', () => {
+    expect(getBreadcrumbsForPathname('/learn')).toEqual([{ label: 'My Adventures' }])
+    expect(getBreadcrumbsForPathname('/learn/programming')).toEqual([
+      { label: 'My Adventures', href: '/learn' },
+      { label: 'Programming World' },
+    ])
+    expect(getBreadcrumbsForPathname('/learn/artificial-intelligence')).toEqual([
+      { label: 'My Adventures', href: '/learn' },
+      { label: 'AI & ML World' },
+    ])
+    expect(getBreadcrumbsForPathname('/learn/data-science')).toEqual([
+      { label: 'My Adventures', href: '/learn' },
+      { label: 'Data Science World' },
+    ])
+    expect(getBreadcrumbsForPathname('/learn/cybersecurity')).toEqual([
+      { label: 'My Adventures', href: '/learn' },
+      { label: 'Cybersecurity World' },
+    ])
+    expect(
+      getBreadcrumbsForPathname('/learn/programming/programming-foundations/variables-and-types')
+    ).toEqual([
+      { label: 'My Adventures', href: '/learn' },
+      { label: 'Programming', href: '/learn/programming' },
+      { label: 'Mission 2: Variables & Types' },
+    ])
+    expect(getBreadcrumbsForPathname('/projects/solve-xor-puzzle')).toEqual([
+      { label: 'My Projects', href: '/projects' },
+      { label: 'Solve the Non-Linear XOR Puzzle' },
+    ])
+    expect(getBreadcrumbsForPathname('/dashboard/progress', '#achievements')).toEqual([
+      { label: 'Achievements' },
+    ])
   })
 })

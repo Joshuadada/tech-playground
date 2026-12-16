@@ -19,7 +19,7 @@
   <a
     href="/dashboard/passport"
     onclick={() => onNavigate?.()}
-    aria-label={`${avatar.displayName}, Level ${levelInfo.level}, ${levelInfo.currentXp} XP — Open Avatar & Passport`}
+    aria-label={`${avatar.displayName}, Level ${levelInfo.level}, ${levelInfo.currentXp} XP - Open Avatar & Passport`}
     title={collapsed
       ? `${avatar.displayName} • Lvl ${levelInfo.level} (${levelInfo.currentXp} XP)`
       : undefined}

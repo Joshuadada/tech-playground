@@ -75,7 +75,7 @@
   const pipMessage = $derived(
     completedCount > 0
       ? 'Explore another domain or try a Guided Project to unlock even more milestones.'
-      : 'Start with Programming Foundations, AI & ML, Data Science, or Cybersecurity—your progress saves locally in this browser.'
+      : 'Start with Programming Foundations, AI & ML, Data Science, or Cybersecurity - your progress saves locally in this browser.'
   )
 
   function getBadgeAccent(

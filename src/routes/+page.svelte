@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-  <title>Tech Playground — Interactive Technology Learning Ecosystem</title>
+  <title>Tech Playground - Interactive Technology Learning Ecosystem</title>
 </svelte:head>
 
 <DashboardView />

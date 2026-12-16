@@ -25,7 +25,7 @@
     onclick={() => onNavigate?.()}
     aria-current={isAnyLabActive ? 'page' : undefined}
     aria-label="Laboratories"
-    title="Laboratories — 6 interactive labs"
+    title="Laboratories - 6 interactive labs"
     class={cn(
       'group relative flex items-center justify-center rounded-xl px-2 py-2.5 text-sm font-medium transition-all duration-150 motion-reduce:transition-none',
       'focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950',

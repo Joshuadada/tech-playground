@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowRight, Compass, Play, Square, Sparkles } from '@lucide/svelte'
+  import { ArrowRight, Compass, Play, Square, Sparkles, Volume2, VolumeX } from '@lucide/svelte'
   import { progressStore } from '$lib/stores/progress.svelte'
   import { navigationStore } from '$lib/stores/navigation.svelte'
   import { computeLevelProgress } from '$lib/features/gamification/gamification-engine'
@@ -81,7 +81,7 @@
           Your next discovery starts here.
         </h1>
         <p class="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
-          Explore technology. Experiment with ideas. Build things that matter—across Programming,
+          Explore technology. Experiment with ideas. Build things that matter - across Programming,
           AI, Data Science, and Cybersecurity.
         </p>
       </div>
@@ -157,6 +157,22 @@
                 {/if}
               </button>
 
+              <button
+                type="button"
+                onclick={() => narrationService.toggleMute()}
+                aria-pressed={narrationService.prefs.muted}
+                aria-label={narrationService.prefs.muted ? 'Unmute voice narration' : 'Mute voice narration'}
+                class="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white"
+              >
+                {#if narrationService.prefs.muted}
+                  <VolumeX class="h-3.5 w-3.5 text-amber-300" />
+                  <span>Muted</span>
+                {:else}
+                  <Volume2 class="h-3.5 w-3.5 text-cyan-300" />
+                  <span class="sr-only">Sound on</span>
+                {/if}
+              </button>
+
               <a
                 href="/dashboard/passport"
                 class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
@@ -164,6 +180,12 @@
                 Customise Avatar →
               </a>
             </div>
+
+            {#if narrationService.notice && narrationService.activeCharacterId === 'pip'}
+              <p role="status" aria-live="polite" class="text-[11px] font-medium text-amber-200">
+                {narrationService.notice}
+              </p>
+            {/if}
           </div>
         </div>
       </div>

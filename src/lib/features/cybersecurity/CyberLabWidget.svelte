@@ -98,7 +98,7 @@
         <div>
           <h3 class="text-base font-bold text-slate-900">Sample Password Entropy Analyser</h3>
           <p class="text-xs text-slate-600">
-            100% local in your browser. <strong>Test sample passwords only</strong>—never type your
+            100% local in your browser. <strong>Test sample passwords only</strong> - never type your
             real account password.
           </p>
         </div>
@@ -256,7 +256,7 @@
         <div>
           <h3 class="text-base font-bold text-slate-900">Interactive Caesar Cipher Lab</h3>
           <p class="text-xs text-slate-600">
-            Explore how an encryption key shifts letters into unreadable ciphertext—and restores
+            Explore how an encryption key shifts letters into unreadable ciphertext - and restores
             them when decrypted with the matching key.
           </p>
         </div>

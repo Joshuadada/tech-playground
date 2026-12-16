@@ -6,7 +6,7 @@ import { t as Arrow_right } from "../../../chunks/arrow-right.js";
 import { t as Sparkles } from "../../../chunks/sparkles.js";
 import { t as Flask_conical } from "../../../chunks/flask-conical.js";
 import { h as GUIDED_PROJECTS, m as ACTIVE_DOMAINS, v as getDomainById } from "../../../chunks/curriculum.js";
-import { s as getProjectUrl } from "../../../chunks/routing.js";
+import { c as getProjectUrl } from "../../../chunks/routing.js";
 import { t as navigationStore } from "../../../chunks/navigation.svelte.js";
 import { t as progressStore } from "../../../chunks/progress.svelte.js";
 import { t as PageHeader } from "../../../chunks/PageHeader.js";
@@ -47,7 +47,7 @@ function ProjectsView($$renderer, $$props) {
 			}
 			PageHeader($$renderer, {
 				title: "Guided Practical Projects",
-				description: "Move beyond reading—apply what you learned to build working simulations, models, dashboards, and security audits.",
+				description: "Move beyond reading - apply what you learned to build working simulations, models, dashboards, and security audits.",
 				badge,
 				actions,
 				$$slots: {

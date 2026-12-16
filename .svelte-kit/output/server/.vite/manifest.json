@@ -83,7 +83,9 @@
       "_arrow-right.js",
       "_circle-check.js",
       "_forward-pass.js",
+      "_info.js",
       "_x.js",
+      "_pause.js",
       "_play.js",
       "_rotate-ccw.js",
       "_sparkles.js",
@@ -114,6 +116,19 @@
       "_progress.svelte.js",
       "_Button.js",
       "_Badge.js"
+    ]
+  },
+  "_ProgressiveDialogue.js": {
+    "file": "chunks/ProgressiveDialogue.js",
+    "name": "ProgressiveDialogue",
+    "imports": [
+      "_server.js",
+      "_storage.js",
+      "_volume-x.js",
+      "_Icon.js",
+      "_pause.js",
+      "_play.js",
+      "_rotate-ccw.js"
     ]
   },
   "_RobotGridMiniActivity.js": {
@@ -149,6 +164,7 @@
       "_circle-x.js",
       "_forward-pass.js",
       "_x.js",
+      "_pause.js",
       "_play.js",
       "_rotate-ccw.js",
       "_sparkles.js",
@@ -203,10 +219,6 @@
       "_server.js",
       "_Icon.js"
     ]
-  },
-  "_character-registry.js": {
-    "file": "chunks/character-registry.js",
-    "name": "character-registry"
   },
   "_chart-column.js": {
     "file": "chunks/chart-column.js",
@@ -329,6 +341,14 @@
       "_Icon.js"
     ]
   },
+  "_info.js": {
+    "file": "chunks/info.js",
+    "name": "info",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
   "_internal.js": {
     "file": "chunks/internal.js",
     "name": "internal",
@@ -352,15 +372,6 @@
       "_Icon.js"
     ]
   },
-  "_narration.svelte.js": {
-    "file": "chunks/narration.svelte.js",
-    "name": "narration.svelte",
-    "imports": [
-      "_server.js",
-      "_storage.js",
-      "_Icon.js"
-    ]
-  },
   "_navigation.js": {
     "file": "chunks/navigation.js",
     "name": "navigation",
@@ -380,6 +391,14 @@
   "_network.js": {
     "file": "chunks/network.js",
     "name": "network",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_pause.js": {
+    "file": "chunks/pause.js",
+    "name": "pause",
     "imports": [
       "_server.js",
       "_Icon.js"
@@ -436,6 +455,14 @@
       "_Icon.js"
     ]
   },
+  "_square.js": {
+    "file": "chunks/square.js",
+    "name": "square",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
   "_step-forward.js": {
     "file": "chunks/step-forward.js",
     "name": "step-forward",
@@ -453,6 +480,15 @@
     "name": "trophy",
     "imports": [
       "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_volume-x.js": {
+    "file": "chunks/volume-x.js",
+    "name": "volume-x",
+    "imports": [
+      "_server.js",
+      "_storage.js",
       "_Icon.js"
     ]
   },
@@ -533,29 +569,32 @@
       "_navigation.js",
       "_house.js",
       "_navigation.svelte.js",
+      "_ProgressiveDialogue.js",
+      "_progress.svelte.js",
       "_Icon.js",
       "_rotate-ccw.js",
       "_compass.js",
-      "_progress.svelte.js",
-      "_curriculum.js",
-      "_Button.js",
       "_routing.js",
+      "_volume-x.js",
+      "_Button.js",
+      "_curriculum.js",
       "_x.js",
       "_flask-conical.js",
       "_folder-kanban.js",
       "_trophy.js",
       "_chart-column.js",
       "_LearnerAvatarSvg.js",
-      "_code-xml.js",
-      "_brain-circuit.js",
-      "_database.js",
       "_circle-check.js",
       "_arrow-right.js",
       "_arrow-left.js",
-      "_MascotPip.js"
+      "_award.js",
+      "_sparkles.js",
+      "_MascotPip.js",
+      "_info.js",
+      "_storage.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.B-riq6FQ.css"
+      "_app/immutable/assets/_layout.CMufpHOM.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -575,11 +614,11 @@
       "_navigation.svelte.js",
       "_Button.js",
       "_play.js",
-      "_narration.svelte.js",
+      "_square.js",
       "_sparkles.js",
+      "_volume-x.js",
       "_MascotPip.js",
       "_LearnerAvatarSvg.js",
-      "_character-registry.js",
       "_Badge.js",
       "_globe.js",
       "_cpu.js",
@@ -617,7 +656,6 @@
       "_progress.svelte.js",
       "_curriculum.js",
       "_routing.js",
-      "_character-registry.js",
       "_LearnerAvatarSvg.js",
       "_lock.js",
       "_sparkles.js",
@@ -686,7 +724,10 @@
       "_server.js",
       "_arrow-right.js",
       "_book-open.js",
+      "_compass.js",
       "_routing.js",
+      "_progress.svelte.js",
+      "_curriculum.js",
       "_PageHeader.js",
       "_Badge.js"
     ]
@@ -700,6 +741,7 @@
       "_server.js",
       "_arrow-right.js",
       "_circle-check.js",
+      "_ProgressiveDialogue.js",
       "_clock.js",
       "_compass.js",
       "_flask-conical.js",
@@ -710,7 +752,7 @@
       "_routing.js",
       "_navigation.svelte.js",
       "_progress.svelte.js",
-      "_character-registry.js",
+      "_volume-x.js",
       "_Button.js",
       "_Badge.js",
       "_TrackHeroIllustration.js",
@@ -748,10 +790,10 @@
       "_Icon.js",
       "_progress.svelte.js",
       "_storage.js",
-      "_narration.svelte.js",
-      "_character-registry.js",
+      "_volume-x.js",
       "_play.js",
-      "_forward-pass.js",
+      "_pause.js",
+      "_square.js",
       "_rotate-ccw.js",
       "_Badge.js",
       "_Button.js",
@@ -761,6 +803,7 @@
       "_DataLabWidget.js",
       "_CyberLabWidget.js",
       "_blocks.js",
+      "_forward-pass.js",
       "_NeuronInspectorPanel.js",
       "_x.js",
       "_database.js"

@@ -69,7 +69,7 @@ export function buildLessonScenes(lesson: DomainLessonDefinition): LessonScene[]
       objective: 'Verify your understanding with immediate, encouraging feedback.',
       headline: 'Check Your Understanding',
       narrationScript:
-        'Ready to test what you just discovered? Answer the quick check below—every answer gives you clear feedback!',
+        'Ready to test what you just discovered? Answer the quick check below - every answer gives you clear feedback!',
       characterState: 'thinking',
       primaryActionLabel: 'Finish & Reflect',
       awardsXpOnComplete: true,

@@ -2,8 +2,9 @@ import { i as derived, l as spread_props, m as attr, n as attr_style, o as ensur
 import { t as Icon } from "./Icon.js";
 import { t as Circle_check } from "./circle-check.js";
 import { t as Circle_x } from "./circle-x.js";
-import { c as Dices, i as computeActivationDerivative, o as Pause, s as Gauge, t as computeForwardPass } from "./forward-pass.js";
+import { i as computeActivationDerivative, o as Gauge, s as Dices, t as computeForwardPass } from "./forward-pass.js";
 import { n as Layers, t as X } from "./x.js";
+import { t as Pause } from "./pause.js";
 import { t as Play } from "./play.js";
 import { t as Rotate_ccw } from "./rotate-ccw.js";
 import { t as Sparkles } from "./sparkles.js";

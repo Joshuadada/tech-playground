@@ -59,7 +59,7 @@ function RobotGridMiniActivity($$renderer, $$props) {
 					"right",
 					"right"
 				],
-				introHint: "Add 2 more instructions so Pip reaches the golden star—watch out for the dark wall blocks!"
+				introHint: "Add 2 more instructions so Pip reaches the golden star - watch out for the dark wall blocks!"
 			},
 			{
 				id: 2,
@@ -119,7 +119,7 @@ function RobotGridMiniActivity($$renderer, $$props) {
 					"right",
 					"right"
 				],
-				introHint: "The direct path down is blocked—detour around the canyon wall!"
+				introHint: "The direct path down is blocked - detour around the canyon wall!"
 			}
 		];
 		let levelIndex = 0;
@@ -200,7 +200,7 @@ function RobotGridMiniActivity($$renderer, $$props) {
 				if (cx === level().goal.x && cy === level().goal.y) {
 					status = "won";
 					if (!solvedLevels.includes(level().id)) solvedLevels = [...solvedLevels, level().id];
-					feedback = `Awesome! You guided Pip to the star in ${i + 1} clear steps—that is an algorithm in action!`;
+					feedback = `Awesome! You guided Pip to the star in ${i + 1} clear steps - that is an algorithm in action!`;
 					return;
 				}
 			}

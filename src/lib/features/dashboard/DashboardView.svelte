@@ -88,7 +88,7 @@
     </div>
   {/if}
 
-  <!-- SECTION A: THE HERO — ENTER YOUR TECHNOLOGY WORLD -->
+  <!-- SECTION A: THE HERO - ENTER YOUR TECHNOLOGY WORLD -->
   <HomepageHero />
 
   <!-- SECTION C: YOUR CURRENT ADVENTURE (Personalised First-Time vs Returning Scene) -->
@@ -108,7 +108,7 @@
     <div class="flex flex-wrap items-end justify-between gap-2">
       <div>
         <h2 id="build-showcase-heading" class="text-xl font-extrabold tracking-tight text-slate-900">
-          Creator’s Laboratory — Build Something Real
+          Creator’s Laboratory - Build Something Real
         </h2>
         <p class="mt-0.5 text-sm text-slate-600">
           Apply your skills to create working simulations, neural classifiers, dashboards, and

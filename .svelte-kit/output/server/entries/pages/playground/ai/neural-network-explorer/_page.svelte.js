@@ -1,7 +1,7 @@
 import { i as derived, l as spread_props, m as attr, o as ensure_array_like, s as head, t as attr_class, y as escape_html } from "../../../../../chunks/server.js";
 import { a as networkExplorerStore, c as Plus, i as Card, n as NetworkSvgGraph, o as PRESET_NETWORKS, r as PropagationPlayer, s as Trash, t as NeuronInspectorPanel } from "../../../../../chunks/NeuronInspectorPanel.js";
 import { t as PageHeader } from "../../../../../chunks/PageHeader.js";
-import { a as MascotSpeechScene, c as Dices, r as ACTIVATION_FUNCTIONS } from "../../../../../chunks/forward-pass.js";
+import { a as MascotSpeechScene, r as ACTIVATION_FUNCTIONS, s as Dices } from "../../../../../chunks/forward-pass.js";
 import { n as Layers } from "../../../../../chunks/x.js";
 import { t as Icon } from "../../../../../chunks/Icon.js";
 import { t as Book_open } from "../../../../../chunks/book-open.js";

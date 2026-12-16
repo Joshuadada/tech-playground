@@ -7,10 +7,9 @@ import { t as Lightbulb } from "../../../../chunks/lightbulb.js";
 import { t as Icon } from "../../../../chunks/Icon.js";
 import { t as Zap } from "../../../../chunks/zap.js";
 import { t as Arrow_right } from "../../../../chunks/arrow-right.js";
-import { i as COSMETIC_REWARDS, o as computeLevelProgress, r as BOSS_CHALLENGES, s as evaluateSkillTree, t as progressStore } from "../../../../chunks/progress.svelte.js";
+import { a as BOSS_CHALLENGES, c as computeLevelProgress, l as evaluateSkillTree, n as ACTIVE_DOMAIN_GUIDES, o as COSMETIC_REWARDS, r as getGuideByDomain, t as progressStore } from "../../../../chunks/progress.svelte.js";
 import { h as GUIDED_PROJECTS, m as ACTIVE_DOMAINS } from "../../../../chunks/curriculum.js";
-import { r as getDomainUrl, s as getProjectUrl } from "../../../../chunks/routing.js";
-import { n as getGuideByDomain, t as ACTIVE_DOMAIN_GUIDES } from "../../../../chunks/character-registry.js";
+import { c as getProjectUrl, i as getDomainUrl } from "../../../../chunks/routing.js";
 import { t as LearnerAvatarSvg } from "../../../../chunks/LearnerAvatarSvg.js";
 import { t as Lock } from "../../../../chunks/lock.js";
 import { t as Sparkles } from "../../../../chunks/sparkles.js";
@@ -241,11 +240,11 @@ function PassportView($$renderer, $$props) {
 		for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 			let guide = each_array_1[$$index_1];
 			$$renderer.push(`<a${attr("href", getDomainUrl(guide.domainId))} class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md">`);
-			if (guide.portraitPath) $$renderer.push(`<!--[0--><div class="aspect-square w-full overflow-hidden bg-slate-900"><img${attr("src", guide.portraitPath)}${attr("alt", `${guide.codename} (${guide.fullName}) — ${guide.role}`)} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"/></div>`);
+			if (guide.portraitPath) $$renderer.push(`<!--[0--><div class="aspect-square w-full overflow-hidden bg-slate-900"><img${attr("src", guide.portraitPath)}${attr("alt", `${guide.codename} (${guide.fullName}) - ${guide.role}`)} class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"/></div>`);
 			else $$renderer.push("<!--[-1-->");
 			$$renderer.push(`<!--]--> <div class="space-y-1.5 p-4"><div class="flex items-center justify-between gap-2"><span${attr_class(`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${stringify(guide.accentBgClass)} ${stringify(guide.accentTextClass)}`)}>${escape_html(guide.codename)}</span> <span class="text-[10px] font-semibold text-slate-500">${escape_html(guide.archetype)}</span></div> <h3 class="text-sm font-bold text-slate-900">${escape_html(guide.fullName)}</h3> <p class="text-xs font-medium text-blue-700">${escape_html(guide.worldName)}</p> <p class="text-xs leading-relaxed text-slate-600">${escape_html(guide.personality)}</p></div></a>`);
 		}
-		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="skill-tree-heading" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 id="skill-tree-heading" class="text-lg font-extrabold text-slate-900">Interactive Skill Trees</h2> <p class="text-xs text-slate-600">Skills update automatically as you master lessons—nothing is artificially locked behind
+		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="skill-tree-heading" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 id="skill-tree-heading" class="text-lg font-extrabold text-slate-900">Interactive Skill Trees</h2> <p class="text-xs text-slate-600">Skills update automatically as you master lessons - nothing is artificially locked behind
           grind.</p></div> <div class="flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1"><!--[-->`);
 		const each_array_2 = ensure_array_like(ACTIVE_DOMAINS);
 		for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
@@ -269,7 +268,7 @@ function PassportView($$renderer, $$props) {
 		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="boss-heading" class="space-y-4"><div><div class="flex items-center gap-2">`);
 		Swords($$renderer, { class: "h-5 w-5 text-amber-600" });
 		$$renderer.push(`<!----> <h2 id="boss-heading" class="text-lg font-extrabold text-slate-900">Stage Boss Challenges</h2></div> <p class="text-xs text-slate-600 sm:text-sm">Combine multiple concepts to solve real engineering mysteries (+200 XP each). Failed
-        attempts give helpful hints—never penalties!</p></div> <div class="grid grid-cols-1 gap-5 lg:grid-cols-2"><!--[-->`);
+        attempts give helpful hints - never penalties!</p></div> <div class="grid grid-cols-1 gap-5 lg:grid-cols-2"><!--[-->`);
 		const each_array_4 = ensure_array_like(BOSS_CHALLENGES);
 		for (let $$index_5 = 0, $$length = each_array_4.length; $$index_5 < $$length; $$index_5++) {
 			let boss = each_array_4[$$index_5];
@@ -309,7 +308,7 @@ function PassportView($$renderer, $$props) {
 		}
 		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="creators-lab-heading" class="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div><div class="flex items-center gap-2">`);
 		Folder_kanban($$renderer, { class: "h-5 w-5 text-blue-600" });
-		$$renderer.push(`<!----> <h2 id="creators-lab-heading" class="text-lg font-extrabold text-slate-900">Creator’s Laboratory (Your Portfolio)</h2></div> <p class="text-xs text-slate-600">Shows genuine completed projects from your device—zero fabricated entries.</p></div> `);
+		$$renderer.push(`<!----> <h2 id="creators-lab-heading" class="text-lg font-extrabold text-slate-900">Creator’s Laboratory (Your Portfolio)</h2></div> <p class="text-xs text-slate-600">Shows genuine completed projects from your device - zero fabricated entries.</p></div> `);
 		Badge($$renderer, {
 			variant: "info",
 			children: ($$renderer) => {

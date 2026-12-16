@@ -10,7 +10,7 @@ function _error($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		head("1j96wlh", $$renderer, ($$renderer) => {
 			$$renderer.title(($$renderer) => {
-				$$renderer.push(`<title>${escape_html(page.status)} — Page Not Found | Tech Playground</title>`);
+				$$renderer.push(`<title>${escape_html(page.status)} - Page Not Found | Tech Playground</title>`);
 			});
 		});
 		$$renderer.push(`<section aria-labelledby="error-page-heading" class="mx-auto my-8 max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-2xs"><div class="flex justify-center">`);

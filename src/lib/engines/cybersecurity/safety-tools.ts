@@ -60,7 +60,7 @@ export function analyzePasswordEntropy(sample: string): PasswordAnalysis {
     feedback.push('Type a sample password or 4-word passphrase above (never enter your real password).')
   } else {
     if (!isLongEnough) {
-      feedback.push('Increase length to at least 12–16 characters—length grows security exponentially.')
+      feedback.push('Increase length to at least 12–16 characters - length grows security exponentially.')
     }
     if (!avoidsCommonPattern) {
       feedback.push('Avoid common sequences or words like "password", "1234", or "qwerty".')
@@ -134,7 +134,7 @@ export const PHISHING_SCENARIOS: PhishingScenario[] = [
     sender: 'library@unilag.edu.ng',
     subject: 'Reminder: Book Due on Friday',
     body: 'Hello Student, your borrowed copy of "Introduction to Algorithms" is due on Friday. You may renew it in person at the library desk or through the official campus portal.',
-    linkPreview: 'No external password link — instructs you to use the official portal directly',
+    linkPreview: 'No external password link - instructs you to use the official portal directly',
     isPhishing: false,
     clues: [
       'Matches expected institutional domain (`.edu.ng`)',

@@ -3,26 +3,31 @@ import { t as cn } from "../../chunks/cn.js";
 import "../../chunks/navigation.js";
 import { n as page, t as House } from "../../chunks/house.js";
 import { t as navigationStore } from "../../chunks/navigation.svelte.js";
-import { n as Chevron_down, r as audioManager, t as ProgressiveDialogue } from "../../chunks/ProgressiveDialogue.js";
-import { c as computeLevelProgress, i as ACHIEVEMENT_DEFINITIONS, r as getGuideByDomain, t as progressStore } from "../../chunks/progress.svelte.js";
-import { t as Icon } from "../../chunks/Icon.js";
+import { t as audioManager } from "../../chunks/audio-manager.svelte.js";
+import { n as ACHIEVEMENT_DEFINITIONS, o as computeLevelProgress, t as progressStore } from "../../chunks/progress.svelte.js";
+import { t as Menu } from "../../chunks/menu.js";
 import { t as Rotate_ccw } from "../../chunks/rotate-ccw.js";
 import { t as Compass } from "../../chunks/compass.js";
 import { i as getDomainUrl, l as getSectionUrl, n as getBreadcrumbsForPathname, r as getDomainMetaBySlug } from "../../chunks/routing.js";
-import { i as narrationService, n as Volume_2, t as Volume_x } from "../../chunks/volume-x.js";
+import { n as Volume_2, t as Volume_x } from "../../chunks/volume-x.js";
 import { t as Button } from "../../chunks/Button.js";
+import { t as Icon } from "../../chunks/Icon.js";
 import { _ as PLAYGROUND_LABS, l as getTotalCurriculumLessonCount, m as ACTIVE_DOMAINS, r as PROGRAMMING_LESSONS, v as getDomainById } from "../../chunks/curriculum.js";
-import { n as Layers, t as X } from "../../chunks/x.js";
+import { t as Layers } from "../../chunks/layers.js";
 import { t as Flask_conical } from "../../chunks/flask-conical.js";
 import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
 import { t as Trophy } from "../../chunks/trophy.js";
 import { t as Chart_column } from "../../chunks/chart-column.js";
+import { n as Chevron_down, t as ProgressiveDialogue } from "../../chunks/ProgressiveDialogue.js";
 import { t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
+import { t as X } from "../../chunks/x.js";
 import { t as Circle_check } from "../../chunks/circle-check.js";
 import { t as Arrow_right } from "../../chunks/arrow-right.js";
 import { t as Arrow_left } from "../../chunks/arrow-left.js";
 import { t as Award } from "../../chunks/award.js";
 import { t as Sparkles } from "../../chunks/sparkles.js";
+import { n as getGuideByDomain } from "../../chunks/character-registry.js";
+import { n as narrationService } from "../../chunks/narration.svelte.js";
 import { t as MascotPip } from "../../chunks/MascotPip.js";
 import { t as Info } from "../../chunks/info.js";
 import "../../chunks/storage.js";
@@ -99,18 +104,18 @@ var NotificationStore = class {
 };
 var notificationStore = new NotificationStore();
 // node_modules/@lucide/svelte/dist/icons/corner-down-right.svelte
-var __iconData$5 = {
+var __iconData$4 = {
 	"name": "corner-down-right",
 	"size": 24,
 	"node": [["path", { "d": "m15 10 5 5-5 5" }], ["path", { "d": "M4 4v7a4 4 0 0 0 4 4h12" }]]
 };
-__iconData$5.node;
+__iconData$4.node;
 function Corner_down_right($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$5 }]));
+	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
 }
 // node_modules/@lucide/svelte/dist/icons/map.svelte
-var __iconData$4 = {
+var __iconData$3 = {
 	"name": "map",
 	"size": 24,
 	"node": [
@@ -119,23 +124,8 @@ var __iconData$4 = {
 		["path", { "d": "M9 3.236v15" }]
 	]
 };
-__iconData$4.node;
-function Map$1($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData$4 }]));
-}
-// node_modules/@lucide/svelte/dist/icons/menu.svelte
-var __iconData$3 = {
-	"name": "menu",
-	"size": 24,
-	"node": [
-		["path", { "d": "M4 5h16" }],
-		["path", { "d": "M4 12h16" }],
-		["path", { "d": "M4 19h16" }]
-	]
-};
 __iconData$3.node;
-function Menu($$renderer, $$props) {
+function Map$1($$renderer, $$props) {
 	let { $$slots, $$events, ...props } = $$props;
 	Icon($$renderer, spread_props([props, { icon: __iconData$3 }]));
 }
@@ -226,7 +216,7 @@ function Header($$renderer, $$props) {
 		const breadcrumbs = derived(() => getBreadcrumbsForPathname(page.url.pathname, page.url.hash));
 		$$renderer.push(`<header class="sticky top-0 z-30 flex h-14 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-md sm:px-8"><div class="flex min-w-0 items-center gap-3"><button type="button" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open navigation menu">`);
 		Menu($$renderer, { class: "h-5 w-5" });
-		$$renderer.push(`<!----></button> <nav aria-label="Breadcrumb" class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs"><a href="/" class="font-semibold text-slate-400 transition-colors hover:text-slate-700 focus:outline-none focus-visible:underline">Tech Playground</a> <!--[-->`);
+		$$renderer.push(`<!----></button> <nav aria-label="Breadcrumb" class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs"><a href="/home" class="font-semibold text-slate-400 transition-colors hover:text-slate-700 focus:outline-none focus-visible:underline">Tech Playground</a> <!--[-->`);
 		const each_array = ensure_array_like(breadcrumbs());
 		for (let idx = 0, $$length = each_array.length; idx < $$length; idx++) {
 			let crumb = each_array[idx];
@@ -350,7 +340,7 @@ function isSidebarLinkActive(pathname, hash, link) {
 function SidebarBrand($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		const { collapsed = false, onNavigate } = $$props;
-		$$renderer.push(`<a href="/" aria-label="Tech Playground Home"${attr("title", collapsed ? "Tech Playground - Interactive Tech Ecosystem" : void 0)}${attr_class(clsx(cn("group flex items-center gap-3 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1" : "min-w-0 pr-1")))}><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 text-slate-950 shadow-md shadow-cyan-500/20 transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">`);
+		$$renderer.push(`<a href="/home" aria-label="Tech Playground Home"${attr("title", collapsed ? "Tech Playground - Interactive Tech Ecosystem" : void 0)}${attr_class(clsx(cn("group flex items-center gap-3 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950", collapsed ? "justify-center p-1" : "min-w-0 pr-1")))}><div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 text-slate-950 shadow-md shadow-cyan-500/20 transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none">`);
 		Layers($$renderer, { class: "h-5 w-5 stroke-[2.25]" });
 		$$renderer.push(`<!----></div> `);
 		if (!collapsed) $$renderer.push(`<!--[0--><div class="min-w-0"><span class="block truncate text-sm font-extrabold tracking-tight text-white">Tech Playground</span> <span class="block truncate text-[11px] font-medium text-slate-400">Interactive Tech Ecosystem</span></div>`);
@@ -1037,13 +1027,30 @@ function AppShell($$renderer, $$props) {
 function _layout($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		const { children } = $$props;
-		AppShell($$renderer, {
-			children: ($$renderer) => {
-				children?.($$renderer);
-				$$renderer.push(`<!---->`);
-			},
-			$$slots: { default: true }
-		});
+		const PUBLIC_SITE_PATHS = /* @__PURE__ */ new Set([
+			"/",
+			"/about",
+			"/privacy",
+			"/terms"
+		]);
+		if (derived(() => {
+			const clean = page.url.pathname.replace(/\/+$/, "") || "/";
+			return PUBLIC_SITE_PATHS.has(clean);
+		})()) {
+			$$renderer.push("<!--[0-->");
+			children?.($$renderer);
+			$$renderer.push(`<!---->`);
+		} else {
+			$$renderer.push("<!--[-1-->");
+			AppShell($$renderer, {
+				children: ($$renderer) => {
+					children?.($$renderer);
+					$$renderer.push(`<!---->`);
+				},
+				$$slots: { default: true }
+			});
+		}
+		$$renderer.push(`<!--]-->`);
 	});
 }
 export { _layout as default };

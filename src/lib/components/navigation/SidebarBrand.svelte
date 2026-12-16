@@ -11,7 +11,7 @@
 </script>
 
 <a
-  href="/"
+  href="/home"
   onclick={() => onNavigate?.()}
   aria-label="Tech Playground Home"
   title={collapsed ? 'Tech Playground - Interactive Tech Ecosystem' : undefined}

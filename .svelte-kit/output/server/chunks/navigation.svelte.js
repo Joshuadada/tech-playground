@@ -125,7 +125,7 @@ var NavigationStore = class {
 	activeModuleId = "module-0-intro-ai";
 	activeLessonId = "prog-1-algorithms";
 	isSidebarOpenMobile = false;
-	isSidebarCollapsed = false;
+	isSidebarCollapsed = true;
 	isGuidedLearningOpen = false;
 	isPlaygroundOpen = true;
 	isSandboxToolsOpen = false;
@@ -230,7 +230,7 @@ var NavigationStore = class {
 		const saved = safeStorage.get({
 			key: SIDEBAR_COLLAPSED_KEY,
 			version: 1,
-			fallback: false
+			fallback: true
 		});
 		this.isSidebarCollapsed = Boolean(saved);
 	}

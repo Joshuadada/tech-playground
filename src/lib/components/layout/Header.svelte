@@ -26,7 +26,7 @@
 
     <nav aria-label="Breadcrumb" class="flex min-w-0 flex-wrap items-center gap-1.5 text-xs">
       <a
-        href="/"
+        href="/home"
         class="font-semibold text-slate-400 transition-colors hover:text-slate-700 focus:outline-none focus-visible:underline"
       >
         Tech Playground

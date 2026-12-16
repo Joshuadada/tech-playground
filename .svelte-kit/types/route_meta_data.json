@@ -1,11 +1,13 @@
 {
 	"/": [],
+	"/about": [],
 	"/api/health": [
 		"src/routes/api/health/+server.ts"
 	],
 	"/dashboard/passport": [],
 	"/dashboard/progress": [],
 	"/explore": [],
+	"/home": [],
 	"/learn": [],
 	"/learn/[domain]": [
 		"src/routes/learn/[domain]/+page.ts"
@@ -20,8 +22,10 @@
 	"/playground/cybersecurity": [],
 	"/playground/data": [],
 	"/playground/programming": [],
+	"/privacy": [],
 	"/projects": [],
 	"/projects/[projectSlug]": [
 		"src/routes/projects/[projectSlug]/+page.ts"
-	]
+	],
+	"/terms": []
 }

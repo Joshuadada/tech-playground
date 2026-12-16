@@ -88,7 +88,7 @@ function getProjectBySlug(projectSlug) {
 }
 function getSectionUrl(section, activeDomainId = "programming", activeLessonId = "prog-1-algorithms") {
 	switch (section) {
-		case "dashboard": return "/";
+		case "dashboard": return "/home";
 		case "explore": return "/explore";
 		case "learning": return getLessonUrl(activeDomainId, activeLessonId);
 		case "playground": return "/playground";
@@ -106,7 +106,7 @@ function getSectionUrl(section, activeDomainId = "programming", activeLessonId =
 }
 function resolveRouteFromPathname(pathname) {
 	const clean = pathname.replace(/\/+$/, "") || "/";
-	if (clean === "/") return { section: "dashboard" };
+	if (clean === "/" || clean === "/home") return { section: "dashboard" };
 	if (clean === "/explore") return { section: "explore" };
 	if (clean === "/playground") return { section: "playground" };
 	if (clean === "/playground/programming") return {
@@ -180,7 +180,7 @@ function getActiveDomainSummaries() {
 */
 function getBreadcrumbsForPathname(pathname, hash = "") {
 	const clean = pathname.replace(/\/+$/, "") || "/";
-	if (clean === "/") return [{ label: "Home" }];
+	if (clean === "/" || clean === "/home") return [{ label: "Home" }];
 	if (clean === "/explore") return [{ label: "Explore Worlds" }];
 	if (clean === "/learn") return [{ label: "My Adventures" }];
 	const learnMatch = clean.match(/^\/learn\/([^/]+)(?:\/([^/]+)\/([^/]+))?$/);

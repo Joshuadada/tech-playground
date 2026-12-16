@@ -14,7 +14,7 @@ type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends 
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 export type ErrorProps = { error: App.Error };
 type PageParentData = EnsureDefined<LayoutData>;
-type LayoutRouteId = RouteId | "/" | "/dashboard/passport" | "/dashboard/progress" | "/explore" | "/learn" | "/learn/[domain]" | "/learn/[domain]/[course]/[lesson]" | "/playground" | "/playground/ai/neural-network-explorer" | "/playground/ai/training-lab" | "/playground/ai/visual-ai-builder" | "/playground/cybersecurity" | "/playground/data" | "/playground/programming" | "/projects" | "/projects/[projectSlug]" | null
+type LayoutRouteId = RouteId | "/" | "/about" | "/dashboard/passport" | "/dashboard/progress" | "/explore" | "/home" | "/learn" | "/learn/[domain]" | "/learn/[domain]/[course]/[lesson]" | "/playground" | "/playground/ai/neural-network-explorer" | "/playground/ai/training-lab" | "/playground/ai/visual-ai-builder" | "/playground/cybersecurity" | "/playground/data" | "/playground/programming" | "/privacy" | "/projects" | "/projects/[projectSlug]" | "/terms" | null
 type LayoutParams = RouteParams & { domain?: string | undefined; course?: string | undefined; lesson?: string | undefined; projectSlug?: string | undefined }
 type LayoutParentData = EnsureDefined<{}>;
 

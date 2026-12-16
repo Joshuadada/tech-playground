@@ -126,7 +126,7 @@ export function getSectionUrl(
 ): string {
   switch (section) {
     case 'dashboard':
-      return '/'
+      return '/home'
     case 'explore':
       return '/explore'
     case 'learning':
@@ -165,7 +165,7 @@ export interface ResolvedRouteState {
 
 export function resolveRouteFromPathname(pathname: string): ResolvedRouteState {
   const clean = pathname.replace(/\/+$/, '') || '/'
-  if (clean === '/') return { section: 'dashboard' }
+  if (clean === '/' || clean === '/home') return { section: 'dashboard' }
   if (clean === '/explore') return { section: 'explore' }
   if (clean === '/playground') return { section: 'playground' }
   if (clean === '/playground/programming')
@@ -244,7 +244,7 @@ export interface BreadcrumbSegment {
 export function getBreadcrumbsForPathname(pathname: string, hash = ''): BreadcrumbSegment[] {
   const clean = pathname.replace(/\/+$/, '') || '/'
 
-  if (clean === '/') return [{ label: 'Home' }]
+  if (clean === '/' || clean === '/home') return [{ label: 'Home' }]
   if (clean === '/explore') return [{ label: 'Explore Worlds' }]
   if (clean === '/learn') return [{ label: 'My Adventures' }]
 

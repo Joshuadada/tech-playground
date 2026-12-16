@@ -18,28 +18,36 @@ export const nodes = [
 	() => import('./nodes/14'),
 	() => import('./nodes/15'),
 	() => import('./nodes/16'),
-	() => import('./nodes/17')
+	() => import('./nodes/17'),
+	() => import('./nodes/18'),
+	() => import('./nodes/19'),
+	() => import('./nodes/20'),
+	() => import('./nodes/21')
 ];
 
 export const server_loads = [];
 
 export const dictionary = {
 		"/": [2],
-		"/dashboard/passport": [3],
-		"/dashboard/progress": [4],
-		"/explore": [5],
-		"/learn": [6],
-		"/learn/[domain]": [7],
-		"/learn/[domain]/[course]/[lesson]": [8],
-		"/playground": [9],
-		"/playground/ai/neural-network-explorer": [10],
-		"/playground/ai/training-lab": [11],
-		"/playground/ai/visual-ai-builder": [12],
-		"/playground/cybersecurity": [13],
-		"/playground/data": [14],
-		"/playground/programming": [15],
-		"/projects": [16],
-		"/projects/[projectSlug]": [17]
+		"/about": [3],
+		"/dashboard/passport": [4],
+		"/dashboard/progress": [5],
+		"/explore": [6],
+		"/home": [7],
+		"/learn": [8],
+		"/learn/[domain]": [9],
+		"/learn/[domain]/[course]/[lesson]": [10],
+		"/playground": [11],
+		"/playground/ai/neural-network-explorer": [12],
+		"/playground/ai/training-lab": [13],
+		"/playground/ai/visual-ai-builder": [14],
+		"/playground/cybersecurity": [15],
+		"/playground/data": [16],
+		"/playground/programming": [17],
+		"/privacy": [18],
+		"/projects": [19],
+		"/projects/[projectSlug]": [20],
+		"/terms": [21]
 	};
 
 export const hooks = {

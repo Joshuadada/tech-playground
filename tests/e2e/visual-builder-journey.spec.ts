@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Visual AI Builder E2E Learning Journey (Milestone 4)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/home')
     await page.waitForSelector('html[data-hydrated="true"]')
     // Expand sidebar (collapsed by default) and navigate to Visual AI Builder
     await page.getByRole('button', { name: /Expand navigation sidebar/i }).click()

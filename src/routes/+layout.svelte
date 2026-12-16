@@ -14,6 +14,13 @@
 
   const { children }: Props = $props()
 
+  const PUBLIC_SITE_PATHS = new Set(['/', '/about', '/privacy', '/terms'])
+
+  const isPublicWebsite = $derived.by(() => {
+    const clean = page.url.pathname.replace(/\/+$/, '') || '/'
+    return PUBLIC_SITE_PATHS.has(clean)
+  })
+
   // Keep navigationStore synchronized with SvelteKit's file-based URL
   $effect(() => {
     navigationStore.syncFromPathname(page.url.pathname)
@@ -34,6 +41,10 @@
   })
 </script>
 
-<AppShell>
+{#if isPublicWebsite}
   {@render children?.()}
-</AppShell>
+{:else}
+  <AppShell>
+    {@render children?.()}
+  </AppShell>
+{/if}

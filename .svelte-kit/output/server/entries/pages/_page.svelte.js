@@ -1,411 +1,350 @@
-import { i as derived, m as attr, n as attr_style, o as ensure_array_like, s as head, t as attr_class, u as stringify, y as escape_html } from "../../chunks/server.js";
+import { i as derived, l as spread_props, m as attr, o as ensure_array_like, s as head, t as attr_class, u as stringify, y as escape_html } from "../../chunks/server.js";
+import { n as PublicNavigation, t as PublicFooter } from "../../chunks/PublicFooter.js";
 import { t as Arrow_right } from "../../chunks/arrow-right.js";
-import { t as Award } from "../../chunks/award.js";
 import { t as Compass } from "../../chunks/compass.js";
-import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
-import { a as getDomainLessonById, h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, r as PROGRAMMING_LESSONS, u as GUIDED_MODULES } from "../../chunks/curriculum.js";
-import { c as getProjectUrl, o as getLessonUrl, t as getActiveDomainSummaries } from "../../chunks/routing.js";
-import { c as computeLevelProgress, i as ACHIEVEMENT_DEFINITIONS, r as getGuideByDomain, s as DAILY_DISCOVERIES, t as progressStore } from "../../chunks/progress.svelte.js";
-import { t as navigationStore } from "../../chunks/navigation.svelte.js";
-import { t as Button } from "../../chunks/Button.js";
+import { t as Icon } from "../../chunks/Icon.js";
+import { t as Sparkles } from "../../chunks/sparkles.js";
+import "../../chunks/audio-manager.svelte.js";
+import { t as MascotPip } from "../../chunks/MascotPip.js";
 import { t as Play } from "../../chunks/play.js";
 import { t as Square } from "../../chunks/square.js";
-import { t as Sparkles } from "../../chunks/sparkles.js";
-import { i as narrationService, n as Volume_2, t as Volume_x } from "../../chunks/volume-x.js";
-import { t as MascotPip } from "../../chunks/MascotPip.js";
-import { t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
-import { t as Badge } from "../../chunks/Badge.js";
+import { n as narrationService } from "../../chunks/narration.svelte.js";
 import { t as Globe } from "../../chunks/globe.js";
 import { t as Cpu } from "../../chunks/cpu.js";
+import { c as getProjectUrl, t as getActiveDomainSummaries } from "../../chunks/routing.js";
+import { n as getGuideByDomain } from "../../chunks/character-registry.js";
 import { t as TrackHeroIllustration } from "../../chunks/TrackHeroIllustration.js";
 import { t as RobotGridMiniActivity } from "../../chunks/RobotGridMiniActivity.js";
+import { t as Flask_conical } from "../../chunks/flask-conical.js";
+import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
 import { t as Circle_check } from "../../chunks/circle-check.js";
-import { t as Lightbulb } from "../../chunks/lightbulb.js";
-import { t as Zap } from "../../chunks/zap.js";
-// src/lib/features/dashboard/HomepageHero.svelte
-function HomepageHero($$renderer, $$props) {
+import { h as GUIDED_PROJECTS } from "../../chunks/curriculum.js";
+// node_modules/@lucide/svelte/dist/icons/eighth-notes.svelte
+var __iconData$1 = {
+	"name": "eighth-notes",
+	"size": 24,
+	"node": [
+		["path", { "d": "M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" }],
+		["circle", {
+			"cx": "18",
+			"cy": "16",
+			"r": "3"
+		}],
+		["circle", {
+			"cx": "6",
+			"cy": "19",
+			"r": "3"
+		}]
+	],
+	"aliases": ["music"]
+};
+__iconData$1.node;
+function Eighth_notes($$renderer, $$props) {
+	let { $$slots, $$events, ...props } = $$props;
+	Icon($$renderer, spread_props([props, { icon: __iconData$1 }]));
+}
+// node_modules/@lucide/svelte/dist/icons/trending-up.svelte
+var __iconData = {
+	"name": "trending-up",
+	"size": 24,
+	"node": [["path", { "d": "M16 7h6v6" }], ["path", { "d": "m22 7-8.5 8.5-5-5L2 17" }]]
+};
+__iconData.node;
+function Trending_up($$renderer, $$props) {
+	let { $$slots, $$events, ...props } = $$props;
+	Icon($$renderer, spread_props([props, { icon: __iconData }]));
+}
+// src/lib/features/public-site/HeroSection.svelte
+function HeroSection($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const avatar = derived(() => progressStore.data.avatar);
-		const completedIds = derived(() => progressStore.data.completedModuleIds);
-		const levelInfo = derived(() => computeLevelProgress(progressStore.data.xpLedger.totalXp));
-		const isReturning = derived(() => completedIds().length > 0 || levelInfo().currentXp > 0);
-		const nextProgLesson = derived(() => PROGRAMMING_LESSONS.find((l) => !completedIds().includes(l.id)) ?? PROGRAMMING_LESSONS[0]);
-		const pipGreeting = derived(() => isReturning() ? `Welcome back, ${avatar().displayName}! You are Level ${levelInfo().level} with ${levelInfo().currentXp} XP. Ready for your next discovery?` : "Hey, explorer! Ready to see how code, AI, data, and cybersecurity really work? Let’s start your adventure!");
-		const isPipSpeaking = derived(() => narrationService.status === "speaking" && narrationService.activeText === pipGreeting());
-		$$renderer.push(`<section aria-label="Welcome to Tech Playground" class="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 text-white shadow-xl"><img src="/images/hero-academy-bg.jpg" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"/> <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-indigo-950/75"></div> <div class="bg-navy-grid pointer-events-none absolute inset-0 opacity-45"></div> <div class="relative grid grid-cols-1 items-center gap-7 p-6 sm:p-8 lg:grid-cols-12 lg:p-10"><div class="space-y-5 lg:col-span-7"><div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold"><a href="/dashboard/passport" class="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-1.5 text-white ring-1 ring-white/20 backdrop-blur-xs transition-colors hover:bg-white/20">`);
-		LearnerAvatarSvg($$renderer, {
-			avatar: avatar(),
-			size: "sm",
-			class: "h-6 w-6 rounded-full"
-		});
-		$$renderer.push(`<!----> <span>${escape_html(avatar().displayName)}</span> <span class="rounded-full bg-cyan-400/20 px-2 py-0.5 text-[10px] font-extrabold text-cyan-200">Lvl ${escape_html(levelInfo().level)} • ${escape_html(levelInfo().currentXp)} XP</span></a> <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/20 px-3 py-1 text-sky-200 ring-1 ring-sky-400/30">`);
+		let isPreviewingTheme = false;
+		$$renderer.push(`<section id="top" aria-label="Welcome to Tech Playground" class="relative flex min-h-[88vh] items-center overflow-hidden bg-slate-950 pt-24 pb-16 text-white sm:pt-28 sm:pb-24"><img src="/images/nexus-hero-city.jpg" alt="The Nexus - a futuristic anime technology city with floating islands and glowing cyan bridges" class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"/> <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/35"></div> <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/50"></div> <div class="bg-navy-grid pointer-events-none absolute inset-0 opacity-35"></div> <div aria-hidden="true" class="pointer-events-none absolute top-24 left-1/4 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"></div> <div aria-hidden="true" class="pointer-events-none absolute right-1/6 bottom-12 h-80 w-80 rounded-full bg-violet-600/20 blur-3xl"></div> <div class="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"><div class="space-y-6 lg:col-span-7"><div class="flex flex-wrap items-center gap-2.5"><span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3.5 py-1 text-xs font-bold tracking-wider text-cyan-200 uppercase backdrop-blur-xs">`);
 		Sparkles($$renderer, { class: "h-3.5 w-3.5 text-cyan-300" });
-		$$renderer.push(`<!----> ${escape_html(isReturning() ? levelInfo().title : "Welcome to Tech Playground!")}</span></div> <div class="space-y-2.5"><h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Your next discovery starts here.</h1> <p class="max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">Explore technology. Experiment with ideas. Build things that matter - across Programming,
-          AI, Data Science, and Cybersecurity.</p></div> <div class="flex flex-wrap items-center gap-3 pt-1">`);
-		Button($$renderer, {
-			variant: "primary",
-			size: "lg",
-			onclick: () => navigationStore.navigateToDomainLesson("programming", nextProgLesson().id),
-			class: "bg-cyan-400 font-bold text-slate-950 shadow-md hover:bg-cyan-300",
-			children: ($$renderer) => {
-				$$renderer.push(`<span>${escape_html(isReturning() ? "Continue Your Adventure" : "Start Your Adventure")}</span> `);
-				Arrow_right($$renderer, { class: "h-4 w-4 shrink-0" });
-				$$renderer.push(`<!---->`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----> `);
-		Button($$renderer, {
-			variant: "outline",
-			size: "lg",
-			onclick: () => navigationStore.navigate("explore"),
-			class: "border-slate-500/80 bg-slate-900/70 text-white hover:bg-slate-800",
-			children: ($$renderer) => {
-				Compass($$renderer, { class: "h-4 w-4 text-cyan-300" });
-				$$renderer.push(`<!----> <span>Explore Technology Worlds</span>`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----></div></div> <div class="lg:col-span-5"><div class="rounded-2xl border border-cyan-400/30 bg-slate-900/80 p-5 shadow-lg backdrop-blur-md"><div class="flex flex-col items-center gap-4 sm:flex-row"><div class="animate-gentle-float relative shrink-0">`);
-		MascotPip($$renderer, {
-			mood: isPipSpeaking() ? "explaining" : isReturning() ? "celebrating" : "welcoming",
-			size: "lg",
-			label: "Pip your Tech Playground robot companion"
-		});
-		$$renderer.push(`<!----> `);
-		if (isPipSpeaking()) $$renderer.push(`<!--[0--><div class="absolute right-0 bottom-1 flex h-6 items-end gap-0.5 rounded-full bg-cyan-400 px-2 py-1 text-slate-950" aria-label="Pip speaking"><span class="animate-voice-bar-1 h-3 w-0.5 rounded-full bg-slate-950"></span> <span class="animate-voice-bar-2 h-3.5 w-0.5 rounded-full bg-slate-950"></span> <span class="animate-voice-bar-3 h-2.5 w-0.5 rounded-full bg-slate-950"></span></div>`);
-		else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--></div> <div class="flex-1 space-y-3 text-center sm:text-left"><div class="rounded-2xl border border-slate-700 bg-slate-800/90 px-4 py-3 text-xs leading-relaxed text-slate-100"><span class="font-bold text-cyan-300">Pip:</span> “${escape_html(pipGreeting())}”</div> <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start"><button type="button"${attr("aria-label", isPipSpeaking() ? "Stop Pip greeting" : "Hear Pip greeting")} class="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold text-cyan-200 ring-1 ring-cyan-400/30 transition-colors hover:bg-white/20">`);
-		if (isPipSpeaking()) {
-			$$renderer.push("<!--[0-->");
-			Square($$renderer, { class: "h-3 w-3" });
-			$$renderer.push(`<!----> <span>Stop Voice</span>`);
-		} else {
-			$$renderer.push("<!--[-1-->");
-			Play($$renderer, { class: "h-3 w-3" });
-			$$renderer.push(`<!----> <span>Hear Pip</span>`);
-		}
-		$$renderer.push(`<!--]--></button> <button type="button"${attr("aria-pressed", narrationService.prefs.muted)}${attr("aria-label", narrationService.prefs.muted ? "Unmute voice narration" : "Mute voice narration")} class="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:bg-slate-700 hover:text-white">`);
-		if (narrationService.prefs.muted) {
-			$$renderer.push("<!--[0-->");
-			Volume_x($$renderer, { class: "h-3.5 w-3.5 text-amber-300" });
-			$$renderer.push(`<!----> <span>Muted</span>`);
-		} else {
-			$$renderer.push("<!--[-1-->");
-			Volume_2($$renderer, { class: "h-3.5 w-3.5 text-cyan-300" });
-			$$renderer.push(`<!----> <span class="sr-only">Sound on</span>`);
-		}
-		$$renderer.push(`<!--]--></button> <a href="/dashboard/passport" class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white">Customise Avatar →</a></div> `);
-		if (narrationService.notice && narrationService.activeCharacterId === "pip") $$renderer.push(`<!--[0--><p role="status" aria-live="polite" class="text-[11px] font-medium text-amber-200">${escape_html(narrationService.notice)}</p>`);
-		else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--></div></div></div></div></div></section>`);
-	});
-}
-// src/lib/features/dashboard/CurrentAdventureBanner.svelte
-function CurrentAdventureBanner($$renderer, $$props) {
-	$$renderer.component(($$renderer) => {
-		const completedIds = derived(() => progressStore.data.completedModuleIds);
-		const inProgressId = derived(() => progressStore.data.inProgressModuleId);
-		const currentAdventure = derived(() => {
-			if (inProgressId()) {
-				const domainLesson = getDomainLessonById(inProgressId());
-				if (domainLesson) return {
-					isNew: false,
-					domainId: domainLesson.domainId,
-					title: domainLesson.title,
-					subtitle: `Mission ${domainLesson.number} • ${domainLesson.summary}`,
-					url: getLessonUrl(domainLesson.domainId, domainLesson.id),
-					cta: `Resume Mission ${domainLesson.number}`
-				};
-				const aiMod = GUIDED_MODULES.find((m) => m.id === inProgressId());
-				if (aiMod) return {
-					isNew: false,
-					domainId: "ai-ml",
-					title: aiMod.title,
-					subtitle: `AI Lesson ${aiMod.number} • ${aiMod.summary}`,
-					url: getLessonUrl("ai-ml", aiMod.id),
-					cta: `Resume Lesson ${aiMod.number}`
-				};
-			}
-			const first = PROGRAMMING_LESSONS[0];
-			return {
-				isNew: completedIds().length === 0,
-				domainId: "programming",
-				title: "Your First Technology Adventure: Algorithms & Steps",
-				subtitle: "Enter BYTE’s Programming Workshop to trace your first live algorithm and see the real JavaScript behind it.",
-				url: getLessonUrl("programming", first.id),
-				cta: "Enter Mission 1"
-			};
-		});
-		const guide = derived(() => getGuideByDomain(currentAdventure().domainId));
-		$$renderer.push(`<section aria-labelledby="current-adventure-heading" class="rounded-2xl border border-blue-200/90 bg-gradient-to-r from-white via-blue-50/40 to-cyan-50/40 p-5 shadow-2xs sm:p-6"><div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"><div class="flex items-start gap-4">`);
-		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `Guide ${guide().codename}`)}${attr_class(`h-16 w-16 shrink-0 rounded-2xl border-2 object-cover shadow-xs ${stringify(guide().accentBorderClass)}`)}/>`);
-		else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--> <div class="space-y-1"><div class="flex flex-wrap items-center gap-2">`);
-		Badge($$renderer, {
-			variant: "info",
-			children: ($$renderer) => {
-				Sparkles($$renderer, { class: "h-3 w-3" });
-				$$renderer.push(`<!----> ${escape_html(currentAdventure().isNew ? "Recommended First Mission" : "Your Current Adventure")}`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----> <span${attr_class(`text-xs font-bold ${stringify(guide().accentTextClass)}`)}>${escape_html(guide().worldName)} • Guide ${escape_html(guide().codename)}</span></div> <h2 id="current-adventure-heading" class="text-base font-extrabold text-slate-900 sm:text-lg">${escape_html(currentAdventure().title)}</h2> <p class="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">${escape_html(currentAdventure().subtitle)}</p></div></div> <a${attr("href", currentAdventure().url)} class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all hover:bg-blue-700"><span>${escape_html(currentAdventure().cta)}</span> `);
+		$$renderer.push(`<!----> Interactive Technology Universe</span> <button type="button"${attr("aria-pressed", isPreviewingTheme)} class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/75 px-3 py-1 text-xs font-semibold text-slate-200 backdrop-blur-xs transition-colors hover:border-cyan-400/40 hover:text-cyan-200">`);
+		$$renderer.push("<!--[-1-->");
+		Eighth_notes($$renderer, { class: "h-3 w-3 text-cyan-300" });
+		$$renderer.push(`<!----> <span>Preview Nexus Theme</span>`);
+		$$renderer.push(`<!--]--></button></div> <h1 class="text-4xl font-black tracking-tight text-white uppercase sm:text-5xl lg:text-6xl lg:leading-[1.08]">Your World.<br/> <span class="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">Your Ideas.</span><br/> Your Future.</h1> <p class="max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">Explore technology, experiment with ideas, build real skills and discover what you can
+          create.</p> <div class="flex flex-wrap items-center gap-3.5 pt-2"><a href="/home" class="inline-flex items-center gap-2.5 rounded-2xl bg-cyan-400 px-6 py-3.5 text-sm font-extrabold tracking-wide text-slate-950 uppercase shadow-lg shadow-cyan-400/25 transition-all hover:-translate-y-0.5 hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"><span>Enter the Playground</span> `);
 		Arrow_right($$renderer, { class: "h-4 w-4" });
-		$$renderer.push(`<!----></a></div></section>`);
+		$$renderer.push(`<!----></a> <a href="#worlds" class="inline-flex items-center gap-2 rounded-2xl border border-slate-600/80 bg-slate-900/70 px-6 py-3.5 text-sm font-bold tracking-wide text-white uppercase backdrop-blur-xs transition-colors hover:border-cyan-400/50 hover:bg-slate-800/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">`);
+		Compass($$renderer, { class: "h-4 w-4 text-cyan-300" });
+		$$renderer.push(`<!----> <span>Explore the Worlds</span></a></div> <p class="text-xs font-medium text-slate-400">Free to explore • No account required • Works right in your browser</p></div> <div class="flex justify-center lg:col-span-5 lg:justify-end"><div class="relative w-full max-w-sm rounded-3xl border border-cyan-400/30 bg-slate-950/75 p-6 shadow-2xl shadow-cyan-500/10 backdrop-blur-md"><div class="flex flex-col items-center text-center"><div class="animate-gentle-float motion-reduce:animate-none">`);
+		MascotPip($$renderer, {
+			mood: "welcoming",
+			size: "lg",
+			label: "Pip welcoming you to The Nexus"
+		});
+		$$renderer.push(`<!----></div> <span class="mt-3 rounded-full bg-cyan-400/15 px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-cyan-300 uppercase">The Nexus • Welcome Hub</span> <p class="mt-2.5 text-sm leading-relaxed text-slate-200">“Welcome to The Nexus! Four live technology worlds and six interactive labs are ready
+              for you to explore.”</p> <div class="mt-4 grid w-full grid-cols-3 gap-2 border-t border-slate-800 pt-4 text-center"><div><p class="text-base font-extrabold text-cyan-300">4</p> <p class="text-[11px] text-slate-400">Live Worlds</p></div> <div><p class="text-base font-extrabold text-violet-300">6</p> <p class="text-[11px] text-slate-400">Real Labs</p></div> <div><p class="text-base font-extrabold text-emerald-300">18</p> <p class="text-[11px] text-slate-400">Missions</p></div></div></div></div></div></div></div></section>`);
 	});
 }
-// src/lib/features/dashboard/TechnologyWorldExplorer.svelte
-function TechnologyWorldExplorer($$renderer, $$props) {
+// src/lib/features/public-site/PipIntroduction.svelte
+function PipIntroduction($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const completedIds = derived(() => progressStore.data.completedModuleIds);
-		const worlds = derived(() => getActiveDomainSummaries().map((domain) => {
-			const lessonIds = getAllDomainLessonIds(domain.id);
-			const done = lessonIds.filter((id) => completedIds().includes(id)).length;
-			const pct = lessonIds.length > 0 ? Math.round(done / lessonIds.length * 100) : 0;
-			const guide = getGuideByDomain(domain.id);
-			return {
-				domain,
-				done,
-				total: lessonIds.length,
-				pct,
-				guide
-			};
-		}));
+		const pipLine = "Hey! I'm Pip. There's a whole universe of technology waiting to be explored. Ready to discover what you can build?";
+		const isSpeaking = derived(() => narrationService.status === "speaking" && narrationService.activeText === pipLine);
+		$$renderer.push(`<section aria-labelledby="meet-pip-heading" class="relative border-t border-slate-800/80 bg-slate-950 py-16 text-white sm:py-24"><div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 items-center gap-8 rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-indigo-950/60 p-6 shadow-xl sm:p-10 lg:grid-cols-12"><div class="flex flex-col items-center lg:col-span-4"><div class="relative"><div class="animate-gentle-float motion-reduce:animate-none">`);
+		MascotPip($$renderer, {
+			mood: isSpeaking() ? "explaining" : "welcoming",
+			size: "lg",
+			label: "Pip your guide to the Techverse"
+		});
+		$$renderer.push(`<!----></div> `);
+		if (isSpeaking()) $$renderer.push(`<!--[0--><div class="absolute right-0 bottom-1 flex h-6 items-end gap-0.5 rounded-full bg-cyan-400 px-2 py-1 text-slate-950" aria-label="Pip speaking"><span class="animate-voice-bar-1 h-3 w-0.5 rounded-full bg-slate-950"></span> <span class="animate-voice-bar-2 h-3.5 w-0.5 rounded-full bg-slate-950"></span> <span class="animate-voice-bar-3 h-2.5 w-0.5 rounded-full bg-slate-950"></span></div>`);
+		else $$renderer.push("<!--[-1-->");
+		$$renderer.push(`<!--]--></div> <span class="mt-3 text-xs font-bold tracking-wider text-cyan-300 uppercase">Pip • Companion Robot</span></div> <div class="space-y-4 text-center lg:col-span-8 lg:text-left"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">Meet Your Companion</p> <h2 id="meet-pip-heading" class="text-2xl font-black tracking-tight text-white uppercase sm:text-3xl">Your Guide to the Techverse.</h2> <p class="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">Meet Pip, your companion on a journey through programming, artificial intelligence, data,
+          cybersecurity and beyond. Inside the playground, Pip stays with you to offer hints,
+          explanations, and encouragement whenever you want help.</p> <blockquote class="rounded-2xl border border-cyan-400/25 bg-slate-950/80 p-4 text-left text-sm leading-relaxed text-slate-100"><span class="font-extrabold text-cyan-300">Pip:</span> “Hey! I'm Pip. There's a whole universe of technology waiting to be explored. Ready to discover what you can build?”</blockquote> <div class="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start"><button type="button"${attr("aria-label", isSpeaking() ? "Stop Pip voice preview" : "Hear Pip introduce themself")} class="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-bold text-cyan-200 transition-colors hover:bg-cyan-500/25">`);
+		if (isSpeaking()) {
+			$$renderer.push("<!--[0-->");
+			Square($$renderer, { class: "h-3.5 w-3.5" });
+			$$renderer.push(`<!----> <span>Stop Voice Preview</span>`);
+		} else {
+			$$renderer.push("<!--[-1-->");
+			Play($$renderer, { class: "h-3.5 w-3.5" });
+			$$renderer.push(`<!----> <span>Hear Pip (Optional)</span>`);
+		}
+		$$renderer.push(`<!--]--></button> <a href="/home" class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-slate-200 transition-colors hover:bg-white/10 hover:text-white"><span>Start Exploring with Pip</span> `);
+		Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
+		$$renderer.push(`<!----></a></div></div></div></div></section>`);
+	});
+}
+// src/lib/features/public-site/TechnologyWorldsSection.svelte
+function TechnologyWorldsSection($$renderer, $$props) {
+	$$renderer.component(($$renderer) => {
+		const activeWorlds = getActiveDomainSummaries();
+		const worldMeta = {
+			programming: {
+				copy: "Learn to think logically, write code, solve problems and build software.",
+				accentBorder: "hover:border-cyan-400/60",
+				accentText: "text-cyan-300"
+			},
+			"ai-ml": {
+				copy: "Explore how machines learn, recognise patterns and make predictions.",
+				accentBorder: "hover:border-violet-400/60",
+				accentText: "text-violet-300"
+			},
+			"data-science": {
+				copy: "Discover patterns, work with datasets and turn information into meaningful insights.",
+				accentBorder: "hover:border-teal-400/60",
+				accentText: "text-teal-300"
+			},
+			cybersecurity: {
+				copy: "Understand digital security, investigate threats and learn how to protect systems.",
+				accentBorder: "hover:border-amber-400/60",
+				accentText: "text-amber-300"
+			}
+		};
 		const upcomingWorlds = [{
-			name: "Web Development World",
+			title: "Web & Mobile Development",
 			guide: "NOVA",
-			tagline: "Build responsive webpages, interactive components, and modern CSS layouts.",
+			description: "Design and build websites, applications and interactive digital experiences.",
 			icon: Globe
 		}, {
-			name: "Robotics World",
+			title: "Robotics & Electronics",
 			guide: "SPARK",
-			tagline: "Connect sensors, actuators, and automated control loops to hardware.",
+			description: "Discover how software interacts with hardware, sensors and intelligent machines.",
 			icon: Cpu
 		}];
-		$$renderer.push(`<section aria-labelledby="domains-heading" class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-2"><div><h2 id="domains-heading" class="text-xl font-extrabold tracking-tight text-slate-900">Explore Technology Worlds</h2> <p class="mt-0.5 text-sm text-slate-600">Every world has its own anime guide, interactive first activity, visual roadmap, and live
-        laboratory.</p></div> `);
-		Button($$renderer, {
-			variant: "ghost",
-			size: "sm",
-			onclick: () => navigationStore.navigate("explore"),
-			children: ($$renderer) => {
-				$$renderer.push(`<span>All worlds &amp; roadmap</span> `);
-				Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
-				$$renderer.push(`<!---->`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----></div> <div class="grid grid-cols-1 gap-5 sm:grid-cols-2"><!--[-->`);
-		const each_array = ensure_array_like(worlds());
+		$$renderer.push(`<section id="worlds" aria-labelledby="worlds-heading" class="scroll-mt-20 border-t border-slate-800/80 bg-slate-950 py-16 text-white sm:py-24"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl space-y-3 text-center"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">Technology Territories</p> <h2 id="worlds-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">One Playground. A Universe of Possibilities.</h2> <p class="text-sm leading-relaxed text-slate-300 sm:text-base">Discover different areas of technology, experiment with real tools and find the things that
+        excite you.</p></div> <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2"><!--[-->`);
+		const each_array = ensure_array_like(activeWorlds);
 		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-			let { domain, done, total, pct, guide } = each_array[$$index];
-			$$renderer.push(`<a${attr("href", domain.domainUrl)} class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"><div class="relative p-3 pb-0">`);
+			let world = each_array[$$index];
+			const domId = world.id;
+			const guide = getGuideByDomain(domId);
+			const meta = worldMeta[domId];
+			$$renderer.push(`<a${attr("href", world.domainUrl)}${attr_class(`group flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/75 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-slate-900 hover:shadow-2xl motion-reduce:transition-none ${stringify(meta.accentBorder)}`)}><div class="space-y-4"><div class="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-950/80 p-3">`);
 			TrackHeroIllustration($$renderer, {
-				domainId: domain.id,
+				domainId: domId,
 				size: "card"
 			});
 			$$renderer.push(`<!----> `);
-			if (guide.portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide.portraitPath)}${attr("alt", `Guide ${guide.codename}`)} class="absolute right-6 bottom-2 h-13 w-13 rounded-2xl border-2 border-white object-cover shadow-md transition-transform duration-200 group-hover:scale-105"/>`);
+			if (guide.portraitPath) $$renderer.push(`<!--[0--><div class="absolute right-3 bottom-3 flex items-center gap-2 rounded-xl border border-white/20 bg-slate-950/90 p-1.5 pr-3 shadow-lg backdrop-blur-xs"><img${attr("src", guide.portraitPath)}${attr("alt", `${guide.codename} - ${guide.role}`)} loading="lazy" class="h-10 w-10 rounded-lg object-cover"/> <div><p${attr_class(`text-[10px] font-extrabold tracking-wider uppercase ${stringify(meta.accentText)}`)}>Guide • ${escape_html(guide.codename)}</p> <p class="text-[11px] font-semibold text-white">${escape_html(guide.worldName)}</p></div></div>`);
 			else $$renderer.push("<!--[-1-->");
-			$$renderer.push(`<!--]--></div> <div class="flex flex-1 flex-col justify-between p-5"><div><div class="flex items-center justify-between gap-2"><h3 class="text-base font-extrabold text-slate-900 group-hover:text-blue-700">${escape_html(guide.worldName)}</h3> <span class="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">${escape_html(done)}/${escape_html(total)} done</span></div> <p${attr_class(`mt-0.5 text-[11px] font-bold ${stringify(guide.accentTextClass)}`)}>${escape_html(domain.shortName)} • Led by ${escape_html(guide.codename)}</p> <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">${escape_html(domain.tagline)}</p></div> <div class="mt-4 space-y-2.5 border-t border-slate-100 pt-3"><div class="h-1.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-blue-600 transition-all duration-300"${attr_style(`width: ${stringify(pct)}%`)}></div></div> <div class="flex items-center justify-between text-xs font-semibold text-blue-600"><span class="text-slate-500">${escape_html(domain.difficultyRange)}</span> <span class="inline-flex items-center gap-1"><span>Enter World</span> `);
-			Arrow_right($$renderer, { class: "h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" });
-			$$renderer.push(`<!----></span></div></div></div></a>`);
+			$$renderer.push(`<!--]--></div> <div class="space-y-1.5 px-1"><div class="flex items-center justify-between gap-2"><h3 class="text-lg font-extrabold text-white group-hover:text-cyan-200">${escape_html(world.name)}</h3> <span class="shrink-0 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">Live • ${escape_html(world.lessonCount)} Missions</span></div> <p class="text-sm leading-relaxed text-slate-300">${escape_html(meta.copy)}</p></div></div> <div${attr_class(`mt-5 flex items-center justify-between border-t border-slate-800/80 px-1 pt-4 text-xs font-bold ${stringify(meta.accentText)}`)}><span>Enter ${escape_html(guide.worldName)}</span> `);
+			Arrow_right($$renderer, { class: "h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" });
+			$$renderer.push(`<!----></div></a>`);
 		}
-		$$renderer.push(`<!--]--></div> <div class="grid grid-cols-1 gap-4 sm:grid-cols-2"><!--[-->`);
+		$$renderer.push(`<!--]--></div> <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"><!--[-->`);
 		const each_array_1 = ensure_array_like(upcomingWorlds);
 		for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
-			let w = each_array_1[$$index_1];
-			const Icon = w.icon;
-			$$renderer.push(`<div class="flex items-center justify-between gap-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50/80 px-5 py-4"><div class="flex items-center gap-3.5"><div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-500 shadow-2xs">`);
-			if (Icon) {
-				$$renderer.push("<!--[-->");
-				Icon($$renderer, { class: "h-5 w-5" });
-				$$renderer.push("<!--]-->");
-			} else {
-				$$renderer.push("<!--[!-->");
-				$$renderer.push("<!--]-->");
-			}
-			$$renderer.push(`</div> <div><p class="text-sm font-bold text-slate-800">${escape_html(w.name)}</p> <p class="text-xs text-slate-500">${escape_html(w.tagline)}</p></div></div> `);
-			Badge($$renderer, {
-				variant: "neutral",
-				class: "shrink-0",
-				children: ($$renderer) => {
-					$$renderer.push(`<!---->Coming Later`);
-				},
-				$$slots: { default: true }
-			});
-			$$renderer.push(`<!----></div>`);
+			let planned = each_array_1[$$index_1];
+			const Icon = planned.icon;
+			$$renderer.push(`<div class="flex items-start justify-between gap-4 rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 p-5"><div class="flex items-start gap-3.5"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400">`);
+			Icon($$renderer, { class: "h-5 w-5" });
+			$$renderer.push(`<!----></span> <div><p class="text-[10px] font-extrabold tracking-wider text-slate-500 uppercase">Planned Guide • ${escape_html(planned.guide)}</p> <h3 class="text-sm font-bold text-slate-200">${escape_html(planned.title)}</h3> <p class="mt-1 text-xs leading-relaxed text-slate-400">${escape_html(planned.description)}</p></div></div> <span class="shrink-0 rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-[10px] font-bold text-slate-400">Coming Later</span></div>`);
 		}
-		$$renderer.push(`<!--]--></div></section>`);
-	});
-}
-// src/lib/features/gamification/DailyDiscoveryCard.svelte
-function DailyDiscoveryCard($$renderer, $$props) {
-	$$renderer.component(($$renderer) => {
-		let puzzleIdx = 0;
-		let selectedOption = null;
-		const puzzle = derived(() => DAILY_DISCOVERIES[puzzleIdx] ?? DAILY_DISCOVERIES[0]);
-		const guide = derived(() => getGuideByDomain(puzzle().domainId));
-		const isAlreadySolved = derived(() => progressStore.data.completedDailyIds.includes(puzzle().id));
-		derived(() => selectedOption === puzzle().correctIndex);
-		$$renderer.push(`<section aria-labelledby="daily-discovery-heading" class="rounded-2xl border border-indigo-200/90 bg-white p-5 shadow-2xs sm:p-6"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2">`);
-		Badge($$renderer, {
-			variant: "info",
-			children: ($$renderer) => {
-				Sparkles($$renderer, { class: "h-3 w-3" });
-				$$renderer.push(`<!----> Optional Daily Discovery • ~${escape_html(puzzle().estimatedMinutes)} min`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----> <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">`);
-		Zap($$renderer, { class: "h-3 w-3" });
-		$$renderer.push(`<!----> +${escape_html(puzzle().xpReward)} XP</span> `);
-		if (isAlreadySolved()) {
-			$$renderer.push("<!--[0-->");
-			Badge($$renderer, {
-				variant: "success",
-				children: ($$renderer) => {
-					Circle_check($$renderer, { class: "h-3 w-3" });
-					$$renderer.push(`<!----> Solved`);
-				},
-				$$slots: { default: true }
-			});
-		} else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--></div> <div class="flex items-center gap-1"><!--[-->`);
-		const each_array = ensure_array_like(DAILY_DISCOVERIES);
-		for (let i = 0, $$length = each_array.length; i < $$length; i++) {
-			let d = each_array[i];
-			const done = progressStore.data.completedDailyIds.includes(d.id);
-			$$renderer.push(`<button type="button"${attr("aria-label", `Select discovery puzzle ${i + 1}: ${d.title}`)}${attr_class(`h-7 w-7 rounded-full text-xs font-bold transition-colors ${i === puzzleIdx ? "bg-slate-900 text-white" : done ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`)}>${escape_html(i + 1)}</button>`);
-		}
-		$$renderer.push(`<!--]--></div></div> <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">`);
-		if (guide().portraitPath) $$renderer.push(`<!--[0--><img${attr("src", guide().portraitPath)}${attr("alt", `${guide().codename} - ${guide().role}`)}${attr_class(`h-16 w-16 shrink-0 rounded-2xl border-2 object-cover shadow-xs ${stringify(guide().accentBorderClass)}`)}/>`);
-		else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--> <div class="flex-1 space-y-3"><div><p${attr_class(`text-[11px] font-bold uppercase ${stringify(guide().accentTextClass)}`)}>${escape_html(guide().codename)} asks:</p> <h3 id="daily-discovery-heading" class="text-base font-bold text-slate-900">${escape_html(puzzle().title)}</h3> <p class="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">${escape_html(puzzle().prompt)}</p></div> <div class="grid grid-cols-1 gap-2 sm:grid-cols-3"><!--[-->`);
-		const each_array_1 = ensure_array_like(puzzle().options);
-		for (let idx = 0, $$length = each_array_1.length; idx < $$length; idx++) {
-			let opt = each_array_1[idx];
-			$$renderer.push(`<button type="button"${attr_class(`rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all ${selectedOption === idx ? idx === puzzle().correctIndex ? "border-emerald-500 bg-emerald-50 text-emerald-950" : "border-amber-500 bg-amber-50 text-amber-950" : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40"}`)}>${escape_html(opt)}</button>`);
-		}
-		$$renderer.push(`<!--]--></div> <div class="flex flex-wrap items-center justify-between gap-2"><button type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline">`);
-		Lightbulb($$renderer, { class: "h-3.5 w-3.5" });
-		$$renderer.push(`<!----> <span>${escape_html("Need a hint?")}</span></button> <span class="text-[11px] text-slate-400">Optional curiosity challenge - skipping never erases your progress.</span></div> `);
-		$$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--> `);
-		$$renderer.push("<!--[-1-->");
 		$$renderer.push(`<!--]--></div></div></section>`);
 	});
 }
-// src/lib/features/dashboard/DashboardView.svelte
-function DashboardView($$renderer, $$props) {
+// src/lib/features/public-site/InteractiveDiscovery.svelte
+function InteractiveDiscovery($$renderer) {
+	$$renderer.push(`<section id="try-it" aria-labelledby="try-it-heading" class="border-t border-slate-800/80 bg-slate-900 py-16 sm:py-24"><div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><div class="mx-auto mb-10 max-w-2xl space-y-3 text-center"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">Live Hands-On Taste</p> <h2 id="try-it-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">Don’t Just Read About Technology. Play With It.</h2> <p class="text-sm leading-relaxed text-slate-300 sm:text-base">Try a real computational thinking challenge right now - no sign-up required.</p></div> <div class="rounded-3xl bg-white p-1 shadow-2xl">`);
+	RobotGridMiniActivity($$renderer, {});
+	$$renderer.push(`<!----></div> <div class="mt-8 flex justify-center"><a href="/home" class="inline-flex items-center gap-2 rounded-2xl bg-cyan-400 px-6 py-3 text-sm font-extrabold tracking-wide text-slate-950 uppercase shadow-lg shadow-cyan-400/20 transition-all hover:bg-cyan-300"><span>Continue Learning Inside the Playground</span> `);
+	Arrow_right($$renderer, { class: "h-4 w-4" });
+	$$renderer.push(`<!----></a></div></div></section>`);
+}
+// src/lib/features/public-site/LearningJourney.svelte
+function LearningJourney($$renderer) {
+	const steps = [
+		{
+			num: "01",
+			title: "Discover",
+			description: "Meet anime guides, explore technology worlds and understand new concepts through visual explanations.",
+			icon: Compass,
+			accent: "from-cyan-400 to-blue-500"
+		},
+		{
+			num: "02",
+			title: "Experiment",
+			description: "Interact with simulations, live laboratories, visual tools and guided activities in your browser.",
+			icon: Flask_conical,
+			accent: "from-violet-400 to-purple-600"
+		},
+		{
+			num: "03",
+			title: "Build",
+			description: "Apply what you learn to create real projects and solve practical problems step by step.",
+			icon: Folder_kanban,
+			accent: "from-teal-400 to-emerald-500"
+		},
+		{
+			num: "04",
+			title: "Grow",
+			description: "Develop skills, complete challenges, track your real progress and unlock new pathways.",
+			icon: Trending_up,
+			accent: "from-amber-400 to-orange-500"
+		}
+	];
+	$$renderer.push(`<section id="how-it-works" aria-labelledby="how-it-works-heading" class="scroll-mt-20 border-t border-slate-800/80 bg-slate-950 py-16 text-white sm:py-24"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl space-y-3 text-center"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">How Learning Works</p> <h2 id="how-it-works-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">From Curious Beginner to Confident Creator.</h2></div> <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"><!--[-->`);
+	const each_array = ensure_array_like(steps);
+	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+		let step = each_array[$$index];
+		const Icon = step.icon;
+		$$renderer.push(`<div class="relative flex flex-col justify-between rounded-3xl border border-slate-800 bg-slate-900/70 p-6 transition-colors hover:border-slate-700"><div class="space-y-4"><div class="flex items-center justify-between"><span${attr_class(`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${stringify(step.accent)} text-slate-950 shadow-md`)}>`);
+		Icon($$renderer, { class: "h-5 w-5" });
+		$$renderer.push(`<!----></span> <span class="text-2xl font-black tracking-tight text-slate-700">${escape_html(step.num)}</span></div> <div class="space-y-1.5"><h3 class="text-base font-extrabold tracking-wide text-white uppercase">${escape_html(step.title)}</h3> <p class="text-sm leading-relaxed text-slate-300">${escape_html(step.description)}</p></div></div></div>`);
+	}
+	$$renderer.push(`<!--]--></div></div></section>`);
+}
+// src/lib/features/public-site/TechverseShowcase.svelte
+function TechverseShowcase($$renderer) {
+	const stages = [
+		{
+			step: "Stage 01",
+			title: "Emerging Workshop",
+			detail: "Start with visual algorithms, variables, and your first interactive experiments.",
+			barWidth: "w-1/4"
+		},
+		{
+			step: "Stage 02",
+			title: "Growing Tech City",
+			detail: "Unlock new districts as you explore AI neural networks, data tables, and SQL.",
+			barWidth: "w-2/4"
+		},
+		{
+			step: "Stage 03",
+			title: "Connected Districts",
+			detail: "Link skills across disciplines to build practical projects and defend digital systems.",
+			barWidth: "w-3/4"
+		},
+		{
+			step: "Stage 04",
+			title: "Thriving Techverse",
+			detail: "Grow from curious beginner into a confident creator ready for deeper engineering.",
+			barWidth: "w-full"
+		}
+	];
+	$$renderer.push(`<section aria-labelledby="techverse-heading" class="border-t border-slate-800/80 bg-gradient-to-b from-slate-950 via-indigo-950/35 to-slate-950 py-16 text-white sm:py-24"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"><div class="space-y-4 lg:col-span-5"><p class="text-xs font-extrabold tracking-widest text-violet-400 uppercase">The Techverse Vision</p> <h2 id="techverse-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">Learning That Changes Your World.</h2> <p class="text-sm leading-relaxed text-slate-300 sm:text-base">Every skill you develop opens new possibilities. Explore territories, earn real Passport
+          stamps, connect ideas across disciplines and build your own technology journey.</p> <p class="text-xs leading-relaxed text-slate-400">Today you can explore 4 live worlds, earn XP and achievements, and customise your avatar.
+          Additional worlds and deeper city-building milestones are part of our active roadmap.</p></div> <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7"><!--[-->`);
+	const each_array = ensure_array_like(stages);
+	for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
+		let stage = each_array[$$index];
+		$$renderer.push(`<div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5"><span class="text-[10px] font-extrabold tracking-widest text-cyan-300 uppercase">${escape_html(stage.step)}</span> <h3 class="mt-1 text-base font-bold text-white">${escape_html(stage.title)}</h3> <p class="mt-1.5 text-xs leading-relaxed text-slate-300">${escape_html(stage.detail)}</p> <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-800"><div${attr_class(`h-full rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 ${stringify(stage.barWidth)}`)}></div></div></div>`);
+	}
+	$$renderer.push(`<!--]--></div></div></div></section>`);
+}
+// src/lib/features/public-site/CreatorStudioShowcase.svelte
+function CreatorStudioShowcase($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
-		const completedIds = derived(() => progressStore.data.completedModuleIds);
-		const completedProjectIds = derived(() => progressStore.data.completedProjectIds);
-		const earnedAchievementIds = derived(() => progressStore.data.earnedAchievementIds);
-		const hasCompletedOnboarding = derived(() => progressStore.data.hasCompletedOnboarding);
-		const totalLessons = getTotalCurriculumLessonCount();
-		const completedCount = derived(() => completedIds().length);
-		const progressPercent = derived(() => totalLessons > 0 ? Math.min(100, Math.round(completedCount() / totalLessons * 100)) : 0);
-		const levelInfo = derived(() => computeLevelProgress(progressStore.data.xpLedger.totalXp));
-		const featuredProjects = GUIDED_PROJECTS.slice(0, 3);
-		const adventureStages = [
-			{
-				step: "01",
-				label: "See It",
-				detail: "Visual stories & anime guides",
-				accent: "bg-cyan-100 text-cyan-800"
-			},
-			{
-				step: "02",
-				label: "Try It",
-				detail: "Live code, neurons, SQL & ciphers",
-				accent: "bg-purple-100 text-purple-800"
-			},
-			{
-				step: "03",
-				label: "Build It",
-				detail: "Practical guided mini-projects",
-				accent: "bg-teal-100 text-teal-800"
-			},
-			{
-				step: "04",
-				label: "Master It",
-				detail: "Earn XP, stamps & milestones",
-				accent: "bg-amber-100 text-amber-900"
-			}
+		const differentiators = [
+			"Visual and interactive learning instead of passive walls of text",
+			"Real in-browser laboratories for code, neural networks, SQL and cyber safety",
+			"Character-guided experiences led by Pip, BYTE, AIDA, PIXEL and SHIELD",
+			"Progressive challenges and practical guided projects",
+			"Learn completely at your own pace with private local progress",
+			"Multiple technology disciplines connected in one ecosystem"
 		];
-		$$renderer.push(`<div class="space-y-8">`);
-		if (!hasCompletedOnboarding()) {
-			$$renderer.push(`<!--[0--><div class="flex flex-col items-start justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/80 px-5 py-3.5 sm:flex-row sm:items-center"><div class="flex items-center gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">`);
-			Compass($$renderer, { class: "h-4.5 w-4.5" });
-			$$renderer.push(`<!----></span> <p class="text-xs leading-relaxed text-slate-700 sm:text-sm"><strong class="font-semibold text-slate-900">New to Tech Playground?</strong> Take a
-          1-minute interactive tour across Programming, AI, Data Science, and Cybersecurity.</p></div> <div class="flex shrink-0 items-center gap-2">`);
-			Button($$renderer, {
-				variant: "primary",
-				size: "sm",
-				onclick: () => progressStore.openOnboarding(),
-				children: ($$renderer) => {
-					$$renderer.push(`<span>Take Quick Tour</span>`);
-				},
-				$$slots: { default: true }
-			});
-			$$renderer.push(`<!----> <button type="button" class="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-blue-100/70 hover:text-slate-800">Skip</button></div></div>`);
-		} else $$renderer.push("<!--[-1-->");
-		$$renderer.push(`<!--]--> `);
-		HomepageHero($$renderer, {});
-		$$renderer.push(`<!----> `);
-		CurrentAdventureBanner($$renderer, {});
-		$$renderer.push(`<!----> `);
-		TechnologyWorldExplorer($$renderer, {});
-		$$renderer.push(`<!----> <section aria-label="Interactive discovery and quick missions" class="space-y-5">`);
-		RobotGridMiniActivity($$renderer, {});
-		$$renderer.push(`<!----> `);
-		DailyDiscoveryCard($$renderer, {});
-		$$renderer.push(`<!----></section> <section aria-labelledby="build-showcase-heading" class="space-y-4"><div class="flex flex-wrap items-end justify-between gap-2"><div><h2 id="build-showcase-heading" class="text-xl font-extrabold tracking-tight text-slate-900">Creator’s Laboratory - Build Something Real</h2> <p class="mt-0.5 text-sm text-slate-600">Apply your skills to create working simulations, neural classifiers, dashboards, and
-          security audits.</p></div> `);
-		Button($$renderer, {
-			variant: "ghost",
-			size: "sm",
-			onclick: () => navigationStore.navigate("projects"),
-			children: ($$renderer) => {
-				$$renderer.push(`<span>View all ${escape_html(GUIDED_PROJECTS.length)} projects</span> `);
-				Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
-				$$renderer.push(`<!---->`);
-			},
-			$$slots: { default: true }
-		});
-		$$renderer.push(`<!----></div> <div class="grid grid-cols-1 gap-4 md:grid-cols-3"><!--[-->`);
-		const each_array = ensure_array_like(featuredProjects);
+		$$renderer.push(`<section aria-labelledby="creator-studio-heading" class="border-t border-slate-800/80 bg-slate-950 py-16 text-white sm:py-24"><div class="mx-auto max-w-7xl space-y-20 px-4 sm:px-6 lg:px-8"><div><div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end"><div class="max-w-2xl space-y-2.5"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">Creator’s Studio</p> <h2 id="creator-studio-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-4xl">Your Ideas Deserve to Become Real.</h2> <p class="text-sm leading-relaxed text-slate-300 sm:text-base">Work toward practical creations inside the playground - from logic simulators and
+            neural network puzzles to data dashboards and digital safety audits.</p></div> <a href="/playground" class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2.5 text-xs font-extrabold tracking-wide text-cyan-200 uppercase transition-colors hover:bg-cyan-500/25"><span>Explore the Playground</span> `);
+		Arrow_right($$renderer, { class: "h-4 w-4" });
+		$$renderer.push(`<!----></a></div> <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"><!--[-->`);
+		const each_array = ensure_array_like(GUIDED_PROJECTS);
 		for (let $$index = 0, $$length = each_array.length; $$index < $$length; $$index++) {
-			let project = each_array[$$index];
-			$$renderer.push(`<a${attr("href", getProjectUrl(project.id))} class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm"><div><div class="flex items-center justify-between gap-2"><span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-700">`);
+			let proj = each_array[$$index];
+			$$renderer.push(`<a${attr("href", getProjectUrl(proj.id))} class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/75 p-5 transition-all hover:border-cyan-400/50 hover:bg-slate-900"><div class="space-y-2.5"><div class="flex items-center justify-between gap-2"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300">`);
 			Folder_kanban($$renderer, { class: "h-4.5 w-4.5" });
-			$$renderer.push(`<!----></span> <span class="text-[11px] font-semibold text-slate-500">~${escape_html(project.estimatedMinutes)} min</span></div> <h3 class="mt-3 text-sm font-bold text-slate-900 group-hover:text-blue-700">${escape_html(project.title)}</h3> <p class="mt-1 text-xs leading-relaxed text-slate-600">${escape_html(project.tagline)}</p></div> <div class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600"><span>Open project brief</span> `);
-			Arrow_right($$renderer, { class: "h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" });
-			$$renderer.push(`<!----></div></a>`);
+			$$renderer.push(`<!----></span> <span class="text-[11px] font-semibold text-slate-400">~${escape_html(proj.estimatedMinutes)} min</span></div> <h3 class="text-base font-bold text-white group-hover:text-cyan-200">${escape_html(proj.title)}</h3> <p class="text-xs leading-relaxed text-slate-300">${escape_html(proj.tagline)}</p></div> <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-cyan-300"><span>Open project brief</span> `);
+			Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
+			$$renderer.push(`<!----></span></a>`);
 		}
-		$$renderer.push(`<!--]--></div></section> <div class="grid grid-cols-1 gap-6 lg:grid-cols-12"><section aria-labelledby="journey-heading" class="bg-adventure-grid rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-7"><h2 id="journey-heading" class="text-base font-bold text-slate-900">How Your Adventure Works</h2> <p class="mt-1 text-xs text-slate-600 sm:text-sm">See it, hear it, try it, get immediate feedback, and build real things at your own pace.</p> <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"><!--[-->`);
-		const each_array_1 = ensure_array_like(adventureStages);
+		$$renderer.push(`<!--]--></div></div> <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-10" aria-labelledby="why-tp-heading"><div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12"><div class="space-y-3 lg:col-span-5"><p class="text-xs font-extrabold tracking-widest text-cyan-400 uppercase">Why Tech Playground?</p> <h2 id="why-tp-heading" class="text-2xl font-black tracking-tight text-white uppercase sm:text-3xl">More Than Lessons. A Place to Explore.</h2> <p class="text-sm leading-relaxed text-slate-300">Designed so teenagers, university students, and adult beginners can see how technology
+            actually works before writing a single line of complex syntax.</p></div> <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7"><!--[-->`);
+		const each_array_1 = ensure_array_like(differentiators);
 		for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
-			let stage = each_array_1[$$index_1];
-			$$renderer.push(`<div class="rounded-xl border border-slate-200/80 bg-white/95 p-3 shadow-2xs"><span${attr_class(`inline-flex rounded-full px-2 py-0.5 text-[11px] font-extrabold ${stringify(stage.accent)}`)}>${escape_html(stage.step)}</span> <p class="mt-2 text-xs font-bold text-slate-900">${escape_html(stage.label)}</p> <p class="mt-0.5 text-[11px] leading-snug text-slate-500">${escape_html(stage.detail)}</p></div>`);
+			let item = each_array_1[$$index_1];
+			$$renderer.push(`<li class="flex items-start gap-2.5 rounded-xl border border-slate-800/90 bg-slate-950/70 p-3.5 text-xs leading-relaxed text-slate-200">`);
+			Circle_check($$renderer, { class: "mt-0.5 h-4 w-4 shrink-0 text-cyan-400" });
+			$$renderer.push(`<!----> <span>${escape_html(item)}</span></li>`);
 		}
-		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="progress-summary-heading" class="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-5"><div><div class="flex items-center justify-between gap-2"><div><h2 id="progress-summary-heading" class="text-base font-bold text-slate-900">Your Real Progress</h2> <p class="text-xs font-semibold text-blue-700">Level ${escape_html(levelInfo().level)} • ${escape_html(levelInfo().title)} (${escape_html(levelInfo().currentXp)} XP)</p></div> `);
-		Award($$renderer, { class: "h-5 w-5 text-emerald-600" });
-		$$renderer.push(`<!----></div> <div class="mt-3 flex items-center gap-3"><div class="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-500"${attr_style(`width: ${stringify(progressPercent())}%`)}></div></div> <span class="text-xs font-bold text-slate-700">${escape_html(progressPercent())}%</span></div> <div class="mt-4 grid grid-cols-3 gap-2.5"><div class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5"><p class="text-[10px] font-semibold text-slate-500 uppercase">Missions</p> <p class="mt-0.5 text-lg font-extrabold text-slate-900">${escape_html(completedCount())}<span class="text-xs font-medium text-slate-400">/${escape_html(totalLessons)}</span></p></div> <div class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5"><p class="text-[10px] font-semibold text-slate-500 uppercase">Projects</p> <p class="mt-0.5 text-lg font-extrabold text-blue-700">${escape_html(completedProjectIds().length)}<span class="text-xs font-medium text-slate-400">/${escape_html(GUIDED_PROJECTS.length)}</span></p></div> <div class="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5"><p class="text-[10px] font-semibold text-slate-500 uppercase">Badges</p> <p class="mt-0.5 text-lg font-extrabold text-emerald-700">${escape_html(earnedAchievementIds().length)}<span class="text-xs font-medium text-slate-400">/${escape_html(ACHIEVEMENT_DEFINITIONS.length)}</span></p></div></div></div> <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-1"><a href="/dashboard/passport" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"><span>Open Passport &amp; Avatar</span> `);
-		Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
-		$$renderer.push(`<!----></a> <a href="/dashboard/progress" class="text-xs font-semibold text-slate-500 hover:text-slate-800">All badges →</a></div></section></div></div>`);
+		$$renderer.push(`<!--]--></ul></div></div></div></section>`);
 	});
+}
+// src/lib/features/public-site/FinalCallToAction.svelte
+function FinalCallToAction($$renderer) {
+	$$renderer.push(`<section aria-labelledby="final-cta-heading" class="relative overflow-hidden border-t border-slate-800/80 bg-slate-950 py-20 text-white sm:py-28"><img src="/images/nexus-hero-city.jpg" alt="" aria-hidden="true" loading="lazy" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"/> <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/70"></div> <div class="relative mx-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-6"><div class="animate-gentle-float mb-5 motion-reduce:animate-none">`);
+	MascotPip($$renderer, {
+		mood: "celebrating",
+		size: "md",
+		label: "Pip inviting you into the playground"
+	});
+	$$renderer.push(`<!----></div> <h2 id="final-cta-heading" class="text-3xl font-black tracking-tight text-white uppercase sm:text-5xl">The Techverse Is Waiting.</h2> <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">Your next discovery could become your next great creation.</p> <div class="mt-8"><a href="/home" class="inline-flex items-center gap-2.5 rounded-2xl bg-cyan-400 px-8 py-4 text-sm font-extrabold tracking-wide text-slate-950 uppercase shadow-xl shadow-cyan-400/25 transition-all hover:-translate-y-0.5 hover:bg-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 motion-reduce:transition-none"><span>Enter the Playground</span> `);
+	Arrow_right($$renderer, { class: "h-4.5 w-4.5" });
+	$$renderer.push(`<!----></a></div> <p class="mt-4 text-xs font-medium text-slate-400">Start exploring. Learn at your own pace.</p></div></section>`);
 }
 // src/routes/+page.svelte
 function _page($$renderer) {
 	head("1uha8ag", $$renderer, ($$renderer) => {
+		$$renderer.push(`<meta name="description" content="An interactive, anime-inspired technology learning universe. Explore Programming, AI &amp; Machine Learning, Data Science, and Cybersecurity through live browser labs and guided missions."/> <meta property="og:title" content="Tech Playground - Your World. Your Ideas. Your Future."/> <meta property="og:description" content="Explore technology, experiment with real in-browser labs, build practical skills and discover what you can create."/> <meta property="og:type" content="website"/> <meta property="og:image" content="/images/nexus-hero-city.jpg"/> <meta name="twitter:card" content="summary_large_image"/>`);
 		$$renderer.title(($$renderer) => {
-			$$renderer.push(`<title>Tech Playground - Interactive Technology Learning Ecosystem</title>`);
+			$$renderer.push(`<title>Tech Playground - Explore Technology, Experiment &amp; Build Real Skills</title>`);
 		});
 	});
-	DashboardView($$renderer, {});
+	$$renderer.push(`<div class="min-h-screen bg-slate-950 font-sans text-white antialiased selection:bg-cyan-400/30 selection:text-cyan-100"><a href="#landing-main" class="skip-link">Skip to main content</a> `);
+	PublicNavigation($$renderer, {});
+	$$renderer.push(`<!----> <main id="landing-main" tabindex="-1">`);
+	HeroSection($$renderer, {});
+	$$renderer.push(`<!----> `);
+	PipIntroduction($$renderer, {});
+	$$renderer.push(`<!----> `);
+	TechnologyWorldsSection($$renderer, {});
+	$$renderer.push(`<!----> `);
+	InteractiveDiscovery($$renderer, {});
+	$$renderer.push(`<!----> `);
+	LearningJourney($$renderer, {});
+	$$renderer.push(`<!----> `);
+	TechverseShowcase($$renderer, {});
+	$$renderer.push(`<!----> `);
+	CreatorStudioShowcase($$renderer, {});
+	$$renderer.push(`<!----> `);
+	FinalCallToAction($$renderer, {});
+	$$renderer.push(`<!----></main> `);
+	PublicFooter($$renderer, {});
+	$$renderer.push(`<!----></div>`);
 }
 export { _page as default };
 

@@ -8,7 +8,7 @@ import { t as Book_open } from "../../../../../chunks/book-open.js";
 import { t as Sparkles } from "../../../../../chunks/sparkles.js";
 import { t as Trophy } from "../../../../../chunks/trophy.js";
 import { t as Lightbulb } from "../../../../../chunks/lightbulb.js";
-import { n as Layers } from "../../../../../chunks/x.js";
+import { t as Layers } from "../../../../../chunks/layers.js";
 import { t as Circle_check } from "../../../../../chunks/circle-check.js";
 import { t as Circle_x } from "../../../../../chunks/circle-x.js";
 import { a as MascotSpeechScene } from "../../../../../chunks/forward-pass.js";

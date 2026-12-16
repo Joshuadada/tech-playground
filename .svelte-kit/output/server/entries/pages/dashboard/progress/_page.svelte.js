@@ -5,7 +5,7 @@ import { t as Award } from "../../../../chunks/award.js";
 import { t as Lock } from "../../../../chunks/lock.js";
 import { t as Compass } from "../../../../chunks/compass.js";
 import { t as Arrow_right } from "../../../../chunks/arrow-right.js";
-import { i as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
+import { n as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
 import "../../../../chunks/navigation.svelte.js";
 import { h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, m as ACTIVE_DOMAINS } from "../../../../chunks/curriculum.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";

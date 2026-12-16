@@ -10,9 +10,11 @@ import { t as Arrow_right } from "../../../../../../chunks/arrow-right.js";
 import { t as Sparkles } from "../../../../../../chunks/sparkles.js";
 import { t as Flask_conical } from "../../../../../../chunks/flask-conical.js";
 import { t as Icon } from "../../../../../../chunks/Icon.js";
-import { r as getGuideByDomain, t as progressStore } from "../../../../../../chunks/progress.svelte.js";
+import { t as progressStore } from "../../../../../../chunks/progress.svelte.js";
 import { t as safeStorage } from "../../../../../../chunks/storage.js";
-import { i as narrationService, n as Volume_2, r as getVoiceProfileForDomain, t as Volume_x } from "../../../../../../chunks/volume-x.js";
+import { n as narrationService, t as getVoiceProfileForDomain } from "../../../../../../chunks/narration.svelte.js";
+import { n as getGuideByDomain } from "../../../../../../chunks/character-registry.js";
+import { n as Volume_2, t as Volume_x } from "../../../../../../chunks/volume-x.js";
 import { t as Play } from "../../../../../../chunks/play.js";
 import { t as Pause } from "../../../../../../chunks/pause.js";
 import { t as Square } from "../../../../../../chunks/square.js";
@@ -27,7 +29,7 @@ import { t as CyberLabWidget } from "../../../../../../chunks/CyberLabWidget.js"
 import { t as Blocks } from "../../../../../../chunks/blocks.js";
 import { a as MascotSpeechScene, r as ACTIVATION_FUNCTIONS } from "../../../../../../chunks/forward-pass.js";
 import { a as networkExplorerStore, c as Plus, n as NetworkSvgGraph, r as PropagationPlayer, s as Trash, t as NeuronInspectorPanel } from "../../../../../../chunks/NeuronInspectorPanel.js";
-import { n as Layers } from "../../../../../../chunks/x.js";
+import { t as Layers } from "../../../../../../chunks/layers.js";
 import { t as Database } from "../../../../../../chunks/database.js";
 // node_modules/@lucide/svelte/dist/icons/captions.svelte
 var __iconData$2 = {

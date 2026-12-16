@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/home')
     await page.waitForSelector('html[data-hydrated="true"]')
   })
 
@@ -343,5 +343,69 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await expect(drawer).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(drawer).toBeHidden()
+  })
+
+  test('verifies public landing page (/), interactive discovery without account, mobile nav, info routes, and Enter Playground CTA', async ({
+    page,
+  }) => {
+    test.setTimeout(45000)
+    const consoleErrors: string[] = []
+    page.on('pageerror', (err) => consoleErrors.push(err.message))
+
+    await page.goto('/')
+    await page.waitForSelector('html[data-hydrated="true"]')
+
+    // 1. Public landing page renders without AppShell sidebar
+    await expect(
+      page.getByRole('heading', { name: /Your World\.\s*Your Ideas\.\s*Your Future\./i })
+    ).toBeVisible()
+    await expect(page.locator('aside[aria-label="Main"]')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: /Your Guide to the Techverse/i })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: /One Playground\. A Universe of Possibilities/i })
+    ).toBeVisible()
+    await expect(page.getByRole('heading', { name: /The Techverse Is Waiting/i })).toBeVisible()
+
+    // 2. Capture full-page desktop landing screenshot
+    await page.screenshot({
+      path: 'docs/screenshots/public-site/01-landing-desktop.png',
+      fullPage: true,
+    })
+
+    // 3. Interactive Robot Grid works directly on public landing page
+    await page.getByRole('button', { name: 'Right', exact: true }).click()
+    await page.getByRole('button', { name: 'Down', exact: true }).click()
+    await page.getByRole('button', { name: /Run Program/i }).click()
+    await expect(page.getByText(/Solved!/i)).toBeVisible({ timeout: 5000 })
+
+    // 4. Mobile responsiveness & mobile public navigation
+    await page.setViewportSize({ width: 390, height: 844 })
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 2
+    )
+    expect(mobileOverflow).toBe(false)
+    await page.screenshot({
+      path: 'docs/screenshots/public-site/02-landing-mobile.png',
+      fullPage: false,
+    })
+    await page.getByRole('button', { name: /Open navigation menu/i }).click()
+    await expect(page.getByRole('navigation', { name: 'Mobile public navigation' })).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // 5. Public info routes (/about, /privacy, /terms)
+    await page.setViewportSize({ width: 1280, height: 800 })
+    for (const route of ['/about', '/privacy', '/terms']) {
+      const res = await page.goto(route)
+      expect(res?.status()).toBe(200)
+    }
+
+    // 6. Enter the Playground CTA opens the actual learning application (/home)
+    await page.goto('/')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await page.getByRole('link', { name: /Enter the Playground/i }).first().click()
+    await expect(page).toHaveURL(/\/home$/)
+    await expect(page.locator('aside[aria-label="Main"]')).toBeVisible()
+
+    expect(consoleErrors).toHaveLength(0)
   })
 })

@@ -8,9 +8,9 @@ import {
 } from './sidebar-config'
 
 describe('sidebar-config active route detection', () => {
-  it('matches exact Home route only at root', () => {
+  it('matches exact Home route only at /home', () => {
     const home = DISCOVER_LINKS[0]!
-    expect(isSidebarLinkActive('/', '', home)).toBe(true)
+    expect(isSidebarLinkActive('/home', '', home)).toBe(true)
     expect(isSidebarLinkActive('/explore', '', home)).toBe(false)
   })
 

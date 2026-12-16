@@ -84,11 +84,11 @@
       "_circle-check.js",
       "_forward-pass.js",
       "_info.js",
-      "_x.js",
       "_pause.js",
       "_play.js",
       "_rotate-ccw.js",
       "_sparkles.js",
+      "_x.js",
       "_Button.js",
       "_Badge.js"
     ]
@@ -123,12 +123,24 @@
     "name": "ProgressiveDialogue",
     "imports": [
       "_server.js",
-      "_storage.js",
-      "_volume-x.js",
+      "_narration.svelte.js",
+      "_audio-manager.svelte.js",
       "_Icon.js",
       "_pause.js",
       "_play.js",
-      "_rotate-ccw.js"
+      "_rotate-ccw.js",
+      "_volume-x.js"
+    ]
+  },
+  "_PublicFooter.js": {
+    "file": "chunks/PublicFooter.js",
+    "name": "PublicFooter",
+    "imports": [
+      "_server.js",
+      "_cn.js",
+      "_arrow-right.js",
+      "_layers.js",
+      "_menu.js"
     ]
   },
   "_RobotGridMiniActivity.js": {
@@ -163,12 +175,13 @@
       "_circle-check.js",
       "_circle-x.js",
       "_forward-pass.js",
-      "_x.js",
+      "_layers.js",
       "_pause.js",
       "_play.js",
       "_rotate-ccw.js",
       "_sparkles.js",
       "_step-forward.js",
+      "_x.js",
       "_Badge.js"
     ]
   },
@@ -186,6 +199,15 @@
     "imports": [
       "_server.js",
       "_Icon.js"
+    ]
+  },
+  "_audio-manager.svelte.js": {
+    "file": "chunks/audio-manager.svelte.js",
+    "name": "audio-manager.svelte",
+    "imports": [
+      "_server.js",
+      "_storage.js",
+      "_narration.svelte.js"
     ]
   },
   "_award.js": {
@@ -219,6 +241,10 @@
       "_server.js",
       "_Icon.js"
     ]
+  },
+  "_character-registry.js": {
+    "file": "chunks/character-registry.js",
+    "name": "character-registry"
   },
   "_chart-column.js": {
     "file": "chunks/chart-column.js",
@@ -356,6 +382,14 @@
       "_functions.js"
     ]
   },
+  "_layers.js": {
+    "file": "chunks/layers.js",
+    "name": "layers",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
   "_lightbulb.js": {
     "file": "chunks/lightbulb.js",
     "name": "lightbulb",
@@ -370,6 +404,22 @@
     "imports": [
       "_server.js",
       "_Icon.js"
+    ]
+  },
+  "_menu.js": {
+    "file": "chunks/menu.js",
+    "name": "menu",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_narration.svelte.js": {
+    "file": "chunks/narration.svelte.js",
+    "name": "narration.svelte",
+    "imports": [
+      "_server.js",
+      "_storage.js"
     ]
   },
   "_navigation.js": {
@@ -417,6 +467,7 @@
     "name": "progress.svelte",
     "imports": [
       "_server.js",
+      "_character-registry.js",
       "_storage.js"
     ]
   },
@@ -488,7 +539,6 @@
     "name": "volume-x",
     "imports": [
       "_server.js",
-      "_storage.js",
       "_Icon.js"
     ]
   },
@@ -569,32 +619,37 @@
       "_navigation.js",
       "_house.js",
       "_navigation.svelte.js",
-      "_ProgressiveDialogue.js",
+      "_audio-manager.svelte.js",
       "_progress.svelte.js",
-      "_Icon.js",
+      "_menu.js",
       "_rotate-ccw.js",
       "_compass.js",
       "_routing.js",
       "_volume-x.js",
       "_Button.js",
+      "_Icon.js",
       "_curriculum.js",
-      "_x.js",
+      "_layers.js",
       "_flask-conical.js",
       "_folder-kanban.js",
       "_trophy.js",
       "_chart-column.js",
+      "_ProgressiveDialogue.js",
       "_LearnerAvatarSvg.js",
+      "_x.js",
       "_circle-check.js",
       "_arrow-right.js",
       "_arrow-left.js",
       "_award.js",
       "_sparkles.js",
+      "_character-registry.js",
+      "_narration.svelte.js",
       "_MascotPip.js",
       "_info.js",
       "_storage.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.CMufpHOM.css"
+      "_app/immutable/assets/_layout.DfBGyVxo.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -604,29 +659,37 @@
     "isEntry": true,
     "imports": [
       "_server.js",
+      "_PublicFooter.js",
       "_arrow-right.js",
-      "_award.js",
       "_compass.js",
-      "_folder-kanban.js",
-      "_curriculum.js",
-      "_routing.js",
-      "_progress.svelte.js",
-      "_navigation.svelte.js",
-      "_Button.js",
+      "_Icon.js",
+      "_sparkles.js",
+      "_audio-manager.svelte.js",
+      "_MascotPip.js",
       "_play.js",
       "_square.js",
-      "_sparkles.js",
-      "_volume-x.js",
-      "_MascotPip.js",
-      "_LearnerAvatarSvg.js",
-      "_Badge.js",
+      "_narration.svelte.js",
       "_globe.js",
       "_cpu.js",
+      "_routing.js",
+      "_character-registry.js",
       "_TrackHeroIllustration.js",
       "_RobotGridMiniActivity.js",
+      "_flask-conical.js",
+      "_folder-kanban.js",
       "_circle-check.js",
-      "_lightbulb.js",
-      "_zap.js"
+      "_curriculum.js"
+    ]
+  },
+  "src/routes/about/+page.svelte": {
+    "file": "entries/pages/about/_page.svelte.js",
+    "name": "entries/pages/about/_page.svelte",
+    "src": "src/routes/about/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_PublicFooter.js"
     ]
   },
   "src/routes/api/health/+server.ts": {
@@ -656,6 +719,7 @@
       "_progress.svelte.js",
       "_curriculum.js",
       "_routing.js",
+      "_character-registry.js",
       "_LearnerAvatarSvg.js",
       "_lock.js",
       "_sparkles.js",
@@ -715,6 +779,40 @@
       "_TrackHeroIllustration.js"
     ]
   },
+  "src/routes/home/+page.svelte": {
+    "file": "entries/pages/home/_page.svelte.js",
+    "name": "entries/pages/home/_page.svelte",
+    "src": "src/routes/home/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_award.js",
+      "_compass.js",
+      "_folder-kanban.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_progress.svelte.js",
+      "_navigation.svelte.js",
+      "_Button.js",
+      "_play.js",
+      "_square.js",
+      "_sparkles.js",
+      "_volume-x.js",
+      "_narration.svelte.js",
+      "_MascotPip.js",
+      "_LearnerAvatarSvg.js",
+      "_character-registry.js",
+      "_Badge.js",
+      "_globe.js",
+      "_cpu.js",
+      "_TrackHeroIllustration.js",
+      "_RobotGridMiniActivity.js",
+      "_circle-check.js",
+      "_lightbulb.js",
+      "_zap.js"
+    ]
+  },
   "src/routes/learn/+page.svelte": {
     "file": "entries/pages/learn/_page.svelte.js",
     "name": "entries/pages/learn/_page.svelte",
@@ -726,6 +824,7 @@
       "_book-open.js",
       "_compass.js",
       "_routing.js",
+      "_character-registry.js",
       "_progress.svelte.js",
       "_curriculum.js",
       "_PageHeader.js",
@@ -752,7 +851,8 @@
       "_routing.js",
       "_navigation.svelte.js",
       "_progress.svelte.js",
-      "_volume-x.js",
+      "_character-registry.js",
+      "_narration.svelte.js",
       "_Button.js",
       "_Badge.js",
       "_TrackHeroIllustration.js",
@@ -790,6 +890,8 @@
       "_Icon.js",
       "_progress.svelte.js",
       "_storage.js",
+      "_narration.svelte.js",
+      "_character-registry.js",
       "_volume-x.js",
       "_play.js",
       "_pause.js",
@@ -805,7 +907,7 @@
       "_blocks.js",
       "_forward-pass.js",
       "_NeuronInspectorPanel.js",
-      "_x.js",
+      "_layers.js",
       "_database.js"
     ]
   },
@@ -851,7 +953,7 @@
       "_NeuronInspectorPanel.js",
       "_PageHeader.js",
       "_forward-pass.js",
-      "_x.js",
+      "_layers.js",
       "_Icon.js",
       "_book-open.js",
       "_trophy.js",
@@ -880,7 +982,7 @@
       "_sparkles.js",
       "_trophy.js",
       "_lightbulb.js",
-      "_x.js",
+      "_layers.js",
       "_circle-check.js",
       "_circle-x.js",
       "_forward-pass.js"
@@ -947,6 +1049,16 @@
       "_ProgrammingLabWidget.js"
     ]
   },
+  "src/routes/privacy/+page.svelte": {
+    "file": "entries/pages/privacy/_page.svelte.js",
+    "name": "entries/pages/privacy/_page.svelte",
+    "src": "src/routes/privacy/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_PublicFooter.js"
+    ]
+  },
   "src/routes/projects/+page.svelte": {
     "file": "entries/pages/projects/_page.svelte.js",
     "name": "entries/pages/projects/_page.svelte",
@@ -997,6 +1109,16 @@
     "imports": [
       "_routing.js",
       "_curriculum.js"
+    ]
+  },
+  "src/routes/terms/+page.svelte": {
+    "file": "entries/pages/terms/_page.svelte.js",
+    "name": "entries/pages/terms/_page.svelte",
+    "src": "src/routes/terms/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_PublicFooter.js"
     ]
   }
 }

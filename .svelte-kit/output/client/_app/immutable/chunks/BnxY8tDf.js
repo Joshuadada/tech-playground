@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./SuGREHb1.js";import{t as n}from"./B9J8Hdnq.js";var r={name:`table`,size:24,node:[[`path`,{d:`M12 3v18`}],[`rect`,{width:`18`,height:`18`,x:`3`,y:`3`,rx:`2`}],[`path`,{d:`M3 9h18`}],[`path`,{d:`M3 15h18`}]]};r.node;var i=new Set([`$$slots`,`$$events`,`$$legacy`]);function a(a,o){let s=e(o,i);n(a,t(()=>s,{get icon(){return r}}))}export{a as t};

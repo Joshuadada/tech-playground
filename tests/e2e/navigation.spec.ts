@@ -1,0 +1,233 @@
+import { test, expect } from '@playwright/test'
+
+test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+    await page.waitForSelector('html[data-hydrated="true"]')
+  })
+
+  test('navigates across Home, Explore, Programming Lesson, Data & SQL Lab, Cybersecurity Lab, Visual AI Builder, Projects, and My Progress', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = []
+    page.on('pageerror', (err) => consoleErrors.push(err.message))
+
+    // 1. Verify Tech Playground homepage
+    await expect(page).toHaveTitle(/Tech Playground/)
+    await expect(page.getByRole('heading', { name: 'Your next discovery starts here.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Explore Technology Worlds' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Hear Pip/i })).toBeVisible()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/01-home.png', fullPage: true })
+
+    // 2. Open and complete skippable Quick Tour
+    await page.getByRole('button', { name: /Take Quick Tour/i }).click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /Start Programming/i })
+      .click()
+
+    // 3. Complete Programming Lesson 1 via 5-Scene Player (Hook -> Visual Discovery -> Experiment -> Quick Check)
+    await expect(
+      page.getByRole('heading', { name: /What Is Programming\? Algorithms/i })
+    ).toBeVisible()
+    await expect(page.getByText(/Scene 1 of 5/i)).toBeVisible()
+    await expect(page.getByRole('button', { name: /Listen to BYTE/i })).toBeVisible()
+    await page.getByRole('button', { name: /Transcript/i }).click()
+    await expect(page.getByText(/Full Scene Transcript \(BYTE\)/i)).toBeVisible()
+
+    await page.getByRole('button', { name: /See How It Works/i }).click()
+    await expect(page.getByText(/Scene 2 of 5/i)).toBeVisible()
+
+    await page.getByRole('button', { name: /Continue to Experiment/i }).click()
+    await expect(page.getByText(/Scene 3 of 5/i)).toBeVisible()
+    await page.getByRole('button', { name: /Run All/i }).click()
+    await expect(page.getByText(/Program Finished/i)).toBeVisible()
+
+    await page.getByRole('button', { name: /Continue to Quick Check/i }).click()
+    await expect(page.getByText(/Scene 4 of 5/i)).toBeVisible()
+    await page
+      .getByText(/Computers execute instructions in sequence/i)
+      .click()
+    await page
+      .getByText(/A clear, step-by-step set of instructions to solve a problem/i)
+      .click()
+    await page.getByRole('button', { name: /Check Quick Check answers/i }).click()
+    await expect(page.getByText(/Score: 2 \/ 2/i)).toBeVisible()
+
+    // 4. Explore Domains view
+    await page.getByRole('button', { name: /^Explore$/i }).first().click()
+    await expect(page.getByRole('heading', { name: 'Explore Learning Domains' })).toBeVisible()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/02-explore.png', fullPage: true })
+
+    // 4b. Programming Playground
+    await page.getByRole('button', { name: /Programming Lab/i }).first().click()
+    await expect(page.getByRole('heading', { name: 'Programming Playground' })).toBeVisible()
+    await page.getByRole('button', { name: /Run All/i }).click()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/03-programming-lab.png', fullPage: true })
+
+    // 5. Data & SQL Playground
+    await page.getByRole('button', { name: /Data & SQL Lab/i }).first().click()
+    await expect(page.getByRole('heading', { name: 'Data & SQL Playground' })).toBeVisible()
+    await page.getByRole('button', { name: /Top 3 Sunniest/i }).click()
+    await expect(page.getByText(/Returned 3 rows/i)).toBeVisible()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/04-data-sql-lab.png', fullPage: true })
+
+    // 6. Cybersecurity Lab
+    await page.getByRole('button', { name: /Cyber Safety Lab/i }).first().click()
+    await expect(
+      page.getByRole('heading', { name: 'Cybersecurity & Digital Safety Lab' })
+    ).toBeVisible()
+    await page.getByRole('button', { name: /2\. Phishing Detective/i }).click()
+    await page.getByRole('button', { name: /Flag as Phishing/i }).click()
+    await expect(page.getByText(/Spot on!/i)).toBeVisible()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/05-cyber-lab.png', fullPage: true })
+
+    // 7. Preserved Visual AI Builder
+    await page.getByRole('button', { name: /Visual AI Builder/i }).first().click()
+    await expect(
+      page.getByRole('heading', { name: 'Visual AI Builder', exact: true })
+    ).toBeVisible()
+
+    // 8. Projects Hub & Progress
+    await page.getByRole('button', { name: /^Projects$/i }).first().click()
+    await expect(page.getByRole('heading', { name: 'Guided Practical Projects' })).toBeVisible()
+    await page.screenshot({ path: 'docs/screenshots/tech-playground/06-projects.png', fullPage: true })
+
+    await page.getByRole('button', { name: /My Progress/i }).first().click()
+    await expect(page).toHaveURL(/\/dashboard\/progress/)
+    await expect(page.getByRole('heading', { name: 'My Progress' })).toBeVisible()
+    await expect(page.getByText(/1 of 18 guided lessons completed/i)).toBeVisible()
+
+    expect(consoleErrors).toHaveLength(0)
+  })
+
+  test('supports direct SvelteKit deep links, /api/health endpoint, and 404 handling for unknown routes', async ({
+    page,
+    request,
+  }) => {
+    // 1. Server API health endpoint
+    const healthRes = await request.get('/api/health')
+    expect(healthRes.status()).toBe(200)
+    const healthBody = await healthRes.json()
+    expect(healthBody.status).toBe('ok')
+    expect(healthBody.capabilities.activeDomains).toBe(4)
+
+    // 2. Direct deep link to a lesson URL
+    await page.goto('/learn/programming/programming-foundations/variables-and-types')
+    await expect(
+      page.getByRole('heading', { name: /Variables, Data Types & Live Memory/i })
+    ).toBeVisible()
+
+    // 3. Direct deep link to a project detail URL
+    await page.goto('/projects/solve-xor-puzzle')
+    await expect(
+      page.getByRole('heading', { name: /Solve the Non-Linear XOR Puzzle/i })
+    ).toBeVisible()
+
+    // 4. Unknown domain/lesson returns proper 404 error page
+    const notFoundRes = await page.goto('/learn/non-existent-domain')
+    expect(notFoundRes?.status()).toBe(404)
+    await expect(page.getByRole('heading', { name: /We could not find that page/i })).toBeVisible()
+  })
+
+  test('verifies interactive homepage robot discovery and all 4 dedicated track introduction pages', async ({
+    page,
+  }) => {
+    test.setTimeout(60000)
+    const consoleErrors: string[] = []
+    page.on('pageerror', (err) => consoleErrors.push(err.message))
+
+    // 1. Homepage interactive discovery robot puzzle
+    await expect(page.getByRole('heading', { name: /Can you guide Pip to the star\?/i })).toBeVisible()
+    await page.getByRole('button', { name: 'Right', exact: true }).click()
+    await page.getByRole('button', { name: 'Down', exact: true }).click()
+    await page.getByRole('button', { name: /Run Program/i }).click()
+    await expect(page.getByText(/Solved!/i)).toBeVisible({ timeout: 5000 })
+    await expect(page.getByRole('button', { name: /Try Level 2/i })).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/01-homepage-adventure.png',
+      fullPage: true,
+    })
+
+    // 2. Programming Track Intro
+    await page.goto('/learn/programming')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(
+      page.getByRole('heading', { name: 'Programming & Software Development' })
+    ).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Your Visual Mission Roadmap' })).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/02-track-programming.png',
+      fullPage: true,
+    })
+
+    // 3. AI & ML Track Intro + First Activity
+    await page.goto('/learn/artificial-intelligence')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(
+      page.getByRole('heading', { name: 'Artificial Intelligence & Machine Learning' })
+    ).toBeVisible()
+    await page.getByRole('button', { name: /Blue Group \(Inner Ring\)/i }).click()
+    await expect(page.getByText(/Spot on!/i)).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/03-track-ai-ml.png',
+      fullPage: true,
+    })
+
+    // 4. Data Science Track Intro + First Activity
+    await page.goto('/learn/data-science')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(page.getByRole('heading', { name: 'Data & Data Science' })).toBeVisible()
+    await page.getByRole('button', { name: /Cairo/i }).click()
+    await expect(page.getByText(/Exactly right! Cairo leads/i)).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/04-track-data-science.png',
+      fullPage: true,
+    })
+
+    // 5. Cybersecurity Track Intro + First Activity
+    await page.goto('/learn/cybersecurity')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(
+      page.getByRole('heading', { name: 'Cybersecurity & Digital Safety' })
+    ).toBeVisible()
+    await page.getByRole('button', { name: /Message A/i }).click()
+    await expect(page.getByText(/Great catch!/i)).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/05-track-cybersecurity.png',
+      fullPage: true,
+    })
+
+    // 6. Representative Lesson Screenshot
+    await page.goto('/learn/programming/programming-foundations/variables-and-types')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/06-lesson-variables.png',
+      fullPage: true,
+    })
+
+    // 7. Tech Playground Passport, Avatar Customiser, Skill Trees & Boss Challenge
+    await page.goto('/dashboard/passport')
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(
+      page.getByRole('heading', { name: 'Tech Playground Passport & Avatar' })
+    ).toBeVisible()
+    await page.getByLabel('Explorer Display Name').fill('Ada Explorer')
+    await page.getByRole('button', { name: 'Braids' }).click()
+    await page
+      .getByText(/It resets to 0 every week, so `saved` ends at ₦1500/i)
+      .click()
+    await expect(page.getByText(/Boss defeated!/i)).toBeVisible()
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/07-passport-avatar-gamification.png',
+      fullPage: true,
+      animations: 'disabled',
+    })
+
+    expect(consoleErrors).toHaveLength(0)
+  })
+})

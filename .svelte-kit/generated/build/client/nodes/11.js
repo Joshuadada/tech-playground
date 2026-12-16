@@ -1,0 +1,1 @@
+export { default as component } from "../../../../../src/routes/playground/ai/training-lab/+page.svelte";

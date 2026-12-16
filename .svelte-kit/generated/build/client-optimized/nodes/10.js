@@ -1,0 +1,1 @@
+export { default as component } from "../../../../../src/routes/playground/ai/neural-network-explorer/+page.svelte";

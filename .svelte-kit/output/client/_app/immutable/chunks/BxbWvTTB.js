@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./SuGREHb1.js";import{t as n}from"./B9J8Hdnq.js";var r={name:`code-xml`,size:24,node:[[`path`,{d:`m18 16 4-4-4-4`}],[`path`,{d:`m6 8-4 4 4 4`}],[`path`,{d:`m14.5 4-5 16`}]],aliases:[`code-2`]};r.node;var i=new Set([`$$slots`,`$$events`,`$$legacy`]);function a(a,o){let s=e(o,i);n(a,t(()=>s,{get icon(){return r}}))}export{a as t};

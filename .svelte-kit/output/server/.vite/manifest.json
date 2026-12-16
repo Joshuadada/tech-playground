@@ -1,0 +1,944 @@
+{
+  ".svelte-kit/generated/build/env/config.js": {
+    "file": "env.js",
+    "name": "env",
+    "src": ".svelte-kit/generated/build/env/config.js",
+    "isEntry": true
+  },
+  "_Badge.js": {
+    "file": "chunks/Badge.js",
+    "name": "Badge",
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "_Button.js": {
+    "file": "chunks/Button.js",
+    "name": "Button",
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "_CyberLabWidget.js": {
+    "file": "chunks/CyberLabWidget.js",
+    "name": "CyberLabWidget",
+    "imports": [
+      "_server.js",
+      "_Icon.js",
+      "_lock.js",
+      "_circle-check.js",
+      "_circle-x.js",
+      "_shield-check.js",
+      "_progress.svelte.js",
+      "_Badge.js",
+      "_Button.js"
+    ]
+  },
+  "_DataLabWidget.js": {
+    "file": "chunks/DataLabWidget.js",
+    "name": "DataLabWidget",
+    "imports": [
+      "_server.js",
+      "_database.js",
+      "_Icon.js",
+      "_chart-column.js",
+      "_play.js",
+      "_circle-check.js",
+      "_progress.svelte.js",
+      "_Button.js",
+      "_Badge.js"
+    ]
+  },
+  "_Icon.js": {
+    "file": "chunks/Icon.js",
+    "name": "Icon",
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "_LearnerAvatarSvg.js": {
+    "file": "chunks/LearnerAvatarSvg.js",
+    "name": "LearnerAvatarSvg",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_MascotPip.js": {
+    "file": "chunks/MascotPip.js",
+    "name": "MascotPip",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "_NeuronInspectorPanel.js": {
+    "file": "chunks/NeuronInspectorPanel.js",
+    "name": "NeuronInspectorPanel",
+    "imports": [
+      "_server.js",
+      "_cn.js",
+      "_Icon.js",
+      "_arrow-right.js",
+      "_circle-check.js",
+      "_forward-pass.js",
+      "_x.js",
+      "_play.js",
+      "_rotate-ccw.js",
+      "_sparkles.js",
+      "_Button.js",
+      "_Badge.js"
+    ]
+  },
+  "_PageHeader.js": {
+    "file": "chunks/PageHeader.js",
+    "name": "PageHeader",
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "_ProgrammingLabWidget.js": {
+    "file": "chunks/ProgrammingLabWidget.js",
+    "name": "ProgrammingLabWidget",
+    "imports": [
+      "_server.js",
+      "_play.js",
+      "_step-forward.js",
+      "_rotate-ccw.js",
+      "_code-xml.js",
+      "_Icon.js",
+      "_cpu.js",
+      "_circle-check.js",
+      "_progress.svelte.js",
+      "_Button.js",
+      "_Badge.js"
+    ]
+  },
+  "_RobotGridMiniActivity.js": {
+    "file": "chunks/RobotGridMiniActivity.js",
+    "name": "RobotGridMiniActivity",
+    "imports": [
+      "_server.js",
+      "_play.js",
+      "_rotate-ccw.js",
+      "_arrow-right.js",
+      "_Icon.js",
+      "_arrow-left.js",
+      "_sparkles.js",
+      "_circle-check.js",
+      "_Button.js",
+      "_Badge.js"
+    ]
+  },
+  "_TrackHeroIllustration.js": {
+    "file": "chunks/TrackHeroIllustration.js",
+    "name": "TrackHeroIllustration",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "_TrainingParameterDiffModal.js": {
+    "file": "chunks/TrainingParameterDiffModal.js",
+    "name": "TrainingParameterDiffModal",
+    "imports": [
+      "_server.js",
+      "_Icon.js",
+      "_circle-check.js",
+      "_circle-x.js",
+      "_forward-pass.js",
+      "_x.js",
+      "_play.js",
+      "_rotate-ccw.js",
+      "_sparkles.js",
+      "_step-forward.js",
+      "_Badge.js"
+    ]
+  },
+  "_arrow-left.js": {
+    "file": "chunks/arrow-left.js",
+    "name": "arrow-left",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_arrow-right.js": {
+    "file": "chunks/arrow-right.js",
+    "name": "arrow-right",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_award.js": {
+    "file": "chunks/award.js",
+    "name": "award",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_blocks.js": {
+    "file": "chunks/blocks.js",
+    "name": "blocks",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_book-open.js": {
+    "file": "chunks/book-open.js",
+    "name": "book-open",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_brain-circuit.js": {
+    "file": "chunks/brain-circuit.js",
+    "name": "brain-circuit",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_character-registry.js": {
+    "file": "chunks/character-registry.js",
+    "name": "character-registry"
+  },
+  "_chart-column.js": {
+    "file": "chunks/chart-column.js",
+    "name": "chart-column",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_circle-check.js": {
+    "file": "chunks/circle-check.js",
+    "name": "circle-check",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_circle-x.js": {
+    "file": "chunks/circle-x.js",
+    "name": "circle-x",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_clock.js": {
+    "file": "chunks/clock.js",
+    "name": "clock",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_cn.js": {
+    "file": "chunks/cn.js",
+    "name": "cn",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "_code-xml.js": {
+    "file": "chunks/code-xml.js",
+    "name": "code-xml",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_compass.js": {
+    "file": "chunks/compass.js",
+    "name": "compass",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_cpu.js": {
+    "file": "chunks/cpu.js",
+    "name": "cpu",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_curriculum.js": {
+    "file": "chunks/curriculum.js",
+    "name": "curriculum"
+  },
+  "_database.js": {
+    "file": "chunks/database.js",
+    "name": "database",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_flask-conical.js": {
+    "file": "chunks/flask-conical.js",
+    "name": "flask-conical",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_folder-kanban.js": {
+    "file": "chunks/folder-kanban.js",
+    "name": "folder-kanban",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_forward-pass.js": {
+    "file": "chunks/forward-pass.js",
+    "name": "forward-pass",
+    "imports": [
+      "_server.js",
+      "_Icon.js",
+      "_MascotPip.js"
+    ]
+  },
+  "_functions.js": {
+    "file": "chunks/functions.js",
+    "name": "functions"
+  },
+  "_globe.js": {
+    "file": "chunks/globe.js",
+    "name": "globe",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_internal.js": {
+    "file": "chunks/internal.js",
+    "name": "internal",
+    "imports": [
+      "_functions.js"
+    ]
+  },
+  "_lightbulb.js": {
+    "file": "chunks/lightbulb.js",
+    "name": "lightbulb",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_lock.js": {
+    "file": "chunks/lock.js",
+    "name": "lock",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_narration.svelte.js": {
+    "file": "chunks/narration.svelte.js",
+    "name": "narration.svelte",
+    "imports": [
+      "_server.js",
+      "_Icon.js",
+      "_progress.svelte.js"
+    ]
+  },
+  "_navigation.js": {
+    "file": "chunks/navigation.js",
+    "name": "navigation",
+    "imports": [
+      "_functions.js"
+    ]
+  },
+  "_navigation.svelte.js": {
+    "file": "chunks/navigation.svelte.js",
+    "name": "navigation.svelte",
+    "imports": [
+      "_server.js",
+      "_routing.js"
+    ]
+  },
+  "_network.js": {
+    "file": "chunks/network.js",
+    "name": "network",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_play.js": {
+    "file": "chunks/play.js",
+    "name": "play",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_progress.svelte.js": {
+    "file": "chunks/progress.svelte.js",
+    "name": "progress.svelte",
+    "imports": [
+      "_server.js"
+    ]
+  },
+  "_rotate-ccw.js": {
+    "file": "chunks/rotate-ccw.js",
+    "name": "rotate-ccw",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_routing.js": {
+    "file": "chunks/routing.js",
+    "name": "routing",
+    "imports": [
+      "_curriculum.js"
+    ]
+  },
+  "_server.js": {
+    "file": "chunks/server.js",
+    "name": "server"
+  },
+  "_shield-check.js": {
+    "file": "chunks/shield-check.js",
+    "name": "shield-check",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_sparkles.js": {
+    "file": "chunks/sparkles.js",
+    "name": "sparkles",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_state.js": {
+    "file": "chunks/state.js",
+    "name": "state",
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "_step-forward.js": {
+    "file": "chunks/step-forward.js",
+    "name": "step-forward",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_trophy.js": {
+    "file": "chunks/trophy.js",
+    "name": "trophy",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_x.js": {
+    "file": "chunks/x.js",
+    "name": "x",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js": {
+    "file": "remote-entry.js",
+    "name": "remote-entry",
+    "src": "node_modules/@sveltejs/kit/src/runtime/app/server/remote/index.js",
+    "isEntry": true,
+    "imports": [
+      "_functions.js",
+      "_internal.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/index.js": {
+    "file": "index.js",
+    "name": "index",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
+    "isEntry": true,
+    "imports": [
+      "_internal.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@sveltejs/kit/src/runtime/server/instance.js"
+    ]
+  },
+  "node_modules/@sveltejs/kit/src/runtime/server/instance.js": {
+    "file": "chunks/instance.js",
+    "name": "instance",
+    "src": "node_modules/@sveltejs/kit/src/runtime/server/instance.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_functions.js",
+      "_internal.js",
+      ".svelte-kit/generated/build/env/config.js",
+      "_server.js",
+      "_navigation.js"
+    ]
+  },
+  "src/routes/+error.svelte": {
+    "file": "entries/pages/_error.svelte.js",
+    "name": "entries/pages/_error.svelte",
+    "src": "src/routes/+error.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_state.js",
+      "_arrow-left.js",
+      "_compass.js",
+      "_Icon.js",
+      "_MascotPip.js",
+      "_Button.js",
+      "_navigation.svelte.js"
+    ]
+  },
+  "src/routes/+layout.svelte": {
+    "file": "entries/pages/_layout.svelte.js",
+    "name": "entries/pages/_layout.svelte",
+    "src": "src/routes/+layout.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_cn.js",
+      "_navigation.js",
+      "_state.js",
+      "_Icon.js",
+      "_rotate-ccw.js",
+      "_compass.js",
+      "_navigation.svelte.js",
+      "_progress.svelte.js",
+      "_curriculum.js",
+      "_Button.js",
+      "_x.js",
+      "_book-open.js",
+      "_circle-check.js",
+      "_flask-conical.js",
+      "_blocks.js",
+      "_network.js",
+      "_folder-kanban.js",
+      "_trophy.js",
+      "_code-xml.js",
+      "_database.js",
+      "_shield-check.js",
+      "_Badge.js",
+      "_brain-circuit.js",
+      "_arrow-right.js",
+      "_arrow-left.js",
+      "_MascotPip.js"
+    ],
+    "css": [
+      "_app/immutable/assets/_layout.DmEKyEUX.css"
+    ]
+  },
+  "src/routes/+page.svelte": {
+    "file": "entries/pages/_page.svelte.js",
+    "name": "entries/pages/_page.svelte",
+    "src": "src/routes/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_award.js",
+      "_compass.js",
+      "_folder-kanban.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_progress.svelte.js",
+      "_navigation.svelte.js",
+      "_Button.js",
+      "_play.js",
+      "_narration.svelte.js",
+      "_sparkles.js",
+      "_MascotPip.js",
+      "_LearnerAvatarSvg.js",
+      "_character-registry.js",
+      "_Badge.js",
+      "_globe.js",
+      "_cpu.js",
+      "_TrackHeroIllustration.js",
+      "_RobotGridMiniActivity.js",
+      "_circle-check.js",
+      "_lightbulb.js"
+    ]
+  },
+  "src/routes/api/health/+server.ts": {
+    "file": "entries/endpoints/api/health/_server.ts.js",
+    "name": "entries/endpoints/api/health/_server.ts",
+    "src": "src/routes/api/health/+server.ts",
+    "isEntry": true,
+    "imports": [
+      "_curriculum.js"
+    ]
+  },
+  "src/routes/dashboard/passport/+page.svelte": {
+    "file": "entries/pages/dashboard/passport/_page.svelte.js",
+    "name": "entries/pages/dashboard/passport/_page.svelte",
+    "src": "src/routes/dashboard/passport/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_award.js",
+      "_circle-check.js",
+      "_compass.js",
+      "_folder-kanban.js",
+      "_lightbulb.js",
+      "_Icon.js",
+      "_LearnerAvatarSvg.js",
+      "_arrow-right.js",
+      "_progress.svelte.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_character-registry.js",
+      "_lock.js",
+      "_sparkles.js",
+      "_Badge.js",
+      "_PageHeader.js"
+    ]
+  },
+  "src/routes/dashboard/progress/+page.svelte": {
+    "file": "entries/pages/dashboard/progress/_page.svelte.js",
+    "name": "entries/pages/dashboard/progress/_page.svelte",
+    "src": "src/routes/dashboard/progress/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_rotate-ccw.js",
+      "_shield-check.js",
+      "_award.js",
+      "_lock.js",
+      "_compass.js",
+      "_arrow-right.js",
+      "_progress.svelte.js",
+      "_navigation.svelte.js",
+      "_curriculum.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js",
+      "_MascotPip.js"
+    ]
+  },
+  "src/routes/explore/+page.svelte": {
+    "file": "entries/pages/explore/_page.svelte.js",
+    "name": "entries/pages/explore/_page.svelte",
+    "src": "src/routes/explore/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_code-xml.js",
+      "_brain-circuit.js",
+      "_database.js",
+      "_shield-check.js",
+      "_globe.js",
+      "_Icon.js",
+      "_cpu.js",
+      "_circle-check.js",
+      "_clock.js",
+      "_flask-conical.js",
+      "_compass.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_navigation.svelte.js",
+      "_progress.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js",
+      "_TrackHeroIllustration.js"
+    ]
+  },
+  "src/routes/learn/+page.svelte": {
+    "file": "entries/pages/learn/_page.svelte.js",
+    "name": "entries/pages/learn/_page.svelte",
+    "src": "src/routes/learn/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_book-open.js",
+      "_routing.js",
+      "_PageHeader.js",
+      "_Badge.js"
+    ]
+  },
+  "src/routes/learn/[domain]/+page.svelte": {
+    "file": "entries/pages/learn/_domain_/_page.svelte.js",
+    "name": "entries/pages/learn/_domain_/_page.svelte",
+    "src": "src/routes/learn/[domain]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_circle-check.js",
+      "_clock.js",
+      "_compass.js",
+      "_flask-conical.js",
+      "_folder-kanban.js",
+      "_shield-check.js",
+      "_sparkles.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_navigation.svelte.js",
+      "_progress.svelte.js",
+      "_character-registry.js",
+      "_Button.js",
+      "_Badge.js",
+      "_TrackHeroIllustration.js",
+      "_RobotGridMiniActivity.js",
+      "_MascotPip.js"
+    ]
+  },
+  "src/routes/learn/[domain]/+page.ts": {
+    "file": "entries/pages/learn/_domain_/_page.ts.js",
+    "name": "entries/pages/learn/_domain_/_page.ts",
+    "src": "src/routes/learn/[domain]/+page.ts",
+    "isEntry": true,
+    "imports": [
+      "_routing.js",
+      "_curriculum.js"
+    ]
+  },
+  "src/routes/learn/[domain]/[course]/[lesson]/+page.svelte": {
+    "file": "entries/pages/learn/_domain_/_course_/_lesson_/_page.svelte.js",
+    "name": "entries/pages/learn/_domain_/_course_/_lesson_/_page.svelte",
+    "src": "src/routes/learn/[domain]/[course]/[lesson]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_navigation.svelte.js",
+      "_curriculum.js",
+      "_ProgrammingLabWidget.js",
+      "_cn.js",
+      "_clock.js",
+      "_circle-check.js",
+      "_arrow-left.js",
+      "_arrow-right.js",
+      "_sparkles.js",
+      "_flask-conical.js",
+      "_Icon.js",
+      "_progress.svelte.js",
+      "_narration.svelte.js",
+      "_character-registry.js",
+      "_play.js",
+      "_forward-pass.js",
+      "_rotate-ccw.js",
+      "_Badge.js",
+      "_Button.js",
+      "_circle-x.js",
+      "_TrainingParameterDiffModal.js",
+      "_MascotPip.js",
+      "_DataLabWidget.js",
+      "_CyberLabWidget.js",
+      "_blocks.js",
+      "_NeuronInspectorPanel.js",
+      "_x.js",
+      "_database.js"
+    ]
+  },
+  "src/routes/learn/[domain]/[course]/[lesson]/+page.ts": {
+    "file": "entries/pages/learn/_domain_/_course_/_lesson_/_page.ts.js",
+    "name": "entries/pages/learn/_domain_/_course_/_lesson_/_page.ts",
+    "src": "src/routes/learn/[domain]/[course]/[lesson]/+page.ts",
+    "isEntry": true,
+    "imports": [
+      "_routing.js",
+      "_curriculum.js"
+    ]
+  },
+  "src/routes/playground/+page.svelte": {
+    "file": "entries/pages/playground/_page.svelte.js",
+    "name": "entries/pages/playground/_page.svelte",
+    "src": "src/routes/playground/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-right.js",
+      "_blocks.js",
+      "_code-xml.js",
+      "_database.js",
+      "_flask-conical.js",
+      "_network.js",
+      "_shield-check.js",
+      "_circle-check.js",
+      "_curriculum.js",
+      "_navigation.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js"
+    ]
+  },
+  "src/routes/playground/ai/neural-network-explorer/+page.svelte": {
+    "file": "entries/pages/playground/ai/neural-network-explorer/_page.svelte.js",
+    "name": "entries/pages/playground/ai/neural-network-explorer/_page.svelte",
+    "src": "src/routes/playground/ai/neural-network-explorer/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_NeuronInspectorPanel.js",
+      "_PageHeader.js",
+      "_forward-pass.js",
+      "_x.js",
+      "_Icon.js",
+      "_book-open.js",
+      "_trophy.js",
+      "_network.js",
+      "_Button.js",
+      "_Badge.js",
+      "_brain-circuit.js",
+      "_circle-check.js",
+      "_arrow-right.js",
+      "_rotate-ccw.js"
+    ]
+  },
+  "src/routes/playground/ai/training-lab/+page.svelte": {
+    "file": "entries/pages/playground/ai/training-lab/_page.svelte.js",
+    "name": "entries/pages/playground/ai/training-lab/_page.svelte",
+    "src": "src/routes/playground/ai/training-lab/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_Icon.js",
+      "_cpu.js",
+      "_PageHeader.js",
+      "_TrainingParameterDiffModal.js",
+      "_chart-column.js",
+      "_book-open.js",
+      "_sparkles.js",
+      "_trophy.js",
+      "_lightbulb.js",
+      "_x.js",
+      "_circle-check.js",
+      "_circle-x.js",
+      "_forward-pass.js"
+    ]
+  },
+  "src/routes/playground/ai/visual-ai-builder/+page.svelte": {
+    "file": "entries/pages/playground/ai/visual-ai-builder/_page.svelte.js",
+    "name": "entries/pages/playground/ai/visual-ai-builder/_page.svelte",
+    "src": "src/routes/playground/ai/visual-ai-builder/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_cn.js"
+    ]
+  },
+  "src/routes/playground/cybersecurity/+page.svelte": {
+    "file": "entries/pages/playground/cybersecurity/_page.svelte.js",
+    "name": "entries/pages/playground/cybersecurity/_page.svelte",
+    "src": "src/routes/playground/cybersecurity/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_shield-check.js",
+      "_book-open.js",
+      "_arrow-right.js",
+      "_navigation.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js",
+      "_CyberLabWidget.js"
+    ]
+  },
+  "src/routes/playground/data/+page.svelte": {
+    "file": "entries/pages/playground/data/_page.svelte.js",
+    "name": "entries/pages/playground/data/_page.svelte",
+    "src": "src/routes/playground/data/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_database.js",
+      "_book-open.js",
+      "_arrow-right.js",
+      "_navigation.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js",
+      "_DataLabWidget.js"
+    ]
+  },
+  "src/routes/playground/programming/+page.svelte": {
+    "file": "entries/pages/playground/programming/_page.svelte.js",
+    "name": "entries/pages/playground/programming/_page.svelte",
+    "src": "src/routes/playground/programming/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_code-xml.js",
+      "_book-open.js",
+      "_arrow-right.js",
+      "_navigation.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js",
+      "_ProgrammingLabWidget.js"
+    ]
+  },
+  "src/routes/projects/+page.svelte": {
+    "file": "entries/pages/projects/_page.svelte.js",
+    "name": "entries/pages/projects/_page.svelte",
+    "src": "src/routes/projects/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_folder-kanban.js",
+      "_clock.js",
+      "_circle-check.js",
+      "_arrow-right.js",
+      "_sparkles.js",
+      "_flask-conical.js",
+      "_curriculum.js",
+      "_routing.js",
+      "_navigation.svelte.js",
+      "_progress.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js"
+    ]
+  },
+  "src/routes/projects/[projectSlug]/+page.svelte": {
+    "file": "entries/pages/projects/_projectSlug_/_page.svelte.js",
+    "name": "entries/pages/projects/_projectSlug_/_page.svelte",
+    "src": "src/routes/projects/[projectSlug]/+page.svelte",
+    "isEntry": true,
+    "imports": [
+      "_server.js",
+      "_arrow-left.js",
+      "_arrow-right.js",
+      "_circle-check.js",
+      "_clock.js",
+      "_flask-conical.js",
+      "_sparkles.js",
+      "_navigation.svelte.js",
+      "_progress.svelte.js",
+      "_PageHeader.js",
+      "_Badge.js",
+      "_Button.js"
+    ]
+  },
+  "src/routes/projects/[projectSlug]/+page.ts": {
+    "file": "entries/pages/projects/_projectSlug_/_page.ts.js",
+    "name": "entries/pages/projects/_projectSlug_/_page.ts",
+    "src": "src/routes/projects/[projectSlug]/+page.ts",
+    "isEntry": true,
+    "imports": [
+      "_routing.js",
+      "_curriculum.js"
+    ]
+  }
+}

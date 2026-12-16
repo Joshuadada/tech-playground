@@ -1,0 +1,10 @@
+import * as universal from '../entries/pages/projects/_projectSlug_/_page.ts.js';
+
+export const index = 17;
+let component_cache;
+export const component = async () => component_cache ??= (await import('../entries/pages/projects/_projectSlug_/_page.svelte.js')).default;
+export { universal };
+export const universal_id = "src/routes/projects/[projectSlug]/+page.ts";
+export const imports = ["_app/immutable/nodes/17.Cymvzf-I.js","_app/immutable/chunks/BLXQ4ufn.js","_app/immutable/chunks/D9UsffsJ.js","_app/immutable/chunks/Bbkvzshl.js","_app/immutable/chunks/DZuz26Vu.js","_app/immutable/chunks/BX0Vpbns.js","_app/immutable/chunks/SuGREHb1.js","_app/immutable/chunks/DUKdyZyv.js","_app/immutable/chunks/B9J8Hdnq.js","_app/immutable/chunks/U_J4b5nm.js","_app/immutable/chunks/CCs6xeaG.js","_app/immutable/chunks/BiiLkSEo.js","_app/immutable/chunks/pGYp2MQY.js","_app/immutable/chunks/D4ym5LHw.js","_app/immutable/chunks/BwQ_biCi.js","_app/immutable/chunks/Jbv9p_Qj.js","_app/immutable/chunks/C3Bg2vso.js","_app/immutable/chunks/9YPnjQlU.js","_app/immutable/chunks/c1uAqGQM.js","_app/immutable/chunks/seu_mm_N.js"];
+export const stylesheets = [];
+export const fonts = [];

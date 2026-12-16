@@ -1,0 +1,27 @@
+{
+	"/": [],
+	"/api/health": [
+		"src/routes/api/health/+server.ts"
+	],
+	"/dashboard/passport": [],
+	"/dashboard/progress": [],
+	"/explore": [],
+	"/learn": [],
+	"/learn/[domain]": [
+		"src/routes/learn/[domain]/+page.ts"
+	],
+	"/learn/[domain]/[course]/[lesson]": [
+		"src/routes/learn/[domain]/[course]/[lesson]/+page.ts"
+	],
+	"/playground": [],
+	"/playground/ai/neural-network-explorer": [],
+	"/playground/ai/training-lab": [],
+	"/playground/ai/visual-ai-builder": [],
+	"/playground/cybersecurity": [],
+	"/playground/data": [],
+	"/playground/programming": [],
+	"/projects": [],
+	"/projects/[projectSlug]": [
+		"src/routes/projects/[projectSlug]/+page.ts"
+	]
+}

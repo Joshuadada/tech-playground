@@ -1,0 +1,16 @@
+import { l as spread_props } from "./server.js";
+import { t as Icon } from "./Icon.js";
+// node_modules/@lucide/svelte/dist/icons/zap.svelte
+var __iconData = {
+	"name": "zap",
+	"size": 24,
+	"node": [["path", { "d": "M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" }]]
+};
+__iconData.node;
+function Zap($$renderer, $$props) {
+	let { $$slots, $$events, ...props } = $$props;
+	Icon($$renderer, spread_props([props, { icon: __iconData }]));
+}
+export { Zap as t };
+
+//# sourceMappingURL=zap.js.map

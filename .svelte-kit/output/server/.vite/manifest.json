@@ -63,8 +63,7 @@
     "file": "chunks/LearnerAvatarSvg.js",
     "name": "LearnerAvatarSvg",
     "imports": [
-      "_server.js",
-      "_Icon.js"
+      "_server.js"
     ]
   },
   "_MascotPip.js": {
@@ -321,6 +320,15 @@
       "_Icon.js"
     ]
   },
+  "_house.js": {
+    "file": "chunks/house.js",
+    "name": "house",
+    "imports": [
+      "_server.js",
+      "_cn.js",
+      "_Icon.js"
+    ]
+  },
   "_internal.js": {
     "file": "chunks/internal.js",
     "name": "internal",
@@ -349,8 +357,8 @@
     "name": "narration.svelte",
     "imports": [
       "_server.js",
-      "_Icon.js",
-      "_progress.svelte.js"
+      "_storage.js",
+      "_Icon.js"
     ]
   },
   "_navigation.js": {
@@ -365,7 +373,8 @@
     "name": "navigation.svelte",
     "imports": [
       "_server.js",
-      "_routing.js"
+      "_routing.js",
+      "_storage.js"
     ]
   },
   "_network.js": {
@@ -388,7 +397,8 @@
     "file": "chunks/progress.svelte.js",
     "name": "progress.svelte",
     "imports": [
-      "_server.js"
+      "_server.js",
+      "_storage.js"
     ]
   },
   "_rotate-ccw.js": {
@@ -426,14 +436,6 @@
       "_Icon.js"
     ]
   },
-  "_state.js": {
-    "file": "chunks/state.js",
-    "name": "state",
-    "imports": [
-      "_server.js",
-      "_cn.js"
-    ]
-  },
   "_step-forward.js": {
     "file": "chunks/step-forward.js",
     "name": "step-forward",
@@ -441,6 +443,10 @@
       "_server.js",
       "_Icon.js"
     ]
+  },
+  "_storage.js": {
+    "file": "chunks/storage.js",
+    "name": "storage"
   },
   "_trophy.js": {
     "file": "chunks/trophy.js",
@@ -453,6 +459,14 @@
   "_x.js": {
     "file": "chunks/x.js",
     "name": "x",
+    "imports": [
+      "_server.js",
+      "_Icon.js"
+    ]
+  },
+  "_zap.js": {
+    "file": "chunks/zap.js",
+    "name": "zap",
     "imports": [
       "_server.js",
       "_Icon.js"
@@ -500,10 +514,9 @@
     "isEntry": true,
     "imports": [
       "_server.js",
-      "_state.js",
+      "_house.js",
       "_arrow-left.js",
       "_compass.js",
-      "_Icon.js",
       "_MascotPip.js",
       "_Button.js",
       "_navigation.svelte.js"
@@ -518,33 +531,31 @@
       "_server.js",
       "_cn.js",
       "_navigation.js",
-      "_state.js",
+      "_house.js",
+      "_navigation.svelte.js",
       "_Icon.js",
       "_rotate-ccw.js",
       "_compass.js",
-      "_navigation.svelte.js",
       "_progress.svelte.js",
       "_curriculum.js",
       "_Button.js",
+      "_routing.js",
       "_x.js",
-      "_book-open.js",
-      "_circle-check.js",
       "_flask-conical.js",
-      "_blocks.js",
-      "_network.js",
       "_folder-kanban.js",
       "_trophy.js",
+      "_chart-column.js",
+      "_LearnerAvatarSvg.js",
       "_code-xml.js",
-      "_database.js",
-      "_shield-check.js",
-      "_Badge.js",
       "_brain-circuit.js",
+      "_database.js",
+      "_circle-check.js",
       "_arrow-right.js",
       "_arrow-left.js",
       "_MascotPip.js"
     ],
     "css": [
-      "_app/immutable/assets/_layout.DmEKyEUX.css"
+      "_app/immutable/assets/_layout.B-riq6FQ.css"
     ]
   },
   "src/routes/+page.svelte": {
@@ -575,7 +586,8 @@
       "_TrackHeroIllustration.js",
       "_RobotGridMiniActivity.js",
       "_circle-check.js",
-      "_lightbulb.js"
+      "_lightbulb.js",
+      "_zap.js"
     ]
   },
   "src/routes/api/health/+server.ts": {
@@ -600,12 +612,13 @@
       "_folder-kanban.js",
       "_lightbulb.js",
       "_Icon.js",
-      "_LearnerAvatarSvg.js",
+      "_zap.js",
       "_arrow-right.js",
       "_progress.svelte.js",
       "_curriculum.js",
       "_routing.js",
       "_character-registry.js",
+      "_LearnerAvatarSvg.js",
       "_lock.js",
       "_sparkles.js",
       "_Badge.js",
@@ -631,7 +644,8 @@
       "_PageHeader.js",
       "_Badge.js",
       "_Button.js",
-      "_MascotPip.js"
+      "_MascotPip.js",
+      "_storage.js"
     ]
   },
   "src/routes/explore/+page.svelte": {
@@ -733,6 +747,7 @@
       "_flask-conical.js",
       "_Icon.js",
       "_progress.svelte.js",
+      "_storage.js",
       "_narration.svelte.js",
       "_character-registry.js",
       "_play.js",

@@ -5,13 +5,14 @@ import { t as Award } from "../../../../chunks/award.js";
 import { t as Lock } from "../../../../chunks/lock.js";
 import { t as Compass } from "../../../../chunks/compass.js";
 import { t as Arrow_right } from "../../../../chunks/arrow-right.js";
-import { n as safeStorage, r as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
+import { n as ACHIEVEMENT_DEFINITIONS, t as progressStore } from "../../../../chunks/progress.svelte.js";
 import "../../../../chunks/navigation.svelte.js";
 import { h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, m as ACTIVE_DOMAINS } from "../../../../chunks/curriculum.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";
 import { t as Badge } from "../../../../chunks/Badge.js";
 import { t as Button } from "../../../../chunks/Button.js";
 import { t as MascotPip } from "../../../../chunks/MascotPip.js";
+import { t as safeStorage } from "../../../../chunks/storage.js";
 // src/lib/features/progress/MyProgressView.svelte
 function MyProgressView($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
@@ -103,7 +104,7 @@ function MyProgressView($$renderer, $$props) {
 			Arrow_right($$renderer, { class: "h-3.5 w-3.5" });
 			$$renderer.push(`<!----></button></div>`);
 		}
-		$$renderer.push(`<!--]--></div></section> <section aria-labelledby="achievements-heading" class="space-y-3"><div><h2 id="achievements-heading" class="text-base font-bold text-slate-900">Learning Milestones (${escape_html(earnedIds().length)} / ${escape_html(ACHIEVEMENT_DEFINITIONS.length)})</h2> <p class="text-xs text-slate-500">Milestones unlock automatically when you complete real lessons, experiments, or guided
+		$$renderer.push(`<!--]--></div></section> <section id="achievements" aria-labelledby="achievements-heading" class="scroll-mt-20 space-y-3"><div><h2 id="achievements-heading" class="text-base font-bold text-slate-900">Learning Milestones (${escape_html(earnedIds().length)} / ${escape_html(ACHIEVEMENT_DEFINITIONS.length)})</h2> <p class="text-xs text-slate-500">Milestones unlock automatically when you complete real lessons, experiments, or guided
         projects.</p></div> <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"><!--[-->`);
 		const each_array_1 = ensure_array_like(ACHIEVEMENT_DEFINITIONS);
 		for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {

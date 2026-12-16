@@ -9,7 +9,7 @@ return {
 	app_path: "_app",
 	assets: new Set(["favicon.svg","icons.svg","images/characters/character-aida-portrait.jpg","images/characters/character-byte-portrait.jpg","images/characters/character-pixel-portrait.jpg","images/characters/character-shield-portrait.jpg","images/hero-academy-bg.jpg"]),
 	mime_types: {".svg":"image/svg+xml",".jpg":"image/jpeg"},
-	client: {start:"_app/immutable/entry/start.DVZL4gjd.js",app:"_app/immutable/entry/app.BuGbTul3.js",imports:["_app/immutable/entry/start.DVZL4gjd.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/DUTjbZNf.js","_app/immutable/chunks/BSZzscSB.js","_app/immutable/chunks/NIfJjPg1.js","_app/immutable/chunks/SuGREHb1.js","_app/immutable/chunks/Bbkvzshl.js","_app/immutable/chunks/CP050kd3.js","_app/immutable/chunks/DZuz26Vu.js","_app/immutable/entry/app.BuGbTul3.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+	client: {start:"_app/immutable/entry/start.DVZL4gjd.js",app:"_app/immutable/entry/app.hiOvd5nn.js",imports:["_app/immutable/entry/start.DVZL4gjd.js","_app/immutable/entry/payload.DSmR2FwN.js","_app/immutable/chunks/DUTjbZNf.js","_app/immutable/chunks/BSZzscSB.js","_app/immutable/chunks/NIfJjPg1.js","_app/immutable/chunks/SuGREHb1.js","_app/immutable/chunks/Bbkvzshl.js","_app/immutable/chunks/CP050kd3.js","_app/immutable/chunks/DZuz26Vu.js","_app/immutable/entry/app.hiOvd5nn.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 	
 	nodes: [
 		__memo(() => import('./nodes/0.js')),

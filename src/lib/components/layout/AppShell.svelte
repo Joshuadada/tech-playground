@@ -1,5 +1,7 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import { onMount, type Snippet } from 'svelte'
+  import { navigationStore } from '$lib/stores/navigation.svelte'
+  import { cn } from '$lib/utils/cn'
   import Header from './Header.svelte'
   import Sidebar from './Sidebar.svelte'
   import OnboardingModal from '../onboarding/OnboardingModal.svelte'
@@ -9,6 +11,11 @@
   }
 
   const { children }: Props = $props()
+  const isCollapsed = $derived(navigationStore.isSidebarCollapsed)
+
+  onMount(() => {
+    navigationStore.hydrateSidebarPreference()
+  })
 </script>
 
 <div
@@ -18,7 +25,12 @@
 
   <Sidebar />
 
-  <div class="flex min-w-0 flex-1 flex-col lg:pl-72">
+  <div
+    class={cn(
+      'flex min-w-0 flex-1 flex-col transition-[padding] duration-200 ease-out motion-reduce:transition-none',
+      isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-64'
+    )}
+  >
     <Header />
 
     <main class="flex-1 px-4 py-6 sm:px-8 sm:py-8" id="main-content" tabindex="-1">

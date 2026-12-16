@@ -7,7 +7,7 @@ import { t as Sparkles } from "../../../chunks/sparkles.js";
 import { t as Flask_conical } from "../../../chunks/flask-conical.js";
 import { h as GUIDED_PROJECTS, m as ACTIVE_DOMAINS, v as getDomainById } from "../../../chunks/curriculum.js";
 import { s as getProjectUrl } from "../../../chunks/routing.js";
-import { r as navigationStore } from "../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../chunks/navigation.svelte.js";
 import { t as progressStore } from "../../../chunks/progress.svelte.js";
 import { t as PageHeader } from "../../../chunks/PageHeader.js";
 import { t as Badge } from "../../../chunks/Badge.js";

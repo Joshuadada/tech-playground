@@ -233,7 +233,7 @@
   </section>
 
   <!-- Learning Milestones -->
-  <section aria-labelledby="achievements-heading" class="space-y-3">
+  <section id="achievements" aria-labelledby="achievements-heading" class="scroll-mt-20 space-y-3">
     <div>
       <h2 id="achievements-heading" class="text-base font-bold text-slate-900">
         Learning Milestones ({earnedIds.length} / {ACHIEVEMENT_DEFINITIONS.length})

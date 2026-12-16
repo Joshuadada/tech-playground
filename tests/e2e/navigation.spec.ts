@@ -59,25 +59,25 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await expect(page.getByText(/Score: 2 \/ 2/i)).toBeVisible()
 
     // 4. Explore Domains view
-    await page.getByRole('button', { name: /^Explore$/i }).first().click()
+    await page.getByRole('link', { name: /Explore Worlds/i }).first().click()
     await expect(page.getByRole('heading', { name: 'Explore Learning Domains' })).toBeVisible()
     await page.screenshot({ path: 'docs/screenshots/tech-playground/02-explore.png', fullPage: true })
 
     // 4b. Programming Playground
-    await page.getByRole('button', { name: /Programming Lab/i }).first().click()
+    await page.getByRole('link', { name: /Programming Lab/i }).first().click()
     await expect(page.getByRole('heading', { name: 'Programming Playground' })).toBeVisible()
     await page.getByRole('button', { name: /Run All/i }).click()
     await page.screenshot({ path: 'docs/screenshots/tech-playground/03-programming-lab.png', fullPage: true })
 
     // 5. Data & SQL Playground
-    await page.getByRole('button', { name: /Data & SQL Lab/i }).first().click()
+    await page.getByRole('link', { name: /Data & SQL Lab/i }).first().click()
     await expect(page.getByRole('heading', { name: 'Data & SQL Playground' })).toBeVisible()
     await page.getByRole('button', { name: /Top 3 Sunniest/i }).click()
     await expect(page.getByText(/Returned 3 rows/i)).toBeVisible()
     await page.screenshot({ path: 'docs/screenshots/tech-playground/04-data-sql-lab.png', fullPage: true })
 
     // 6. Cybersecurity Lab
-    await page.getByRole('button', { name: /Cyber Safety Lab/i }).first().click()
+    await page.getByRole('link', { name: /Cyber Safety Lab/i }).first().click()
     await expect(
       page.getByRole('heading', { name: 'Cybersecurity & Digital Safety Lab' })
     ).toBeVisible()
@@ -87,17 +87,17 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await page.screenshot({ path: 'docs/screenshots/tech-playground/05-cyber-lab.png', fullPage: true })
 
     // 7. Preserved Visual AI Builder
-    await page.getByRole('button', { name: /Visual AI Builder/i }).first().click()
+    await page.getByRole('link', { name: /Visual AI Builder/i }).first().click()
     await expect(
       page.getByRole('heading', { name: 'Visual AI Builder', exact: true })
     ).toBeVisible()
 
     // 8. Projects Hub & Progress
-    await page.getByRole('button', { name: /^Projects$/i }).first().click()
+    await page.getByRole('link', { name: /My Projects/i }).first().click()
     await expect(page.getByRole('heading', { name: 'Guided Practical Projects' })).toBeVisible()
     await page.screenshot({ path: 'docs/screenshots/tech-playground/06-projects.png', fullPage: true })
 
-    await page.getByRole('button', { name: /My Progress/i }).first().click()
+    await page.getByRole('link', { name: /My Progress/i }).first().click()
     await expect(page).toHaveURL(/\/dashboard\/progress/)
     await expect(page.getByRole('heading', { name: 'My Progress' })).toBeVisible()
     await expect(page.getByText(/1 of 18 guided lessons completed/i)).toBeVisible()
@@ -229,5 +229,61 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     })
 
     expect(consoleErrors).toHaveLength(0)
+  })
+
+  test('verifies dark futuristic collapsible sidebar, Laboratories accordion, persistence, and mobile drawer', async ({
+    page,
+  }) => {
+    const sidebar = page.locator('aside[aria-label="Main"]')
+    await expect(sidebar).toBeVisible()
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'false')
+
+    // Verify 4 groups and active Home link
+    await expect(sidebar.getByRole('link', { name: /^Home$/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+    await expect(sidebar.getByRole('link', { name: /Explore Worlds/i })).toBeVisible()
+    await expect(sidebar.getByRole('link', { name: /My Adventures/i })).toBeVisible()
+    await expect(sidebar.getByRole('button', { name: /Laboratories/i })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    )
+    await expect(sidebar.getByRole('link', { name: /My Avatar/i })).toBeVisible()
+    await expect(sidebar.getByRole('link', { name: /Achievements/i })).toBeVisible()
+
+    // Collapse Laboratories accordion and re-open
+    await sidebar.getByRole('button', { name: /Laboratories/i }).click()
+    await expect(sidebar.getByRole('button', { name: /Laboratories/i })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    )
+    await sidebar.getByRole('button', { name: /Laboratories/i }).click()
+    await expect(sidebar.getByRole('link', { name: /All Playgrounds/i })).toBeVisible()
+
+    // Collapse desktop sidebar & verify persistence across reload
+    await sidebar.getByRole('button', { name: /Collapse navigation sidebar/i }).click()
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/08-sidebar-collapsed.png',
+      fullPage: false,
+    })
+
+    await page.reload()
+    await page.waitForSelector('html[data-hydrated="true"]')
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
+
+    // Expand back to full state
+    await sidebar.getByRole('button', { name: /Expand navigation sidebar/i }).click()
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'false')
+
+    // Mobile drawer test at mobile viewport
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(sidebar).toBeHidden()
+    await page.getByRole('button', { name: /Open navigation menu/i }).click()
+    const drawer = page.getByRole('dialog', { name: 'Mobile navigation' })
+    await expect(drawer).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(drawer).toBeHidden()
   })
 })

@@ -13,7 +13,7 @@ import { t as Flask_conical } from "../../../chunks/flask-conical.js";
 import { t as Compass } from "../../../chunks/compass.js";
 import { g as PLANNED_DOMAINS, i as getAllDomainLessonIds, m as ACTIVE_DOMAINS } from "../../../chunks/curriculum.js";
 import { r as getDomainUrl } from "../../../chunks/routing.js";
-import { r as navigationStore } from "../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../chunks/navigation.svelte.js";
 import { t as progressStore } from "../../../chunks/progress.svelte.js";
 import { t as PageHeader } from "../../../chunks/PageHeader.js";
 import { t as Badge } from "../../../chunks/Badge.js";

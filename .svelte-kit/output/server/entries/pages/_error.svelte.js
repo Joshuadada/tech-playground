@@ -1,23 +1,10 @@
-import { l as spread_props, s as head, y as escape_html } from "../../chunks/server.js";
-import { t as page } from "../../chunks/state.js";
+import { s as head, y as escape_html } from "../../chunks/server.js";
+import { n as page, t as House } from "../../chunks/house.js";
 import { t as Arrow_left } from "../../chunks/arrow-left.js";
 import { t as Compass } from "../../chunks/compass.js";
-import { t as Icon } from "../../chunks/Icon.js";
 import { t as MascotPip } from "../../chunks/MascotPip.js";
 import { t as Button } from "../../chunks/Button.js";
-import { r as navigationStore } from "../../chunks/navigation.svelte.js";
-// node_modules/@lucide/svelte/dist/icons/house.svelte
-var __iconData = {
-	"name": "house",
-	"size": 24,
-	"node": [["path", { "d": "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" }], ["path", { "d": "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" }]],
-	"aliases": ["home"]
-};
-__iconData.node;
-function House($$renderer, $$props) {
-	let { $$slots, $$events, ...props } = $$props;
-	Icon($$renderer, spread_props([props, { icon: __iconData }]));
-}
+import { t as navigationStore } from "../../chunks/navigation.svelte.js";
 // src/routes/+error.svelte
 function _error($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {

@@ -1,6 +1,6 @@
 import { l as spread_props, p as snapshot } from "./server.js";
+import { t as safeStorage } from "./storage.js";
 import { t as Icon } from "./Icon.js";
-import { n as safeStorage } from "./progress.svelte.js";
 // node_modules/@lucide/svelte/dist/icons/square.svelte
 var __iconData = {
 	"name": "square",

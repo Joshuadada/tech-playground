@@ -5,14 +5,14 @@ import { t as Compass } from "../../chunks/compass.js";
 import { t as Folder_kanban } from "../../chunks/folder-kanban.js";
 import { a as getDomainLessonById, h as GUIDED_PROJECTS, i as getAllDomainLessonIds, l as getTotalCurriculumLessonCount, r as PROGRAMMING_LESSONS, u as GUIDED_MODULES } from "../../chunks/curriculum.js";
 import { a as getLessonUrl, s as getProjectUrl, t as getActiveDomainSummaries } from "../../chunks/routing.js";
-import { o as DAILY_DISCOVERIES, r as ACHIEVEMENT_DEFINITIONS, s as computeLevelProgress, t as progressStore } from "../../chunks/progress.svelte.js";
-import { r as navigationStore } from "../../chunks/navigation.svelte.js";
+import { a as DAILY_DISCOVERIES, n as ACHIEVEMENT_DEFINITIONS, o as computeLevelProgress, t as progressStore } from "../../chunks/progress.svelte.js";
+import { t as navigationStore } from "../../chunks/navigation.svelte.js";
 import { t as Button } from "../../chunks/Button.js";
 import { t as Play } from "../../chunks/play.js";
 import { n as narrationService, r as Square } from "../../chunks/narration.svelte.js";
 import { t as Sparkles } from "../../chunks/sparkles.js";
 import { t as MascotPip } from "../../chunks/MascotPip.js";
-import { n as Zap, t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
+import { t as LearnerAvatarSvg } from "../../chunks/LearnerAvatarSvg.js";
 import { n as getGuideByDomain } from "../../chunks/character-registry.js";
 import { t as Badge } from "../../chunks/Badge.js";
 import { t as Globe } from "../../chunks/globe.js";
@@ -21,6 +21,7 @@ import { t as TrackHeroIllustration } from "../../chunks/TrackHeroIllustration.j
 import { t as RobotGridMiniActivity } from "../../chunks/RobotGridMiniActivity.js";
 import { t as Circle_check } from "../../chunks/circle-check.js";
 import { t as Lightbulb } from "../../chunks/lightbulb.js";
+import { t as Zap } from "../../chunks/zap.js";
 // src/lib/features/dashboard/HomepageHero.svelte
 function HomepageHero($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {

@@ -2,18 +2,8 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Neural Network Training E2E Journey (Guided Module 3)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/learn/artificial-intelligence/machine-learning-foundations/how-networks-learn')
     await page.waitForSelector('html[data-hydrated="true"]')
-    // Open Module 3 Try It tab containing the live backpropagation & gradient descent lab
-    await page
-      .getByRole('button', { name: /^Learn/i })
-      .first()
-      .click()
-    await page.getByRole('button', { name: 'AI & ML', exact: true }).first().click()
-    await page
-      .getByRole('button', { name: /How Networks Learn/i })
-      .first()
-      .click()
     await page.getByRole('tab', { name: /2\. Try It/i }).click()
     await expect(page.getByRole('heading', { name: /How a Network Learns/i })).toBeVisible()
   })

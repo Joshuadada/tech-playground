@@ -2,18 +2,8 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Dataset Explorer E2E Journey (Guided Module 2)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/learn/artificial-intelligence/machine-learning-foundations/data-and-splitting')
     await page.waitForSelector('html[data-hydrated="true"]')
-    // Open Module 2 Try It tab containing the interactive dataset explorer
-    await page
-      .getByRole('button', { name: /^Learn/i })
-      .first()
-      .click()
-    await page.getByRole('button', { name: 'AI & ML', exact: true }).first().click()
-    await page
-      .getByRole('button', { name: /Data & Splitting/i })
-      .first()
-      .click()
     await page.getByRole('tab', { name: /2\. Try It/i }).click()
     await expect(page.getByRole('heading', { name: /Data, Patterns & Splitting/i })).toBeVisible()
   })

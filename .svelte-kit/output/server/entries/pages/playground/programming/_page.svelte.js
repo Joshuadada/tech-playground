@@ -2,7 +2,7 @@ import { i as derived, s as head } from "../../../../chunks/server.js";
 import { t as Code_xml } from "../../../../chunks/code-xml.js";
 import { t as Book_open } from "../../../../chunks/book-open.js";
 import { t as Arrow_right } from "../../../../chunks/arrow-right.js";
-import { r as navigationStore } from "../../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../../chunks/navigation.svelte.js";
 import { t as PageHeader } from "../../../../chunks/PageHeader.js";
 import { t as Badge } from "../../../../chunks/Badge.js";
 import { t as Button } from "../../../../chunks/Button.js";

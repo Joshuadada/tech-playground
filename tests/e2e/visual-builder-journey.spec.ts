@@ -6,7 +6,7 @@ test.describe('Visual AI Builder E2E Learning Journey (Milestone 4)', () => {
     await page.waitForSelector('html[data-hydrated="true"]')
     // Navigate to Visual AI Builder
     await page
-      .getByRole('button', { name: /Visual AI Builder/i })
+      .getByRole('link', { name: /Visual AI Builder/i })
       .first()
       .click()
     await expect(

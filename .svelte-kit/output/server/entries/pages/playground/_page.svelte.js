@@ -8,7 +8,7 @@ import { t as Network } from "../../../chunks/network.js";
 import { t as Shield_check } from "../../../chunks/shield-check.js";
 import { t as Circle_check } from "../../../chunks/circle-check.js";
 import { _ as PLAYGROUND_LABS, v as getDomainById } from "../../../chunks/curriculum.js";
-import { r as navigationStore } from "../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../chunks/navigation.svelte.js";
 import { t as PageHeader } from "../../../chunks/PageHeader.js";
 import { t as Badge } from "../../../chunks/Badge.js";
 import { t as Button } from "../../../chunks/Button.js";

@@ -1,5 +1,5 @@
 import { h as clsx, i as derived, l as spread_props, m as attr, n as attr_style, o as ensure_array_like, s as head, t as attr_class, u as stringify, y as escape_html } from "../../../../../../chunks/server.js";
-import { r as navigationStore } from "../../../../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../../../../chunks/navigation.svelte.js";
 import { a as getDomainLessonById, c as getPreviousDomainLesson, d as getGuidedModuleById, f as getNextGuidedModule, m as ACTIVE_DOMAINS, n as DATA_LESSONS, o as getDomainLessons, p as getPreviousGuidedModule, r as PROGRAMMING_LESSONS, s as getNextDomainLesson, t as CYBER_LESSONS, u as GUIDED_MODULES, v as getDomainById } from "../../../../../../chunks/curriculum.js";
 import { n as getPresetForLesson, r as Sliders_horizontal, t as ProgrammingLabWidget } from "../../../../../../chunks/ProgrammingLabWidget.js";
 import { n as onDestroy } from "../../../../../../chunks/cn.js";
@@ -10,7 +10,8 @@ import { t as Arrow_right } from "../../../../../../chunks/arrow-right.js";
 import { t as Sparkles } from "../../../../../../chunks/sparkles.js";
 import { t as Flask_conical } from "../../../../../../chunks/flask-conical.js";
 import { t as Icon } from "../../../../../../chunks/Icon.js";
-import { n as safeStorage, t as progressStore } from "../../../../../../chunks/progress.svelte.js";
+import { t as progressStore } from "../../../../../../chunks/progress.svelte.js";
+import { t as safeStorage } from "../../../../../../chunks/storage.js";
 import { n as narrationService, r as Square, t as getVoiceProfileForDomain } from "../../../../../../chunks/narration.svelte.js";
 import { n as getGuideByDomain } from "../../../../../../chunks/character-registry.js";
 import { t as Play } from "../../../../../../chunks/play.js";

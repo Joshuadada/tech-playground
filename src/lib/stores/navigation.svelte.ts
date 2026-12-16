@@ -5,6 +5,9 @@ import {
   getSectionUrl,
   resolveRouteFromPathname,
 } from '../platform/routing'
+import { safeStorage } from '../utils/storage'
+
+const SIDEBAR_COLLAPSED_KEY = 'tech_playground_sidebar_collapsed'
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   {
@@ -134,6 +137,7 @@ class NavigationStore {
   activeModuleId = $state<GuidedModuleId>('module-0-intro-ai')
   activeLessonId = $state<string>('prog-1-algorithms')
   isSidebarOpenMobile = $state<boolean>(false)
+  isSidebarCollapsed = $state<boolean>(false)
   isGuidedLearningOpen = $state<boolean>(false)
   isPlaygroundOpen = $state<boolean>(true)
   isSandboxToolsOpen = $state<boolean>(false)
@@ -276,6 +280,24 @@ class NavigationStore {
 
   closeMobileSidebar(): void {
     this.isSidebarOpenMobile = false
+  }
+
+  hydrateSidebarPreference(): void {
+    const saved = safeStorage.get<boolean>({
+      key: SIDEBAR_COLLAPSED_KEY,
+      version: 1,
+      fallback: false,
+    })
+    this.isSidebarCollapsed = Boolean(saved)
+  }
+
+  setSidebarCollapsed(collapsed: boolean): void {
+    this.isSidebarCollapsed = collapsed
+    safeStorage.set(SIDEBAR_COLLAPSED_KEY, collapsed, 1)
+  }
+
+  toggleSidebarCollapsed(): void {
+    this.setSidebarCollapsed(!this.isSidebarCollapsed)
   }
 
   getActiveItem(): NavigationItem {

@@ -9,7 +9,7 @@ import { t as Shield_check } from "../../../../chunks/shield-check.js";
 import { t as Sparkles } from "../../../../chunks/sparkles.js";
 import { h as GUIDED_PROJECTS } from "../../../../chunks/curriculum.js";
 import { s as getProjectUrl } from "../../../../chunks/routing.js";
-import { r as navigationStore } from "../../../../chunks/navigation.svelte.js";
+import { t as navigationStore } from "../../../../chunks/navigation.svelte.js";
 import { t as progressStore } from "../../../../chunks/progress.svelte.js";
 import { n as getGuideByDomain } from "../../../../chunks/character-registry.js";
 import { t as Button } from "../../../../chunks/Button.js";

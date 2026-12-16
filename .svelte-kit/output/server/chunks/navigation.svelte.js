@@ -1,6 +1,8 @@
 import "./server.js";
 import { a as getLessonUrl, c as getSectionUrl, l as resolveRouteFromPathname } from "./routing.js";
+import { t as safeStorage } from "./storage.js";
 // src/lib/stores/navigation.svelte.ts
+var SIDEBAR_COLLAPSED_KEY = "tech_playground_sidebar_collapsed";
 var NAVIGATION_ITEMS = [
 	{
 		id: "dashboard",
@@ -123,6 +125,7 @@ var NavigationStore = class {
 	activeModuleId = "module-0-intro-ai";
 	activeLessonId = "prog-1-algorithms";
 	isSidebarOpenMobile = false;
+	isSidebarCollapsed = false;
 	isGuidedLearningOpen = false;
 	isPlaygroundOpen = true;
 	isSandboxToolsOpen = false;
@@ -223,11 +226,26 @@ var NavigationStore = class {
 	closeMobileSidebar() {
 		this.isSidebarOpenMobile = false;
 	}
+	hydrateSidebarPreference() {
+		const saved = safeStorage.get({
+			key: SIDEBAR_COLLAPSED_KEY,
+			version: 1,
+			fallback: false
+		});
+		this.isSidebarCollapsed = Boolean(saved);
+	}
+	setSidebarCollapsed(collapsed) {
+		this.isSidebarCollapsed = collapsed;
+		safeStorage.set(SIDEBAR_COLLAPSED_KEY, collapsed, 1);
+	}
+	toggleSidebarCollapsed() {
+		this.setSidebarCollapsed(!this.isSidebarCollapsed);
+	}
 	getActiveItem() {
 		return NAVIGATION_ITEMS.find((nav) => nav.id === this.currentSection) ?? NAVIGATION_ITEMS[0];
 	}
 };
 var navigationStore = new NavigationStore();
-export { PLAYGROUND_TOOL_IDS as n, navigationStore as r, NAVIGATION_ITEMS as t };
+export { navigationStore as t };
 
 //# sourceMappingURL=navigation.svelte.js.map

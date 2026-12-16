@@ -2,18 +2,8 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Neural Network Explorer E2E Experience (Guided Modules 1 & 4)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/learn/artificial-intelligence/machine-learning-foundations/how-neurons-think')
     await page.waitForSelector('html[data-hydrated="true"]')
-    // Open Module 1 Try It tab containing the interactive single-neuron simulator
-    await page
-      .getByRole('button', { name: /^Learn/i })
-      .first()
-      .click()
-    await page.getByRole('button', { name: 'AI & ML', exact: true }).first().click()
-    await page
-      .getByRole('button', { name: /How Neurons Think/i })
-      .first()
-      .click()
     await page.getByRole('tab', { name: /2\. Try It/i }).click()
     await expect(page.getByRole('heading', { name: /How Artificial Neurons Think/i })).toBeVisible()
   })
@@ -37,10 +27,8 @@ test.describe('Neural Network Explorer E2E Experience (Guided Modules 1 & 4)', (
   })
 
   test('explores multi-layer hidden activations in Module 4', async ({ page }) => {
-    await page
-      .getByRole('button', { name: /Multi-Layer Networks/i })
-      .first()
-      .click()
+    await page.goto('/learn/artificial-intelligence/machine-learning-foundations/multi-layer-networks')
+    await page.waitForSelector('html[data-hydrated="true"]')
     await page.getByRole('tab', { name: /2\. Try It/i }).click()
 
     await expect(

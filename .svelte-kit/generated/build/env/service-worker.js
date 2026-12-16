@@ -1,7 +1,7 @@
-globalThis.__sveltekit_1p281e8 = {
+globalThis.__sveltekit_1a50lb3 = {
 	base: location.pathname.split('/').slice(0, -1).join('/'),
 	env: {
 		// empty
 	},
-	version: "1797445230584"
+	version: "1797445973587"
 };

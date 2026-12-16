@@ -218,55 +218,66 @@ class AudioManager {
 
     switch (effect) {
       case 'click':
-        this.playTone(ctx, 560, 0, 0.055, level * 0.5, 'triangle', 640)
+        // Playful retro jump-pop pitch sweep
+        this.playTone(ctx, 380, 0, 0.065, level * 0.45, 'square', 680, 1800)
         break
       case 'transition':
-        this.playTone(ctx, 392, 0, 0.09, level * 0.58, 'sine', 523.25)
+        // Bouncy retro pipe/portal swoosh
+        this.playTone(ctx, 440, 0, 0.08, level * 0.5, 'triangle', 659.25, 1600)
         break
       case 'hint':
-        this.playTone(ctx, 440, 0, 0.1, level * 0.68, 'sine')
-        this.playTone(ctx, 587.33, 0.08, 0.14, level * 0.72, 'sine')
+        // Friendly retro question-block chime
+        this.playTone(ctx, 523.25, 0, 0.08, level * 0.6, 'square', undefined, 1600)
+        this.playTone(ctx, 783.99, 0.07, 0.14, level * 0.65, 'triangle')
         break
       case 'run':
-        this.playTone(ctx, 330, 0, 0.07, level * 0.58, 'triangle')
-        this.playTone(ctx, 440, 0.06, 0.09, level * 0.64, 'triangle')
+        // Crisp arcade start-engine blip
+        this.playTone(ctx, 392, 0, 0.06, level * 0.52, 'square', undefined, 1500)
+        this.playTone(ctx, 523.25, 0.055, 0.09, level * 0.58, 'square', undefined, 1600)
         break
       case 'correct':
-        this.playTone(ctx, 523.25, 0, 0.1, level * 0.78, 'sine')
-        this.playTone(ctx, 659.25, 0.08, 0.16, level * 0.84, 'sine')
+        // Joyful retro power-up 3-note arpeggio
+        this.playTone(ctx, 523.25, 0, 0.07, level * 0.65, 'square', undefined, 1700)
+        this.playTone(ctx, 659.25, 0.065, 0.07, level * 0.68, 'square', undefined, 1700)
+        this.playTone(ctx, 783.99, 0.13, 0.15, level * 0.72, 'triangle')
         break
       case 'incorrect':
-        this.playTone(ctx, 311.13, 0, 0.12, level * 0.52, 'sine', 277.18)
+        // Soft retro bump (warm and encouraging, never harsh)
+        this.playTone(ctx, 280, 0, 0.11, level * 0.5, 'triangle', 210, 900)
         break
       case 'xp':
-        this.playTone(ctx, 587.33, 0, 0.08, level * 0.72, 'triangle')
-        this.playTone(ctx, 783.99, 0.07, 0.12, level * 0.78, 'triangle')
-        this.playTone(ctx, 1046.5, 0.14, 0.18, level * 0.84, 'sine')
+        // Crisp coin-style double-ping chime (original B5 -> E6 arcade sparkle)
+        this.playTone(ctx, 987.77, 0, 0.075, level * 0.62, 'square', undefined, 2200)
+        this.playTone(ctx, 1318.51, 0.07, 0.22, level * 0.68, 'square', undefined, 2200)
         break
       case 'pip_hello':
       case 'character_react':
-        this.playTone(ctx, 659.25, 0, 0.07, level * 0.62, 'sine', 783.99)
-        this.playTone(ctx, 880, 0.07, 0.12, level * 0.68, 'sine')
+        this.playTone(ctx, 659.25, 0, 0.065, level * 0.55, 'triangle', 880)
+        this.playTone(ctx, 1046.5, 0.065, 0.12, level * 0.6, 'sine')
         break
       case 'territory_unlock':
       case 'bridge_complete':
-        this.playTone(ctx, 392.0, 0, 0.12, level * 0.75, 'sine')
-        this.playTone(ctx, 523.25, 0.1, 0.12, level * 0.8, 'triangle')
-        this.playTone(ctx, 659.25, 0.2, 0.2, level * 0.85, 'sine')
+        this.playTone(ctx, 523.25, 0, 0.08, level * 0.62, 'square', undefined, 1700)
+        this.playTone(ctx, 659.25, 0.075, 0.08, level * 0.66, 'square', undefined, 1700)
+        this.playTone(ctx, 783.99, 0.15, 0.08, level * 0.7, 'square', undefined, 1800)
+        this.playTone(ctx, 1046.5, 0.225, 0.22, level * 0.76, 'triangle')
         break
       case 'build_complete':
       case 'mission_complete':
-        this.playTone(ctx, 440, 0, 0.09, level * 0.75, 'triangle')
-        this.playTone(ctx, 554.37, 0.08, 0.1, level * 0.8, 'triangle')
-        this.playTone(ctx, 659.25, 0.16, 0.12, level * 0.85, 'triangle')
-        this.playTone(ctx, 880, 0.24, 0.24, level * 0.9, 'sine')
+        this.playTone(ctx, 523.25, 0, 0.08, level * 0.65, 'square', undefined, 1800)
+        this.playTone(ctx, 659.25, 0.075, 0.08, level * 0.68, 'square', undefined, 1800)
+        this.playTone(ctx, 783.99, 0.15, 0.08, level * 0.72, 'square', undefined, 1800)
+        this.playTone(ctx, 1046.5, 0.23, 0.26, level * 0.8, 'triangle')
         break
       case 'celebrate':
       case 'level_up':
-        this.playTone(ctx, 523.25, 0, 0.11, level * 0.82, 'triangle')
-        this.playTone(ctx, 659.25, 0.09, 0.11, level * 0.85, 'triangle')
-        this.playTone(ctx, 783.99, 0.18, 0.14, level * 0.9, 'triangle')
-        this.playTone(ctx, 1046.5, 0.28, 0.28, level, 'sine')
+        // Triumphant retro-arcade stage-clear fanfare (original ascending motif)
+        this.playTone(ctx, 523.25, 0, 0.08, level * 0.68, 'square', undefined, 1900)
+        this.playTone(ctx, 659.25, 0.08, 0.08, level * 0.7, 'square', undefined, 1900)
+        this.playTone(ctx, 783.99, 0.16, 0.08, level * 0.74, 'square', undefined, 1900)
+        this.playTone(ctx, 1046.5, 0.24, 0.12, level * 0.78, 'square', undefined, 2000)
+        this.playTone(ctx, 783.99, 0.36, 0.08, level * 0.72, 'square', undefined, 1900)
+        this.playTone(ctx, 1046.5, 0.44, 0.32, level * 0.85, 'triangle')
         break
     }
   }

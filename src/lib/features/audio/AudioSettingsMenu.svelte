@@ -13,11 +13,11 @@
 
   const musicThemes: Array<{ id: GameMusicTheme; label: string }> = [
     { id: 'nexus', label: 'Nexus' },
+    { id: 'arcade-quest', label: 'Pixel Quest' },
     { id: 'programming', label: 'Code' },
     { id: 'ai-lab', label: 'AI Lab' },
     { id: 'data-observatory', label: 'Data' },
     { id: 'cyber-command', label: 'Cyber' },
-    { id: 'challenge', label: 'Arena' },
   ]
 
   const intensities: Array<{ id: MusicIntensity; label: string }> = [
@@ -252,13 +252,22 @@
       </div>
 
       <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
-        <button
-          type="button"
-          onclick={() => audioManager.playSfx('xp')}
-          class="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition-colors hover:bg-blue-100"
-        >
-          Test Chime
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick={() => audioManager.playSfx('xp')}
+            class="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700 transition-colors hover:bg-blue-100"
+          >
+            Test Coin
+          </button>
+          <button
+            type="button"
+            onclick={() => audioManager.playSfx('celebrate')}
+            class="rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 transition-colors hover:bg-amber-100"
+          >
+            Fanfare
+          </button>
+        </div>
 
         <button
           type="button"

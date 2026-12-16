@@ -137,7 +137,7 @@ class NavigationStore {
   activeModuleId = $state<GuidedModuleId>('module-0-intro-ai')
   activeLessonId = $state<string>('prog-1-algorithms')
   isSidebarOpenMobile = $state<boolean>(false)
-  isSidebarCollapsed = $state<boolean>(false)
+  isSidebarCollapsed = $state<boolean>(true)
   isGuidedLearningOpen = $state<boolean>(false)
   isPlaygroundOpen = $state<boolean>(true)
   isSandboxToolsOpen = $state<boolean>(false)
@@ -286,7 +286,7 @@ class NavigationStore {
     const saved = safeStorage.get<boolean>({
       key: SIDEBAR_COLLAPSED_KEY,
       version: 1,
-      fallback: false,
+      fallback: true,
     })
     this.isSidebarCollapsed = Boolean(saved)
   }

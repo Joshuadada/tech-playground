@@ -67,7 +67,8 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await celebrationBanner.getByRole('button', { name: /Keep Exploring/i }).click()
     await expect(celebrationBanner).toBeHidden()
 
-    // 4. Explore Domains view
+    // 4. Expand sidebar (collapsed by default) and navigate across Explore, Labs, Projects, Progress
+    await page.getByRole('button', { name: /Expand navigation sidebar/i }).click()
     await page.getByRole('link', { name: /Explore Worlds/i }).first().click()
     await expect(page.getByRole('heading', { name: 'Explore Learning Domains' })).toBeVisible()
     await page.screenshot({ path: 'docs/screenshots/tech-playground/02-explore.png', fullPage: true })
@@ -261,6 +262,15 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
   }) => {
     const sidebar = page.locator('aside[aria-label="Main"]')
     await expect(sidebar).toBeVisible()
+    // Sidebar is collapsed by default
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
+    await page.screenshot({
+      path: 'docs/screenshots/ux-adventure/08-sidebar-collapsed.png',
+      fullPage: false,
+    })
+
+    // Expand desktop sidebar & verify persistence across reload
+    await sidebar.getByRole('button', { name: /Expand navigation sidebar/i }).click()
     await expect(sidebar).toHaveAttribute('data-collapsed', 'false')
 
     // Verify 4 groups and active Home link
@@ -286,21 +296,13 @@ test.describe('Tech Playground Multi-Domain E2E Learner Journey', () => {
     await sidebar.getByRole('button', { name: /Laboratories/i }).click()
     await expect(sidebar.getByRole('link', { name: /All Playgrounds/i })).toBeVisible()
 
-    // Collapse desktop sidebar & verify persistence across reload
-    await sidebar.getByRole('button', { name: /Collapse navigation sidebar/i }).click()
-    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
-    await page.screenshot({
-      path: 'docs/screenshots/ux-adventure/08-sidebar-collapsed.png',
-      fullPage: false,
-    })
-
     await page.reload()
     await page.waitForSelector('html[data-hydrated="true"]')
-    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
-
-    // Expand back to full state
-    await sidebar.getByRole('button', { name: /Expand navigation sidebar/i }).click()
     await expect(sidebar).toHaveAttribute('data-collapsed', 'false')
+
+    // Collapse back to default compact state
+    await sidebar.getByRole('button', { name: /Collapse navigation sidebar/i }).click()
+    await expect(sidebar).toHaveAttribute('data-collapsed', 'true')
 
     // Voice mute feedback check on Pip hero controls
     await page.getByRole('button', { name: /Mute voice narration/i }).click()

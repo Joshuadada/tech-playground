@@ -5,6 +5,7 @@ All background music themes and sound effects currently shipped in Tech Playgrou
 
 ### Included Original Works
 - **The Nexus Theme (`nexus`)** - Central Tech Playground sci-fi anime adventure motif.
+- **Pixel Quest (`arcade-quest`)** - Original bouncy retro-arcade platformer groove (inspired by classic 8-bit/16-bit adventures without copying any copyrighted Nintendo/Super Mario melodies or assets).
 - **Adventure Pathways (`adventure-map`)** - Calm world-map exploration theme.
 - **Programming Workshop (`programming`)** - Playful electronic logic groove.
 - **AI Neural Laboratory (`ai-lab`)** - Atmospheric Lydian sci-fi synth pulse.

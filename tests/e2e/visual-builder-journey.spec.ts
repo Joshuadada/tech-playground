@@ -4,7 +4,8 @@ test.describe('Visual AI Builder E2E Learning Journey (Milestone 4)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
     await page.waitForSelector('html[data-hydrated="true"]')
-    // Navigate to Visual AI Builder
+    // Expand sidebar (collapsed by default) and navigate to Visual AI Builder
+    await page.getByRole('button', { name: /Expand navigation sidebar/i }).click()
     await page
       .getByRole('link', { name: /Visual AI Builder/i })
       .first()

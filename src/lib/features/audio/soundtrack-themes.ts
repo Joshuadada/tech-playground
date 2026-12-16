@@ -1,5 +1,6 @@
 export type GameMusicTheme =
   | 'nexus'
+  | 'arcade-quest'
   | 'adventure-map'
   | 'programming'
   | 'ai-lab'
@@ -47,6 +48,29 @@ export const SOUNDTRACK_THEMES: Record<GameMusicTheme, SoundtrackThemeDefinition
     sparkleNotes: [
       null, null, 1046.5, null, null, null, 987.77, null, null, null, 1046.5, null, null, 783.99,
       null, null,
+    ],
+  },
+  'arcade-quest': {
+    id: 'arcade-quest',
+    title: 'Pixel Quest (Retro Arcade)',
+    subtitle: 'Original bouncy platformer adventure groove',
+    stepMs: 225,
+    cutoffHz: 1450,
+    melodyWave: 'square',
+    padChord: [130.81, 164.81, 196.0],
+    // Walking bouncy retro triangle bassline (original progression: C -> Am -> F -> G)
+    bassNotes: [
+      130.81, null, 196.0, null, 110.0, null, 164.81, null, 174.61, null, 220.0, null, 196.0,
+      null, 246.94, null,
+    ],
+    // Upbeat original staccato platformer melody
+    melodyNotes: [
+      523.25, 659.25, null, 783.99, 659.25, null, 587.33, 659.25, 698.46, 880.0, null, 783.99,
+      659.25, 587.33, 523.25, null,
+    ],
+    sparkleNotes: [
+      1046.5, null, 1318.51, null, null, 1046.5, null, null, 1396.91, null, 1567.98, null, 1318.51,
+      null, 1046.5, null,
     ],
   },
   'adventure-map': {
